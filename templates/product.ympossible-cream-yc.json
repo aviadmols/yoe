@@ -240,37 +240,37 @@
         "result_1": {
           "type": "result",
           "settings": {
-            "stat_top": "Forehead wrinkle depth reduced by up",
+            "stat_top": "Reduction in the appearance of forehead wrinkles by up to",
             "percentage": "66.7%",
-            "stat_bottom": "in only 4 weeks",
-            "description": "Reduced Fine Lines"
+            "stat_bottom": "in 4 weeks*",
+            "description": "Reduction in the appearance of forehead wrinkles"
           }
         },
         "result_2": {
           "type": "result",
           "settings": {
-            "stat_top": "Jawline firmness improved by up to",
-            "percentage": "66.7%",
-            "stat_bottom": "in only 4 weeks",
-            "description": "Reduced Fine Lines"
+            "stat_top": "Reduction in the appearance of frown lines by up to",
+            "percentage": "50%",
+            "stat_bottom": "in 4 weeks*",
+            "description": "Reduction in the appearance of frown lines"
           }
         },
         "result_3": {
           "type": "result",
           "settings": {
-            "stat_top": "Frown line depth reduced by up to",
-            "percentage": "50.0%",
-            "stat_bottom": "in only 4 weeks",
-            "description": "Reduced Fine Lines"
+            "stat_top": "Improvement in the appearance of jawline sagging by up to",
+            "percentage": "66.7%",
+            "stat_bottom": "in 4 weeks*",
+            "description": "Improvement in the appearance of jawline sagging"
           }
         },
         "result_4": {
           "type": "result",
           "settings": {
-            "stat_top": "Skin barrier integrity improved by up to",
-            "percentage": "61.8%",
-            "stat_bottom": "in 8 weeks",
-            "description": "Reduced Fine Lines"
+            "stat_top": "Reduction in the appearance of nasolabial folds by up to",
+            "percentage": "50%",
+            "stat_bottom": "in 4 weeks*",
+            "description": "Reduction in the appearance of nasolabial folds"
           }
         }
       },
@@ -301,43 +301,33 @@
         "result_1": {
           "type": "result",
           "settings": {
-            "stat_top": "felt skin appeared more youthful",
+            "stat_top": "felt their skin looked more youthful",
             "percentage": "100%",
-            "stat_bottom": "",
-            "description": "Reduced Fine Lines"
-          }
-        },
-        "result_2": {
-          "type": "result",
-          "settings": {
-            "stat_top": "felt skin stayed calm throughout the day",
-            "percentage": "100%",
-            "stat_bottom": "",
-            "description": "Reduced Fine Lines"
+            "stat_bottom": "after 8 weeks**",
+            "description": "felt their skin looked more youthful"
           }
         },
         "result_bmMcAr": {
           "type": "result",
           "settings": {
-            "stat_top": "saw a visible transformation in skin",
+            "stat_top": "saw a visible transformation",
             "percentage": "95.2%",
-            "stat_bottom": "",
-            "description": "Reduced Fine Lines"
+            "stat_bottom": "after 8 weeks**",
+            "description": "saw a visible transformation"
           }
         },
         "result_TNpaRn": {
           "type": "result",
           "settings": {
-            "stat_top": "felt skin was firmer",
+            "stat_top": "said skin felt firmer",
             "percentage": "95%",
-            "stat_bottom": "",
-            "description": "Reduced Fine Lines"
+            "stat_bottom": "after 8 weeks**",
+            "description": "said skin felt firmer"
           }
         }
       },
       "block_order": [
         "result_1",
-        "result_2",
         "result_bmMcAr",
         "result_TNpaRn"
       ],
@@ -717,7 +707,10 @@
     "popup_clinical_jmeB8G": {
       "type": "popup_clinical",
       "settings": {
-        "trigger_text": "Open Popup"
+        "trigger_text": "Open Popup",
+        "verified_clinical": "<ul><li>Up to 66.7% reduction in the appearance of forehead wrinkles in 4 weeks*</li><li>Up to 50% reduction in the appearance of frown lines in 4 weeks*</li><li>Up to 66.7% improvement in the appearance of jawline sagging in 4 weeks*</li><li>Up to 50% reduction in the appearance of nasolabial folds in 4 weeks*</li><li>Up to 65.7% reduction in moisture loss in 4 weeks*</li><li>Up to 9.5% reduction in dark spot intensity in 8 weeks*</li></ul>",
+        "verified_consumer": "<ul><li>100% felt their skin looked more youthful after 8 weeks**</li><li>95.2% saw a visible transformation after 8 weeks**</li><li>95% said skin felt firmer after 8 weeks**</li></ul>",
+        "verified_footnotes": "<p>* Based on an Inovapotek clinical study of 22 to 23 participants after 4 and 8 weeks of twice-daily use. Wrinkle and jawline results were expert visual grades; moisture loss and pigmentation were measured by instrument. “Up to” reflects the best individual result, not the group average. Individual results may vary.</p><p>** Based on a consumer perception study of 23 participants after 8 weeks of twice-daily use. Percentages reflect respondents who expressed an opinion. Individual results may vary.</p>"
       }
     },
     "two_column_image_section_iwabiK": {

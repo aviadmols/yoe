@@ -32,7 +32,8 @@
             "text_alignment_mobile": "left",
             "custom_slide_class": "valentine-slide",
             "enable_promo_style": true
-          }
+          },
+          "disabled": true
         },
         "slide_7Cxd8R": {
           "type": "slide",

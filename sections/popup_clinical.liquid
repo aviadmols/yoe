@@ -260,11 +260,37 @@ text-transform: uppercase;
             text-decoration: none;
             cursor: pointer;
         }
+      .popup-content-Clinical .yoe-verified-results h3 {
+        margin: 1.5rem 0 0.75rem;
+        letter-spacing: 0.06em;
+      }
+      .popup-content-Clinical .yoe-verified-results ul {
+        margin: 0;
+        padding-inline-start: 1.35rem;
+      }
+      .popup-content-Clinical .yoe-verified-results li {
+        margin-block: 0.4rem;
+      }
+      .popup-content-Clinical .yoe-verified-footnotes {
+        margin-top: 1.5rem;
+        font-size: 0.9em;
+        line-height: 1.45;
+      }
     </style>
 
   <div id="popupSection-Clinical" class="popup Clinical hidden">
     <div class="popup-content-Clinical">
         <span class="close-button" id="closePopup-Clinical">close</span>
+        {%- if section.settings.verified_clinical != blank and section.settings.verified_consumer != blank -%}
+          <h2>Study Results</h2>
+          <div class="yoe-verified-results">
+            <h3>Clinical trial results</h3>
+            {{ section.settings.verified_clinical }}
+            <h3>Consumer perception results</h3>
+            {{ section.settings.verified_consumer }}
+            <div class="yoe-verified-footnotes">{{ section.settings.verified_footnotes }}</div>
+          </div>
+        {%- else -%}
         <!-- Content from Image -->
         <h2>CLINICAL RESULTS</h2>
 
@@ -384,6 +410,7 @@ text-transform: uppercase;
         
        
         <p class="INFO_tt">Consumer perceptions of 26 participants aged 35 to 63 were assessed after 1 and 4 weeks of twice-daily application.</p>
+        {%- endif -%}
     </div>
 </div>
 
@@ -426,7 +453,10 @@ text-transform: uppercase;
       "id": "trigger_text",
       "label": "Trigger Text",
       "default": "Open Popup"
-    }
+    },
+    {"type":"richtext","id":"verified_clinical","label":"Verified clinical trial results"},
+    {"type":"richtext","id":"verified_consumer","label":"Verified consumer perception results"},
+    {"type":"richtext","id":"verified_footnotes","label":"Verified study footnotes"}
   ],
   "presets": [
     {
@@ -436,4 +466,3 @@ text-transform: uppercase;
   ]
 }
 {% endschema %}
-

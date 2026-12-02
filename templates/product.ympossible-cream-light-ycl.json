@@ -232,37 +232,37 @@
         "result_1": {
           "type": "result",
           "settings": {
-            "stat_top": "Immediate hydration boost by up to",
+            "stat_top": "Immediate increase in skin hydration by up to",
             "percentage": "127.8%",
-            "stat_bottom": "upon application",
-            "description": "Reduced Fine Lines"
+            "stat_bottom": "upon application*",
+            "description": "Immediate increase in skin hydration"
           }
         },
         "result_2": {
           "type": "result",
           "settings": {
-            "stat_top": "Forehead wrinkle depth reduced by up to",
-            "percentage": "66.7%",
-            "stat_bottom": "in only 4 weeks",
-            "description": "Reduced Fine Lines"
+            "stat_top": "Reduction in the appearance of fine lines and wrinkles by up to",
+            "percentage": "62.8%",
+            "stat_bottom": "in 8 weeks*",
+            "description": "Reduction in the appearance of fine lines and wrinkles"
           }
         },
         "result_3": {
           "type": "result",
           "settings": {
-            "stat_top": "Fine lines and wrinkles reduced by up to",
-            "percentage": "62.8%",
-            "stat_bottom": "in only 8 weeks",
-            "description": "Reduced Fine Lines"
+            "stat_top": "Reduction in the appearance of forehead wrinkles by up to",
+            "percentage": "66.7%",
+            "stat_bottom": "in 4 weeks*",
+            "description": "Reduction in the appearance of forehead wrinkles"
           }
         },
         "result_4": {
           "type": "result",
           "settings": {
-            "stat_top": "Under-eye wrinkle depth reduced by up to",
-            "percentage": "50.0%",
-            "stat_bottom": "in only 4 weeks",
-            "description": "Reduced Fine Lines"
+            "stat_top": "Reduction in the appearance of under-eye wrinkles by up to",
+            "percentage": "50%",
+            "stat_bottom": "in 4 weeks*",
+            "description": "Reduction in the appearance of under-eye wrinkles"
           }
         }
       },
@@ -290,45 +290,35 @@
         "result_1": {
           "type": "result",
           "settings": {
-            "stat_top": "felt skin looked healthy",
+            "stat_top": "said skin felt balanced without heaviness",
             "percentage": "100%",
-            "stat_bottom": "",
-            "description": "Reduced Fine Lines"
+            "stat_bottom": "after 8 weeks**",
+            "description": "said skin felt balanced without heaviness"
           }
         },
         "result_2": {
           "type": "result",
           "settings": {
-            "stat_top": "felt skin was soft",
-            "percentage": "96%",
-            "stat_bottom": "",
-            "description": "Reduced Fine Lines"
+            "stat_top": "said their complexion looked more radiant",
+            "percentage": "95%",
+            "stat_bottom": "after 4 weeks**",
+            "description": "said their complexion looked more radiant"
           }
         },
         "result_3": {
           "type": "result",
           "settings": {
-            "stat_top": "felt skin stayed calm throughout the day",
-            "percentage": "100%",
-            "stat_bottom": "",
-            "description": "Reduced Fine Lines"
-          }
-        },
-        "result_4": {
-          "type": "result",
-          "settings": {
-            "stat_top": "felt complexion looked radiant",
-            "percentage": "95%",
-            "stat_bottom": "",
-            "description": "Reduced Fine Lines"
+            "stat_top": "said skin looked healthier",
+            "percentage": "90.5%",
+            "stat_bottom": "after 8 weeks**",
+            "description": "said skin looked healthier"
           }
         }
       },
       "block_order": [
         "result_1",
         "result_2",
-        "result_3",
-        "result_4"
+        "result_3"
       ],
       "settings": {
         "layout_mode": "pdp",
@@ -708,7 +698,10 @@
     "popup_clinical_jmeB8G": {
       "type": "popup_clinical",
       "settings": {
-        "trigger_text": "Open Popup"
+        "trigger_text": "Open Popup",
+        "verified_clinical": "<ul><li>Up to 127.8% immediate increase in skin hydration*</li><li>Up to 155.6% increase in skin hydration in 4 weeks*</li><li>Up to 62.8% reduction in the appearance of fine lines and wrinkles in 8 weeks*</li><li>Up to 66.7% reduction in the appearance of forehead wrinkles in 4 weeks*</li><li>Up to 50% reduction in the appearance of under-eye wrinkles in 4 weeks*</li><li>Up to 66.7% improvement in the appearance of jawline sagging in 8 weeks*</li></ul>",
+        "verified_consumer": "<ul><li>100% said skin felt balanced without heaviness after 8 weeks**</li><li>95% said their complexion looked more radiant after 4 weeks**</li><li>90.5% said skin looked healthier after 8 weeks**</li></ul>",
+        "verified_footnotes": "<p>* Based on an Inovapotek clinical study of 27 to 28 participants. Hydration was measured by instrument; wrinkle and jawline results were expert visual grades. “Up to” reflects the best individual result, not the group average. Follow-up results reflect twice-daily use. Individual results may vary.</p><p>** Based on a consumer perception study of 28 participants after 4 and 8 weeks of twice-daily use. Percentages reflect respondents who expressed an opinion. Individual results may vary.</p>"
       }
     },
     "two_column_image_section_iwabiK": {

@@ -140,7 +140,7 @@
           "settings": {
             "heading": "How do I make a return?",
             "icon": "check_mark",
-            "row_content": "<p><strong>Return by mail</strong></p><p>Reach out to our customer support team at <a href=\"mailto:support@yoeandco.com\"><span style=\"text-decoration:underline\"><strong>support@yoeandco.com</strong></span></a>to understand the return process with your order number and details about the item you wish to return. Print the shipping label and drop off your return at a [FedEx <strong>shipping center]</strong> location.</p>",
+            "row_content": "<p><strong>Return by mail</strong></p><p>Reach out to our customer support team at <a href=\"mailto:good@yoeandco.com\"><span style=\"text-decoration:underline\"><strong>good@yoeandco.com</strong></span></a>to understand the return process with your order number and details about the item you wish to return. Print the shipping label and drop off your return at a [FedEx <strong>shipping center]</strong> location.</p>",
             "page": ""
           }
         },

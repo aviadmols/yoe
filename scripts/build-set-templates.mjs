@@ -20,6 +20,9 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, "templates", f), 
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const esc = (s) => s.replace(/&/g, "&amp;");
 
+// Desktop gallery per template: files uploaded once to Shopify Content > Files (see scripts/set-gallery.json,
+// made from the designer's Drive folders). Mobile shows the product's own media, uploaded in the same order.
+const GALLERY = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts", "set-gallery.json"), "utf8"));
 const serumTpl = read("product.ympossible-serum.json");
 const creamTpl = read("product.ympossible-cream-yc.json");
 
@@ -297,6 +300,9 @@ const TEMPLATES = {
 };
 
 for (const [file, data] of Object.entries(TEMPLATES)) {
+  const desktop = GALLERY[file]?.desktop || [];
+  if (desktop.length > 15) throw new Error(`${file}: ${desktop.length} desktop images, the gallery has 15 slots`);
+  desktop.forEach((img, i) => (data.sections.main.settings[`desktop_gallery_image_${i + 1}`] = `shopify://shop_images/${img}`));
   fs.writeFileSync(path.join(ROOT, "templates", file), HEADER + JSON.stringify(data, null, 2) + "\n", "utf8");
   console.log("wrote", file);
 }

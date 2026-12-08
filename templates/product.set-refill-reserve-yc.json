@@ -159,7 +159,17 @@
         "mobile_lead_image_asset": "",
         "custom_background_asset": "",
         "hero_theme": "light",
-        "hero_dark_background": "#3a0108"
+        "hero_dark_background": "#3a0108",
+        "desktop_gallery_image_1": "shopify://shop_images/set-d-y-cream-30-ml-and-matching-refill-pack-shot.png",
+        "desktop_gallery_image_2": "shopify://shop_images/set-d-y-cream-benefits-rryc.png",
+        "desktop_gallery_image_3": "shopify://shop_images/set-d-cream-before-and-after.webp",
+        "desktop_gallery_image_4": "shopify://shop_images/set-d-cream-clinical-results.webp",
+        "desktop_gallery_image_5": "shopify://shop_images/set-d-y-cream-synergenius.webp",
+        "desktop_gallery_image_6": "shopify://shop_images/set-d-cream-advanced-encapsulation.webp",
+        "desktop_gallery_image_7": "shopify://shop_images/set-d-cream-routine.webp",
+        "desktop_gallery_image_8": "shopify://shop_images/set-d-cream-certifications.webp",
+        "desktop_gallery_image_9": "shopify://shop_images/set-d-cream-how-to-use.webp",
+        "desktop_gallery_image_10": "shopify://shop_images/set-d-cream-refill-system.webp"
       }
     },
     "press": {

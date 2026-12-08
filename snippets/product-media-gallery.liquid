@@ -25,13 +25,13 @@
     assign desktop_gallery_from_product = true
     assign show_desktop_gallery_override = true
     assign desktop_gallery_count = product.images.size
-    if desktop_gallery_count > 10
-      assign desktop_gallery_count = 10
+    if desktop_gallery_count > 15
+      assign desktop_gallery_count = 15
     endif
   endif
   if desktop_gallery_first_image != blank
     assign show_desktop_gallery_override = true
-    for index in (1..10)
+    for index in (1..15)
       assign desktop_gallery_setting = 'desktop_gallery_image_' | append: index
       if section.settings[desktop_gallery_setting] != blank
         assign desktop_gallery_count = desktop_gallery_count | plus: 1
@@ -133,7 +133,7 @@
           (min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | times: media_width | round }}px, (min-width: 990px) calc({{ media_width | times: 100 }}vw - 10rem), (min-width: 750px) calc((100vw - 11.5rem) / 2), 568px
         {%- endcapture -%}
         {%- assign desktop_position = 0 -%}
-        {%- for index in (1..10) -%}
+        {%- for index in (1..15) -%}
           {%- assign desktop_gallery_setting = 'desktop_gallery_image_' | append: index -%}
           {%- if desktop_gallery_from_product -%}{%- assign desktop_product_index = index | minus: 1 -%}{%- assign desktop_image = product.images[desktop_product_index] -%}{%- else -%}{%- assign desktop_image = section.settings[desktop_gallery_setting] -%}{%- endif -%}
           {%- if desktop_image != blank -%}
@@ -417,7 +417,7 @@
 
         {%- if show_desktop_gallery_override -%}
           {%- assign desktop_thumbnail_position = 0 -%}
-          {%- for index in (1..10) -%}
+          {%- for index in (1..15) -%}
             {%- assign desktop_gallery_setting = 'desktop_gallery_image_' | append: index -%}
             {%- if desktop_gallery_from_product -%}{%- assign desktop_product_index = index | minus: 1 -%}{%- assign desktop_image = product.images[desktop_product_index] -%}{%- else -%}{%- assign desktop_image = section.settings[desktop_gallery_setting] -%}{%- endif -%}
             {%- if desktop_image != blank -%}

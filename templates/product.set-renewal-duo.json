@@ -159,7 +159,20 @@
         "mobile_lead_image_asset": "",
         "custom_background_asset": "",
         "hero_theme": "light",
-        "hero_dark_background": "#3a0108"
+        "hero_dark_background": "#3a0108",
+        "desktop_gallery_image_1": "shopify://shop_images/set-d-renewal-duo-pack-shot.png",
+        "desktop_gallery_image_2": "shopify://shop_images/set-d-y-serum-benefits.png",
+        "desktop_gallery_image_3": "shopify://shop_images/set-d-y-cream-benefits.png",
+        "desktop_gallery_image_4": "shopify://shop_images/set-d-y-cream-before-and-after.webp",
+        "desktop_gallery_image_5": "shopify://shop_images/set-d-cream-clinical-results.webp",
+        "desktop_gallery_image_6": "shopify://shop_images/set-d-serum-reticode-diagram.png",
+        "desktop_gallery_image_7": "shopify://shop_images/set-d-serum-reticode-comparison.png",
+        "desktop_gallery_image_8": "shopify://shop_images/set-d-y-cream-synergenius.webp",
+        "desktop_gallery_image_9": "shopify://shop_images/set-d-y-serum-synergenius-14-actives.png",
+        "desktop_gallery_image_10": "shopify://shop_images/set-d-serum-advanced-encapsulation.png",
+        "desktop_gallery_image_11": "shopify://shop_images/set-d-renewal-duo-your-routine-simplified.png",
+        "desktop_gallery_image_12": "shopify://shop_images/set-d-renewal-duo-serum-and-cream-credentials.png",
+        "desktop_gallery_image_13": "shopify://shop_images/set-d-renewal-duo-how-to-use.png"
       }
     },
     "press": {

@@ -159,7 +159,16 @@
         "mobile_lead_image_asset": "set-hero-refill-reserve-ys-mobile.jpg",
         "custom_background_asset": "set-hero-refill-reserve-ys-desktop.jpg",
         "hero_theme": "light",
-        "hero_dark_background": "#3a0108"
+        "hero_dark_background": "#3a0108",
+        "desktop_gallery_image_1": "shopify://shop_images/set-d-y-serum-30-ml-and-matching-refill-pack-shot.png",
+        "desktop_gallery_image_2": "shopify://shop_images/set-d-y-serum-benefits-rrys.png",
+        "desktop_gallery_image_3": "shopify://shop_images/set-d-serum-reticode-diagram.png",
+        "desktop_gallery_image_4": "shopify://shop_images/set-d-serum-reticode-comparison.png",
+        "desktop_gallery_image_5": "shopify://shop_images/set-d-y-serum-synergenius-14-actives.png",
+        "desktop_gallery_image_6": "shopify://shop_images/set-d-serum-advanced-encapsulation.png",
+        "desktop_gallery_image_7": "shopify://shop_images/set-d-your-routine-simplified.png",
+        "desktop_gallery_image_8": "shopify://shop_images/set-d-serum-certifications.png",
+        "desktop_gallery_image_9": "shopify://shop_images/set-d-y-serum-how-to-use.png"
       }
     },
     "press": {

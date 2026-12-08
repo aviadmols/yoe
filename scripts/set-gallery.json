@@ -1,0 +1,221 @@
+{
+  "product.set-discovery-trio.json": {
+    "handle": "the-discovery-trio",
+    "desktop": [
+      "set-d-discovery-trio-pack-shot.png",
+      "set-d-y-serum-benefits.png",
+      "set-d-y-cream-light-benefits.png",
+      "set-d-y-cream-benefits.png",
+      "set-d-your-routine-simplified-discovery-trio.png",
+      "set-d-y-cream-light-before-and-after.webp",
+      "set-d-y-cream-before-and-after.webp",
+      "set-d-serum-reticode-diagram.png",
+      "set-d-serum-reticode-comparison.png",
+      "set-d-y-serum-synergenius-14-actives.png",
+      "set-d-y-cream-light-synergenius-12-actives.png",
+      "set-d-y-cream-synergenius-original-cream-formula.webp",
+      "set-d-serum-advanced-encapsulation.png",
+      "set-d-discovery-trio-credentials.png",
+      "set-d-discovery-trio-how-to-use.png"
+    ],
+    "mobile": [
+      "dt-01-discovery-trio-pack-shot.png",
+      "dt-02-y-serum-benefits.png",
+      "dt-03-y-cream-light-benefits.png",
+      "dt-04-y-cream-benefits.png",
+      "dt-05-your-routine-simplified-discovery-trio.png",
+      "dt-06-y-cream-light-before-and-after.webp",
+      "dt-07-y-cream-before-and-after.webp",
+      "dt-08-serum-reticode-diagram.png",
+      "dt-09-serum-reticode-comparison.png",
+      "dt-10-y-serum-synergenius-14-actives.png",
+      "dt-11-y-cream-light-synergenius-12-actives.png",
+      "dt-12-y-cream-synergenius-original-cream-formula.webp",
+      "dt-13-serum-advanced-encapsulation.png",
+      "dt-14-discovery-trio-credentials.png",
+      "dt-15-discovery-trio-how-to-use.png"
+    ]
+  },
+  "product.set-ympossible-collection.json": {
+    "handle": "the-ympossible-collection",
+    "desktop": [
+      "set-d-y-collection-30-ml-pack-shot.png",
+      "set-d-y-serum-benefits.png",
+      "set-d-y-cream-light-benefits.png",
+      "set-d-y-cream-benefits.png",
+      "set-d-your-routine-simplified.png",
+      "set-d-y-cream-light-before-and-after.webp",
+      "set-d-y-cream-before-and-after.webp",
+      "set-d-serum-reticode-diagram.png",
+      "set-d-serum-reticode-comparison.png",
+      "set-d-y-serum-synergenius-14-actives.png",
+      "set-d-y-cream-light-synergenius-12-actives.png",
+      "set-d-y-cream-synergenius-original-cream-formula.webp",
+      "set-d-serum-advanced-encapsulation.png",
+      "set-d-collection-credentials.png",
+      "set-d-collection-how-to-use.png"
+    ],
+    "mobile": [
+      "yc-01-y-collection-30-ml-pack-shot.png",
+      "yc-02-y-serum-benefits.png",
+      "yc-03-y-cream-light-benefits.png",
+      "yc-04-y-cream-benefits.png",
+      "yc-05-your-routine-simplified.png",
+      "yc-06-y-cream-light-before-and-after.webp",
+      "yc-07-y-cream-before-and-after.webp",
+      "yc-08-serum-reticode-diagram.png",
+      "yc-09-serum-reticode-comparison.png",
+      "yc-10-y-serum-synergenius-14-actives.png",
+      "yc-11-y-cream-light-synergenius-12-actives.png",
+      "yc-12-y-cream-synergenius-original-cream-formula.webp",
+      "yc-13-serum-advanced-encapsulation.png",
+      "yc-14-collection-credentials.png",
+      "yc-15-collection-how-to-use.png"
+    ]
+  },
+  "product.set-renewal-duo.json": {
+    "handle": "the-renewal-duo",
+    "desktop": [
+      "set-d-renewal-duo-pack-shot.png",
+      "set-d-y-serum-benefits.png",
+      "set-d-y-cream-benefits.png",
+      "set-d-y-cream-before-and-after.webp",
+      "set-d-cream-clinical-results.webp",
+      "set-d-serum-reticode-diagram.png",
+      "set-d-serum-reticode-comparison.png",
+      "set-d-y-cream-synergenius.webp",
+      "set-d-y-serum-synergenius-14-actives.png",
+      "set-d-serum-advanced-encapsulation.png",
+      "set-d-renewal-duo-your-routine-simplified.png",
+      "set-d-renewal-duo-serum-and-cream-credentials.png",
+      "set-d-renewal-duo-how-to-use.png"
+    ],
+    "mobile": [
+      "rd-01-renewal-duo-pack-shot.png",
+      "rd-02-y-serum-benefits.png",
+      "rd-03-y-cream-benefits.png",
+      "rd-04-y-cream-before-and-after.webp",
+      "rd-05-cream-clinical-results.webp",
+      "rd-06-serum-reticode-diagram.png",
+      "rd-07-serum-reticode-comparison.png",
+      "rd-08-y-cream-synergenius.webp",
+      "rd-09-y-serum-synergenius-14-actives.png",
+      "rd-10-serum-advanced-encapsulation.png",
+      "rd-11-renewal-duo-your-routine-simplified.png",
+      "rd-12-renewal-duo-serum-and-cream-credentials.png",
+      "rd-13-renewal-duo-how-to-use.png"
+    ]
+  },
+  "product.set-renewal-duo-light.json": {
+    "handle": "the-renewal-duo-light",
+    "desktop": [
+      "set-d-renewal-duo-light-pack-shot.png",
+      "set-d-y-serum-benefits.png",
+      "set-d-y-cream-light-benefits.png",
+      "set-d-y-cream-light-before-and-after.webp",
+      "set-d-y-cream-light-clinical-results.png",
+      "set-d-serum-reticode-diagram.png",
+      "set-d-serum-reticode-comparison.png",
+      "set-d-y-cream-light-synergenius-12-actives.png",
+      "set-d-y-serum-synergenius-14-actives.png",
+      "set-d-serum-advanced-encapsulation.png",
+      "set-d-renewal-duo-light-your-routine-simplified.png",
+      "set-d-renewal-duo-light-serum-and-cream-light-credentials.png",
+      "set-d-renewal-duo-light-how-to-use.png"
+    ],
+    "mobile": [
+      "rdl-01-renewal-duo-light-pack-shot.png",
+      "rdl-02-y-serum-benefits.png",
+      "rdl-03-y-cream-light-benefits.png",
+      "rdl-04-y-cream-light-before-and-after.webp",
+      "rdl-05-y-cream-light-clinical-results.png",
+      "rdl-06-serum-reticode-diagram.png",
+      "rdl-07-serum-reticode-comparison.png",
+      "rdl-08-y-cream-light-synergenius-12-actives.png",
+      "rdl-09-y-serum-synergenius-14-actives.png",
+      "rdl-10-serum-advanced-encapsulation.png",
+      "rdl-11-renewal-duo-light-your-routine-simplified.png",
+      "rdl-12-renewal-duo-light-serum-and-cream-light-credentials.png",
+      "rdl-13-renewal-duo-light-how-to-use.png"
+    ]
+  },
+  "product.set-refill-reserve-yc.json": {
+    "handle": "the-refill-reserve-ympossible-cream",
+    "desktop": [
+      "set-d-y-cream-30-ml-and-matching-refill-pack-shot.png",
+      "set-d-y-cream-benefits-rryc.png",
+      "set-d-cream-before-and-after.webp",
+      "set-d-cream-clinical-results.webp",
+      "set-d-y-cream-synergenius.webp",
+      "set-d-cream-advanced-encapsulation.webp",
+      "set-d-cream-routine.webp",
+      "set-d-cream-certifications.webp",
+      "set-d-cream-how-to-use.webp",
+      "set-d-cream-refill-system.webp"
+    ],
+    "mobile": [
+      "rryc-01-y-cream-30-ml-and-matching-refill-pack-shot.png",
+      "rryc-02-y-cream-benefits.jpg",
+      "rryc-03-cream-before-and-after.webp",
+      "rryc-04-cream-clinical-results.webp",
+      "rryc-05-cream-synergenius-actives.webp",
+      "rryc-06-cream-advanced-encapsulation.webp",
+      "rryc-07-cream-routine.webp",
+      "rryc-08-cream-certifications.webp",
+      "rryc-09-cream-how-to-use.webp",
+      "rryc-10-cream-refill-system.webp"
+    ]
+  },
+  "product.set-refill-reserve-ycl.json": {
+    "handle": "the-refill-reserve-ympossible-cream-light",
+    "desktop": [
+      "set-d-y-cream-light-30-ml-and-matching-refill-pack-shot.png",
+      "set-d-y-cream-light-benefits-rrycl.png",
+      "set-d-cream-light-before-and-after.webp",
+      "set-d-cream-light-clinical-results.webp",
+      "set-d-y-cream-light-synergenius-12-actives.png",
+      "set-d-cream-light-advanced-encapsulation.webp",
+      "set-d-cream-light-routine.webp",
+      "set-d-cream-light-certifications.webp",
+      "set-d-cream-light-how-to-use.webp",
+      "set-d-cream-light-refill-system.webp"
+    ],
+    "mobile": [
+      "rrycl-01-y-cream-light-30-ml-and-matching-refill-pack-shot.png",
+      "rrycl-02-y-cream-light-benefits.jpg",
+      "rrycl-03-cream-light-before-and-after.webp",
+      "rrycl-04-cream-light-clinical-results.webp",
+      "rrycl-05-y-cream-light-synergenius-12-actives.png",
+      "rrycl-06-cream-light-advanced-encapsulation.webp",
+      "rrycl-07-cream-light-routine.webp",
+      "rrycl-08-cream-light-certifications.webp",
+      "rrycl-09-cream-light-how-to-use.webp",
+      "rrycl-10-cream-light-refill-system.webp"
+    ]
+  },
+  "product.set-refill-reserve-ys.json": {
+    "handle": "the-refill-reserve-ympossible-serum",
+    "desktop": [
+      "set-d-y-serum-30-ml-and-matching-refill-pack-shot.png",
+      "set-d-y-serum-benefits-rrys.png",
+      "set-d-serum-reticode-diagram.png",
+      "set-d-serum-reticode-comparison.png",
+      "set-d-y-serum-synergenius-14-actives.png",
+      "set-d-serum-advanced-encapsulation.png",
+      "set-d-your-routine-simplified.png",
+      "set-d-serum-certifications.png",
+      "set-d-y-serum-how-to-use.png"
+    ],
+    "mobile": [
+      "rrys-01-y-serum-30-ml-and-matching-refill-pack-shot.png",
+      "rrys-02-y-serum-benefits.png",
+      "rrys-03-serum-reticode-diagram.png",
+      "rrys-04-serum-reticode-comparison.png",
+      "rrys-05-y-serum-synergenius-14-actives.png",
+      "rrys-06-serum-advanced-encapsulation.png",
+      "rrys-07-serum-your-routine-simplified.png",
+      "rrys-08-serum-certifications.png",
+      "rrys-09-y-serum-how-to-use.png"
+    ]
+  }
+}

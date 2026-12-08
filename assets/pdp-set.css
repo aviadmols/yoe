@@ -193,8 +193,9 @@
     box-sizing: border-box;
   }
 
+  /* The set gallery slides are 3372 x 3054 (designer's desktop frames): as wide as fits the viewport height */
   .main-product-section--set media-gallery > slider-component.slider-right-thumnail .product__media-item {
-    max-width: calc((100vh - 180px) * 0.667);
+    max-width: calc((100vh - 180px) * 1.104);
     margin: 0 auto;
   }
 

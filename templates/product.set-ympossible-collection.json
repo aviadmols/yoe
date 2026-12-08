@@ -159,7 +159,22 @@
         "mobile_lead_image_asset": "set-hero-ympossible-collection-mobile.jpg",
         "custom_background_asset": "set-hero-ympossible-collection-desktop.jpg",
         "hero_theme": "dark",
-        "hero_dark_background": "#ab1d17"
+        "hero_dark_background": "#ab1d17",
+        "desktop_gallery_image_1": "shopify://shop_images/set-d-y-collection-30-ml-pack-shot.png",
+        "desktop_gallery_image_2": "shopify://shop_images/set-d-y-serum-benefits.png",
+        "desktop_gallery_image_3": "shopify://shop_images/set-d-y-cream-light-benefits.png",
+        "desktop_gallery_image_4": "shopify://shop_images/set-d-y-cream-benefits.png",
+        "desktop_gallery_image_5": "shopify://shop_images/set-d-your-routine-simplified.png",
+        "desktop_gallery_image_6": "shopify://shop_images/set-d-y-cream-light-before-and-after.webp",
+        "desktop_gallery_image_7": "shopify://shop_images/set-d-y-cream-before-and-after.webp",
+        "desktop_gallery_image_8": "shopify://shop_images/set-d-serum-reticode-diagram.png",
+        "desktop_gallery_image_9": "shopify://shop_images/set-d-serum-reticode-comparison.png",
+        "desktop_gallery_image_10": "shopify://shop_images/set-d-y-serum-synergenius-14-actives.png",
+        "desktop_gallery_image_11": "shopify://shop_images/set-d-y-cream-light-synergenius-12-actives.png",
+        "desktop_gallery_image_12": "shopify://shop_images/set-d-y-cream-synergenius-original-cream-formula.webp",
+        "desktop_gallery_image_13": "shopify://shop_images/set-d-serum-advanced-encapsulation.png",
+        "desktop_gallery_image_14": "shopify://shop_images/set-d-collection-credentials.png",
+        "desktop_gallery_image_15": "shopify://shop_images/set-d-collection-how-to-use.png"
       }
     },
     "press": {

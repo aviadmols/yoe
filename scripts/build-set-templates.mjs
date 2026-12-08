@@ -84,12 +84,14 @@ function mainSection(o) {
     title_override: o.title,
     title_subline: o.subline,
     description_override: `<h3>${esc(o.tagline)}</h3><p>${esc(o.short)}</p>`,
-    mobile_lead_image_asset: o.heroMobile,
-    custom_background_asset: o.heroDesktop,
+    // Sets without hero artwork yet leave these empty: the hero then shows the product's own images
+    mobile_lead_image_asset: o.heroMobile || "",
+    custom_background_asset: o.heroDesktop || "",
     hero_theme: o.dark ? "dark" : "light",
     hero_dark_background: o.darkBg || "#3a0108",
   };
-  m.blocks.benefit_icons_pdp.settings.custom_liquid = `{% render 'pdp-benefit-icons', icons: '${o.icons}' %}`;
+  // No icons given: the snippet's default row, as on the cream PDPs (firms, hydrates, smooths, brightens)
+  m.blocks.benefit_icons_pdp.settings.custom_liquid = o.icons ? `{% render 'pdp-benefit-icons', icons: '${o.icons}' %}` : `{% render 'pdp-benefit-icons' %}`;
   m.blocks.collapsible_tab_mKjhEM.settings.content = benefitsHtml(o.keys);
   m.blocks.collapsible_tab_6RpJQj.settings.content = fullHtml(o.keys, o.fullIntro);
   m.blocks.collapsible_tab_WUPyXz.settings.content = howHtml(o.keys);
@@ -217,6 +219,78 @@ const TEMPLATES = {
       { key: "serum", name: "Ympossible Serum", image: "set-included-ys.jpg" },
       { key: "cream", name: "Ympossible Cream", image: "set-included-yc.jpg" },
       { key: "light", name: "Ympossible Cream Light", image: "set-included-ycl.jpg" },
+    ],
+    twoColumn: false,
+  }),
+  // Set 1. No Figma frame yet: same layout, travel sizes, hero from the product images
+  "product.set-discovery-trio.json": template({
+    title: "The Discovery Trio",
+    subline: "<span>Ympossible Serum</span><span>Ympossible Cream</span><span>Ympossible Cream Light</span>",
+    tagline: "Three Hero Formulas, One Complete Routine. Travel-Size.",
+    short: "Ympossible Serum, powered by RetiCode™, a next-generation bio-retinoid, instantly blurs the look of pores & lines, visibly lifts, firms & smooths wrinkles. Follow with clinically tested Ympossible Cream for rich, velvety moisture and a soft satin finish, or Ympossible Cream Light for airy hydration and a dewy finish. Powered by SynerGenius®, our proprietary biotech complex, which delivers actives deeper for visible results.",
+    keys: ["serum", "cream", "light"],
+    fullIntro: "Three powerful skincare essentials, in an on-the-go format: Ympossible Serum, the lightweight, fast-absorbing first layer of any routine; the Ympossible Cream, a rich, deeply nourishing formula ideal for nighttime use; and Ympossible Cream Light, a weightless, dewy finish moisturizer perfect for daytime. Powered by the revolutionary SynerGenius® complex, together, they work to deliver a rejuvenated and radiant complexion.",
+    icons: "renews,firms,blurs,brightens",
+    items: [
+      { key: "serum", name: "Ympossible Serum", image: "set-included-ys-mini.jpg", size: "8ML/0.27 FL.OZ" },
+      { key: "cream", name: "Ympossible Cream", image: "set-included-yc-mini.jpg", size: "8ML/0.27 FL.OZ" },
+      { key: "light", name: "Ympossible Cream Light", image: "set-included-ycl-mini.jpg", size: "8ML/0.27 FL.OZ" },
+    ],
+    twoColumn: false,
+  }),
+  // Set 3
+  "product.set-renewal-duo.json": template({
+    title: "The Renewal Duo",
+    subline: "<span>Ympossible Serum</span><span>Ympossible Cream</span>",
+    tagline: "Bio-Renewal Serum + Ultra-Rich, Advanced Repair Cream",
+    short: "Ympossible Serum, powered by RetiCode™, a next-generation bio-retinoid, instantly blurs the look of pores & lines, visibly lifts, firms & smooths wrinkles, and renews skin for a more even tone & radiant glow. Follow with Ympossible Cream, the clinically tested rich cream that hydrates skin, targets the appearance of forehead, under-eye and frown wrinkles, improves jawline firmness, and reduces the appearance of dark spots. Powered by SynerGenius®, our proprietary biotech complex, which delivers actives deeper for visible results.",
+    keys: ["serum", "cream"],
+    icons: "renews,firms,blurs,brightens",
+    items: [
+      { key: "serum", name: "Ympossible Serum", image: "set-included-ys.jpg" },
+      { key: "cream", name: "Ympossible Cream", image: "set-included-yc.jpg" },
+    ],
+    twoColumn: false,
+  }),
+  // Set 4
+  "product.set-renewal-duo-light.json": template({
+    title: "The Renewal Duo Light",
+    subline: "<span>Ympossible Serum</span><span>Ympossible Cream Light</span>",
+    tagline: "Bio-Renewal Serum + Weightless, Radiant Hydration",
+    short: "Ympossible Serum, powered by RetiCode™, a next-generation bio-retinoid, instantly blurs the look of pores & lines, visibly lifts, firms & smooths wrinkles, and renews skin for a more even tone & radiant glow. Follow with Ympossible Cream Light, the clinically tested lightweight cream that instantly hydrates and helps smooth the appearance of fine lines and wrinkles, with a light, airy texture and a dewy finish. Powered by SynerGenius®, our proprietary biotech complex, which delivers actives deeper for visible results.",
+    keys: ["serum", "light"],
+    icons: "renews,firms,blurs,brightens",
+    items: [
+      { key: "serum", name: "Ympossible Serum", image: "set-included-ys.jpg" },
+      { key: "light", name: "Ympossible Cream Light", image: "set-included-ycl.jpg" },
+    ],
+    twoColumn: false,
+  }),
+  // Set 5. How to: the refill steps are still to come from Hazel
+  "product.set-refill-reserve-yc.json": template({
+    title: "The Refill Reserve",
+    subline: "Ympossible Cream + Refill",
+    tagline: "Ultra-Rich, Age-Defying, Advanced Repair. Refill Included.",
+    short: "This clinically tested rich cream hydrates skin, targets the appearance of forehead, under-eye and frown wrinkles, improves jawline firmness, and reduces the appearance of dark spots. A rich, velvety texture with a soft satin finish. Powered by SynerGenius®, our proprietary biotech complex. Comes with a matching refill, ready for when your bottle is empty.",
+    keys: ["cream"],
+    icons: "",
+    items: [
+      { key: "cream", name: "Ympossible Cream", image: "set-included-yc.jpg" },
+      { key: "cream", name: "Ympossible Cream Refill", image: "set-included-yc-refill.jpg" },
+    ],
+    twoColumn: false,
+  }),
+  // Set 6. How to: the refill steps are still to come from Hazel
+  "product.set-refill-reserve-ycl.json": template({
+    title: "The Refill Reserve",
+    subline: "Ympossible Cream Light + Refill",
+    tagline: "Weightless, Revitalizing, Radiant Hydration. Refill Included.",
+    short: "This clinically tested lightweight cream instantly hydrates and helps smooth the appearance of fine lines and wrinkles. A light, airy texture with a dewy finish. Powered by SynerGenius®, our proprietary biotech complex. Comes with a matching refill, ready for when your bottle is empty.",
+    keys: ["light"],
+    icons: "",
+    items: [
+      { key: "light", name: "Ympossible Cream Light", image: "set-included-ycl.jpg" },
+      { key: "light", name: "Ympossible Cream Light Refill", image: "set-included-ycl-refill.jpg" },
     ],
     twoColumn: false,
   }),

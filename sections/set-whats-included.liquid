@@ -1,0 +1,133 @@
+{%- comment -%}
+  Set product pages: "What's included". One block per product in the set.
+  Desktop (1920px Figma frame): image 305x406.67 + copy column, items in a row; arrows when more
+  than two items (the row scrolls). Mobile (375px frame): items stacked.
+{%- endcomment -%}
+{{ 'set-whats-included.css' | asset_url | stylesheet_tag }}
+
+{%- assign item_count = section.blocks.size -%}
+<section
+  class="set-included{% if item_count > 2 %} set-included--carousel{% endif %}"
+  id="SetIncluded-{{ section.id }}"
+  data-set-included
+>
+  <div class="set-included__head">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="set-included__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    {%- if item_count > 2 -%}
+      <div class="set-included__nav">
+        <button type="button" class="set-included__arrow set-included__arrow--prev" data-set-included-prev aria-label="Previous product" disabled>
+          <svg viewBox="0 0 12 22" aria-hidden="true" focusable="false"><path d="M11 1 1 11l10 10" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        </button>
+        <button type="button" class="set-included__arrow set-included__arrow--next" data-set-included-next aria-label="Next product">
+          <svg viewBox="0 0 12 22" aria-hidden="true" focusable="false"><path d="m1 1 10 10L1 21" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        </button>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="set-included__track" data-set-included-track>
+    {%- for block in section.blocks -%}
+      <article class="set-included__item" {{ block.shopify_attributes }}>
+        <div class="set-included__media">
+          {%- if block.settings.image != blank -%}
+            {{
+              block.settings.image
+              | image_url: width: 1220
+              | image_tag:
+                loading: 'lazy',
+                widths: '305, 400, 610, 915, 1220',
+                sizes: '(min-width: 750px) 15.25rem, 305px',
+                class: 'set-included__image',
+                alt: block.settings.name
+            }}
+          {%- elsif block.settings.image_asset != blank -%}
+            <img
+              class="set-included__image"
+              src="{{ block.settings.image_asset | asset_url }}"
+              alt="{{ block.settings.name | escape }}"
+              width="610"
+              height="814"
+              loading="lazy"
+            >
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag: 'set-included__image placeholder-svg' }}
+          {%- endif -%}
+        </div>
+        <div class="set-included__copy">
+          <h3 class="set-included__title">
+            <span class="set-included__name">{{ block.settings.name }}</span>
+            {%- if block.settings.size != blank -%}
+              <span class="set-included__size">{{ block.settings.size }}</span>
+            {%- endif -%}
+          </h3>
+          {%- if block.settings.text != blank -%}
+            <div class="set-included__text">{{ block.settings.text }}</div>
+          {%- endif -%}
+          {%- if block.settings.link != blank and block.settings.link_label != blank -%}
+            <a class="set-included__link" href="{{ block.settings.link }}">{{ block.settings.link_label | escape }}</a>
+          {%- endif -%}
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+{%- if item_count > 2 -%}
+  <script>
+    (function () {
+      var root = document.getElementById('SetIncluded-{{ section.id }}');
+      if (!root) return;
+      var track = root.querySelector('[data-set-included-track]');
+      var prev = root.querySelector('[data-set-included-prev]');
+      var next = root.querySelector('[data-set-included-next]');
+      function step() {
+        var items = track.children;
+        return items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : track.clientWidth;
+      }
+      function update() {
+        var max = track.scrollWidth - track.clientWidth - 2;
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft >= max;
+      }
+      prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+      next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Set: what's included",
+  "tag": "div",
+  "class": "section-set-included",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What’s included" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Product",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "305 x 407 ratio (3:4)." },
+        { "type": "text", "id": "image_asset", "label": "Image from theme assets", "info": "Used when no image is picked, e.g. set-included-ys.jpg" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Ympossible Serum" },
+        { "type": "text", "id": "size", "label": "Size", "default": "30ML/1.0 FL.OZ" },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "Explore More" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Set: what's included",
+      "blocks": [{ "type": "item" }, { "type": "item" }]
+    }
+  ]
+}
+{% endschema %}

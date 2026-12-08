@@ -21,7 +21,7 @@
 {%- endif -%}
 <section
         id="MainProduct-{{ section.id }}"
-        class="page-width main-product-section section-{{ section.id }}-padding{% if custom_bg_url != blank %} custom-background-gallery-delay{% endif %}{% if section.settings.hero_theme == 'dark' %} main-product-section--dark{% endif %}{% render 'pdp-scroll-animate-class', keep: true %}"
+        class="page-width main-product-section section-{{ section.id }}-padding{% if custom_bg_url != blank %} custom-background-gallery-delay{% endif %}{% if section.settings.hero_theme == 'dark' %} main-product-section--dark{% endif %}{% if section.settings.set_layout %} main-product-section--set{% endif %}{% render 'pdp-scroll-animate-class', keep: true %}"
         data-section="{{ section.id }}"
         {% if section.settings.hero_theme == 'dark' %}style="--pdp-dark-bg: {{ section.settings.hero_dark_background }};"{% endif %}
 >
@@ -42,6 +42,21 @@
     {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
     {%- if section.settings.hero_theme == 'dark' -%}
         {{ 'pdp-hero-dark.css' | asset_url | stylesheet_tag }}
+    {%- endif -%}
+    {%- if section.settings.set_layout -%}
+        {{ 'pdp-set.css' | asset_url | stylesheet_tag }}
+        <script>
+          /* Set pages, mobile: the pack shot starts right under the announcement bar (its height varies with the message) */
+          (function () {
+            function setBarHeight() {
+              var bar = document.querySelector('.header_sections .announcement-bar-section');
+              if (bar) document.documentElement.style.setProperty('--set-bar-height', bar.offsetHeight + 'px');
+            }
+            document.addEventListener('DOMContentLoaded', setBarHeight);
+            window.addEventListener('load', setBarHeight);
+            window.addEventListener('resize', setBarHeight);
+          })();
+        </script>
     {%- endif -%}
 
     {%- style -%}
@@ -215,7 +230,9 @@
                             </p>
                         {%- when 'title' -%}
                             <div class="product__title" {{ block.shopify_attributes }}>
-                                {% if product.title == "Ympossible Cream Light" %}
+                                {% if section.settings.title_override != blank %}
+                                    <h1>{{ section.settings.title_override | escape }}</h1>
+                                {% elsif product.title == "Ympossible Cream Light" %}
                                     <h1>Ympossible Cream <span class="light">Light</span></h1>
                                 {% elsif product.title == "Ympossible Cream Refill" %}
                                     <h1>Ympossible Cream <span class="light">Refill</span></h1>
@@ -226,9 +243,12 @@
                                 {% endif %}
                                 <a href="{{ product.url }}" class="product__title">
                                     <h2 class="h1">
-                                        {{ product.title | escape }}
+                                        {{ section.settings.title_override | default: product.title | escape }}
                                     </h2>
                                 </a>
+                                {%- if section.settings.title_subline != blank -%}
+                                    <p class="product__title-subline">{{ section.settings.title_subline }}</p>
+                                {%- endif -%}
                             </div>
 
                             {% comment %} Mobile description section {% endcomment %}
@@ -949,7 +969,7 @@
   })();
 </script>
 
-{%- if section.settings.mobile_lead_image != blank -%}
+{%- if section.settings.mobile_lead_image != blank or section.settings.mobile_lead_image_asset != blank -%}
   <script>
     // Mobile: the portrait lead image and the landscape gallery slides share one strip.
     // Size the strip to the slide in view so landscape slides don't leave a gap under them.
@@ -2390,6 +2410,29 @@
       "default": 36
     },
     {
+      "type": "header",
+      "content": "Set page"
+    },
+    {
+      "type": "checkbox",
+      "id": "set_layout",
+      "label": "Set page layout",
+      "info": "Hero styling of the Yoé set product pages.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "title_override",
+      "label": "Title override",
+      "info": "Optional. Shown instead of the product title, e.g. The Refill Reserve."
+    },
+    {
+      "type": "html",
+      "id": "title_subline",
+      "label": "Line under the title",
+      "info": "e.g. Ympossible Serum + Refill. Wrap each product in <span> to stack them on mobile."
+    },
+    {
       "type": "html",
       "id": "description_override",
       "label": "Description override",
@@ -2404,6 +2447,12 @@
       "id": "mobile_lead_image",
       "label": "Mobile lead image",
       "info": "First image of the mobile gallery. Leave empty to use the first product image."
+    },
+    {
+      "type": "text",
+      "id": "mobile_lead_image_asset",
+      "label": "Mobile lead image from theme assets",
+      "info": "Used when no mobile lead image is picked, e.g. set-hero-refill-reserve-ys-mobile.jpg (375:556)."
     },
     {
       "type": "header",

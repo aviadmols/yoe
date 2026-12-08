@@ -19,6 +19,16 @@
   assign desktop_gallery_first_image = section.settings[desktop_gallery_first_setting]
   assign desktop_gallery_count = 0
   assign show_desktop_gallery_override = false
+  # Set pages: with no gallery images picked, the desktop gallery lists the product's own images
+  assign desktop_gallery_from_product = false
+  if desktop_gallery_first_image == blank and section.settings.set_layout and product.images.size > 0
+    assign desktop_gallery_from_product = true
+    assign show_desktop_gallery_override = true
+    assign desktop_gallery_count = product.images.size
+    if desktop_gallery_count > 10
+      assign desktop_gallery_count = 10
+    endif
+  endif
   if desktop_gallery_first_image != blank
     assign show_desktop_gallery_override = true
     for index in (1..10)
@@ -125,7 +135,7 @@
         {%- assign desktop_position = 0 -%}
         {%- for index in (1..10) -%}
           {%- assign desktop_gallery_setting = 'desktop_gallery_image_' | append: index -%}
-          {%- assign desktop_image = section.settings[desktop_gallery_setting] -%}
+          {%- if desktop_gallery_from_product -%}{%- assign desktop_product_index = index | minus: 1 -%}{%- assign desktop_image = product.images[desktop_product_index] -%}{%- else -%}{%- assign desktop_image = section.settings[desktop_gallery_setting] -%}{%- endif -%}
           {%- if desktop_image != blank -%}
             {%- assign desktop_position = desktop_position | plus: 1 -%}
             <li
@@ -193,6 +203,25 @@
                     widths: '390, 600, 780, 1000, 1200, 1500',
                     alt: product.title
                 }}
+              </div>
+              </div>
+            </div>
+          {%- elsif section.settings.mobile_lead_image_asset != blank -%}
+            <div
+              class="product-media-container media-type-image media-fit-{{ section.settings.media_fit }} global-media-settings gradient"
+              style="--ratio: 0.6745; --preview-ratio: 0.6745;"
+            >
+              <div class="product__modal-opener product__modal-opener--image" style="width: 100%;">
+              <div class="product__media media media--transparent" style="aspect-ratio: 375 / 556;">
+                <img
+                  src="{{ section.settings.mobile_lead_image_asset | asset_url }}"
+                  alt="{{ product.title | escape }}"
+                  width="1119"
+                  height="1662"
+                  loading="eager"
+                  fetchpriority="high"
+                  sizes="100vw"
+                >
               </div>
               </div>
             </div>
@@ -390,7 +419,7 @@
           {%- assign desktop_thumbnail_position = 0 -%}
           {%- for index in (1..10) -%}
             {%- assign desktop_gallery_setting = 'desktop_gallery_image_' | append: index -%}
-            {%- assign desktop_image = section.settings[desktop_gallery_setting] -%}
+            {%- if desktop_gallery_from_product -%}{%- assign desktop_product_index = index | minus: 1 -%}{%- assign desktop_image = product.images[desktop_product_index] -%}{%- else -%}{%- assign desktop_image = section.settings[desktop_gallery_setting] -%}{%- endif -%}
             {%- if desktop_image != blank -%}
               {%- assign desktop_thumbnail_position = desktop_thumbnail_position | plus: 1 -%}
               <li

@@ -9,9 +9,14 @@
     {{ 'discovery-duo-formula-comparison-card.css' | asset_url | stylesheet_tag }}
   {%- endif -%}
 {%- endif -%}
+{%- assign is_enc_panel = false -%}
+{%- if is_pdp_layout and section.settings.pdp_side_mode == 'encapsulation' -%}
+  {%- assign is_enc_panel = true -%}
+  {{ 'set-encapsulation.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
 
 <section
-  class="dd-compare{% if is_pdp_layout %} dd-compare--pdp{% endif %}{% if is_pdp_card %} dd-compare--pdp-card{% endif %}{% render 'pdp-scroll-animate-class' %}"
+  class="dd-compare{% if is_pdp_layout %} dd-compare--pdp{% endif %}{% if is_pdp_card %} dd-compare--pdp-card{% endif %}{% if is_enc_panel %} dd-compare--enc{% endif %}{% render 'pdp-scroll-animate-class' %}"
   style="--dd-compare-padding-top: {{ section.settings.padding_top }}px; --dd-compare-padding-bottom: {{ section.settings.padding_bottom }}px;"
   aria-label="{{ section.settings.headline_prefix | default: '14 biotech actives' | escape }}"
 >
@@ -73,6 +78,56 @@
           {%- endif -%}
         </div>
 
+        {%- if is_enc_panel -%}
+          {%- comment -%}
+            Set pages: the panel beside the table explains the encapsulation (Figma "Advanced Encapsulation").
+            The diagram is artwork exported from the frame: desktop shows the diagram over a feature / benefit
+            table built from the mechanism blocks; mobile shows one image of the diagram and the four
+            mechanisms, with the same mechanisms kept as text for screen readers.
+          {%- endcomment -%}
+          <div class="dd-compare__enc">
+            {%- if section.settings.enc_title != blank -%}
+              <h2 class="dd-compare__enc-title">{{ section.settings.enc_title | escape }}</h2>
+            {%- endif -%}
+            {%- if section.settings.enc_body != blank -%}
+              <p class="dd-compare__enc-body">{{ section.settings.enc_body | escape }}</p>
+            {%- endif -%}
+            {%- if section.settings.enc_diagram_desktop != blank -%}
+              <picture class="dd-compare__enc-figure">
+                {%- if section.settings.enc_diagram_mobile != blank -%}
+                  <source media="(max-width: 749px)" srcset="{{ section.settings.enc_diagram_mobile | asset_url }}" width="351" height="397">
+                {%- endif -%}
+                <img
+                  class="dd-compare__enc-diagram"
+                  src="{{ section.settings.enc_diagram_desktop | asset_url }}"
+                  alt="{{ section.settings.enc_diagram_alt | escape }}"
+                  width="780"
+                  height="400"
+                  loading="lazy"
+                >
+              </picture>
+            {%- endif -%}
+            <div class="dd-compare__enc-features">
+              <div class="dd-compare__enc-head" aria-hidden="true">
+                <span>{{ section.settings.enc_feature_label | escape }}</span>
+                <span>{{ section.settings.enc_benefit_label | escape }}</span>
+              </div>
+              <ul class="dd-compare__enc-list">
+                {%- for block in section.blocks -%}
+                  {%- if block.type == 'mechanism' -%}
+                    <li class="dd-compare__enc-row" {{ block.shopify_attributes }}>
+                      {%- if block.settings.icon != blank -%}
+                        {{ block.settings.icon | image_url: width: 120 | image_tag: loading: 'lazy', class: 'dd-compare__enc-icon', alt: '' }}
+                      {%- endif -%}
+                      <strong class="dd-compare__enc-feature">{{ block.settings.feature | default: block.settings.title | escape | newline_to_br }}</strong>
+                      <span class="dd-compare__enc-benefit">{{ block.settings.benefit | default: block.settings.text | escape | newline_to_br }}</span>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </div>
+          </div>
+        {%- else -%}
         {%- assign side_panel_desktop = section.settings.side_panel_desktop_image | default: section.settings.side_panel_image -%}
         {%- assign side_panel_mobile = section.settings.side_panel_mobile_image | default: section.settings.side_panel_image -%}
         <div class="dd-compare__side-panel{% if side_panel_mobile != blank %} dd-compare__side-panel--has-mobile{% endif %}" aria-hidden="true">
@@ -97,6 +152,7 @@
             </picture>
           {%- endif -%}
         </div>
+        {%- endif -%}
       </div>
     {%- else -%}
       <header class="dd-compare__header">
@@ -286,6 +342,23 @@
     { "type": "image_picker", "id": "side_panel_desktop_image", "label": "Side panel desktop image" },
     { "type": "image_picker", "id": "side_panel_mobile_image", "label": "Side panel mobile image" },
     { "type": "text", "id": "side_panel_alt", "label": "Side panel image alt text" },
+    {
+      "type": "select",
+      "id": "pdp_side_mode",
+      "label": "Side panel content",
+      "options": [
+        { "value": "image", "label": "Image" },
+        { "value": "encapsulation", "label": "Advanced encapsulation (set pages)" }
+      ],
+      "default": "image"
+    },
+    { "type": "text", "id": "enc_title", "label": "Encapsulation title", "default": "Advanced Encapsulation" },
+    { "type": "textarea", "id": "enc_body", "label": "Encapsulation text" },
+    { "type": "text", "id": "enc_diagram_desktop", "label": "Encapsulation diagram (theme asset file, desktop)", "default": "set-encapsulation-diagram-desktop.png" },
+    { "type": "text", "id": "enc_diagram_mobile", "label": "Encapsulation diagram and mechanisms (theme asset file, mobile)", "default": "set-encapsulation-mobile.png" },
+    { "type": "text", "id": "enc_diagram_alt", "label": "Encapsulation diagram alt text", "default": "Encapsulated actives cross the surface and the epidermis and are released in the dermis" },
+    { "type": "text", "id": "enc_feature_label", "label": "Feature column heading", "default": "Feature" },
+    { "type": "text", "id": "enc_benefit_label", "label": "Benefit column heading", "default": "Benefit" },
     { "type": "richtext", "id": "ingredients_list", "label": "Full ingredients list" },
     { "type": "text", "id": "ingredients_button_label", "label": "Ingredients button label", "default": "See full ingredients list" },
     { "type": "header", "content": "Landing page diagram" },
@@ -339,7 +412,9 @@
       "settings": [
         { "type": "image_picker", "id": "icon", "label": "Icon" },
         { "type": "text", "id": "title", "label": "Title", "default": "Shielded" },
-        { "type": "text", "id": "text", "label": "Text", "default": "Each active protected at peak potency." }
+        { "type": "text", "id": "text", "label": "Text", "default": "Each active protected at peak potency." },
+        { "type": "textarea", "id": "feature", "label": "Feature (set pages, desktop table)", "info": "Line breaks are kept." },
+        { "type": "textarea", "id": "benefit", "label": "Benefit (set pages, desktop table)", "info": "Line breaks are kept." }
       ]
     },
     {

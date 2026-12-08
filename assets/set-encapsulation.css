@@ -1,0 +1,349 @@
+/* Set pages: SynerGenius table + "Advanced Encapsulation" card (discovery-duo-formula-comparison,
+   pdp_side_mode: encapsulation). Figma: Sets Page Desktop 89-307 / 89-596 (1920 frame, 1rem = 20px)
+   and Mobile 89-1547 / 89-1702 (375 frame, px). Loaded after the PDP and card styles. */
+
+.dd-compare--enc .dd-compare__enc-title {
+  margin: 0;
+  color: #666460;
+  font-family: "Open Sans", sans-serif;
+  font-weight: 419;
+  line-height: 1;
+  text-transform: uppercase;
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+}
+
+.dd-compare--enc .dd-compare__enc-body {
+  margin: 0;
+  color: #666460;
+  font-family: "Open Sans", sans-serif;
+  font-weight: 400;
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+}
+
+.dd-compare--enc .dd-compare__enc-figure {
+  display: block;
+}
+
+.dd-compare--enc .dd-compare__enc-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dd-compare--enc .dd-compare__enc-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Mobile: the SynerGenius card, a 15px grey gap, then the encapsulation card ---------- */
+@media screen and (max-width: 749px) {
+  .dd-compare--enc.dd-compare--pdp {
+    padding: 15px 0 0;
+    background: #f7f6f4;
+  }
+
+  .dd-compare--enc .dd-compare__pdp-main {
+    padding: 45px 0 35px;
+    background: #fff;
+  }
+
+  .dd-compare--enc .dd-compare__body--pdp {
+    margin-top: 7px;
+    padding-top: 0;
+  }
+
+  .dd-compare--enc .dd-compare__table {
+    margin-top: 19px;
+  }
+
+  .dd-compare--enc .dd-compare__table-head {
+    padding-bottom: 17.5px;
+  }
+
+  .dd-compare--enc .dd-compare__table-head,
+  .dd-compare--enc .dd-compare__table-row {
+    min-height: 35.5px;
+  }
+
+  /* HYALURONIC / ACID and TRANEXAMIC / ACID wrap, GROWTH FACTOR stays on one line (Figma) */
+  .dd-compare--enc .dd-compare__active-name {
+    max-width: 110px;
+  }
+
+  .dd-compare--enc .dd-compare__active-action {
+    border: 0.5px solid rgba(171, 41, 32, 0.65); /* hairline, #cb7973 on white */
+  }
+
+  .dd-compare--enc .dd-compare__enc {
+    margin-top: 15px;
+    padding: 0 0 22.5px;
+    background: #fff;
+  }
+
+  .dd-compare--enc .dd-compare__enc-title {
+    max-width: 260px; /* two lines: ADVANCED / ENCAPSULATION */
+    padding: 20px 0 0 31px;
+    font-size: 28px; /* type as the Advanced Encapsulation section on the cream pages */
+    line-height: 33.6px;
+    letter-spacing: 2.8px;
+  }
+
+  .dd-compare--enc .dd-compare__enc-body {
+    box-sizing: border-box;
+    max-width: 280px; /* ends line 2 at "surface" */
+    margin-top: 6.5px;
+    padding-left: 31px;
+    font-size: 12px;
+    font-weight: 430;
+    line-height: 14.4px;
+    letter-spacing: 0.4px;
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 83;
+  }
+
+  .dd-compare--enc .dd-compare__enc-figure {
+    width: 351px;
+    max-width: calc(100% - 20px);
+    margin: 29.5px auto 0 10px;
+  }
+
+  /* The mobile artwork already shows the four mechanisms; keep them as text for screen readers */
+  .dd-compare--enc .dd-compare__enc-features {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Tablet: one column, the encapsulation card under the table ---------- */
+@media screen and (min-width: 750px) and (max-width: 1100px) {
+  .dd-compare--enc .dd-compare__pdp-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.5rem;
+    background: transparent;
+  }
+
+  .dd-compare--enc .dd-compare__pdp-main,
+  .dd-compare--enc .dd-compare__enc {
+    background: #fff;
+  }
+
+  .dd-compare--enc .dd-compare__pdp-main {
+    padding-block: 3rem;
+  }
+
+  .dd-compare--enc .dd-compare__enc {
+    padding: 3rem clamp(2rem, 5vw, 4rem);
+  }
+}
+
+/* ---------- Desktop and tablet: the card content ---------- */
+@media screen and (min-width: 750px) {
+  /* Type as the SynerGenius headline, body and table beside it (the Serum page's sizes) */
+  .dd-compare--enc .dd-compare__enc-title {
+    font-size: 2.355rem;
+    line-height: 2.735rem;
+    letter-spacing: 0.2rem;
+  }
+
+  .dd-compare--enc .dd-compare__enc-body {
+    max-width: 29.5rem;
+    margin-top: 1.55rem;
+    font-size: 0.8rem;
+    font-weight: 401;
+    line-height: 1.04rem;
+    letter-spacing: 0.02rem;
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 85;
+  }
+
+  .dd-compare--enc .dd-compare__enc-figure {
+    max-width: 39rem;
+    margin-top: 4rem;
+  }
+
+  .dd-compare--enc .dd-compare__enc-features {
+    max-width: 39rem;
+    margin-top: 4.135rem;
+    color: #666460;
+    font-family: "Open Sans", sans-serif;
+  }
+
+  .dd-compare--enc .dd-compare__enc-head,
+  .dd-compare--enc .dd-compare__enc-row {
+    display: grid;
+    grid-template-columns: 4.67rem minmax(0, 14.62rem) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .dd-compare--enc .dd-compare__enc-head {
+    grid-template-columns: minmax(0, 19.4rem) minmax(0, 1fr);
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 401;
+    line-height: 1;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 85;
+  }
+
+  .dd-compare--enc .dd-compare__enc-row {
+    padding: 1.075rem 0;
+  }
+
+  .dd-compare--enc .dd-compare__enc-row + .dd-compare__enc-row {
+    border-top: 1px solid #a3a2a0;
+  }
+
+  .dd-compare--enc .dd-compare__enc-icon {
+    grid-column: 1;
+    width: auto;
+    max-width: 100%;
+    height: 2.65rem;
+  }
+
+  .dd-compare--enc .dd-compare__enc-feature {
+    grid-column: 2;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 0.865rem;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 85;
+  }
+
+  .dd-compare--enc .dd-compare__enc-benefit {
+    grid-column: 3;
+    font-size: 0.8rem;
+    font-weight: 401;
+    line-height: 0.96rem;
+    letter-spacing: 0.02rem;
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 85;
+  }
+}
+
+/* ---------- Desktop: two equal white cards on the grey band ---------- */
+@media screen and (min-width: 1101px) {
+  .dd-compare--enc.dd-compare--pdp-card {
+    padding-top: 2.85rem; /* 57px grey band above the cards */
+    padding-left: 1.8rem;
+    padding-right: 1.85rem;
+  }
+
+  .dd-compare--enc .dd-compare__pdp-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 1.35rem;
+    background: transparent;
+  }
+
+  .dd-compare--enc .dd-compare__pdp-main,
+  .dd-compare--enc .dd-compare__enc {
+    background: #fff;
+  }
+
+  .dd-compare--enc.dd-compare--pdp-card .dd-compare__pdp-main {
+    padding: 2.95rem 1.86rem 3.29rem 3.02rem;
+  }
+
+  .dd-compare--enc .dd-compare__enc {
+    padding: 2.95rem 3.25rem 1.4rem 3.2rem;
+  }
+
+  .dd-compare--enc.dd-compare--pdp-card .dd-compare__header--pdp {
+    display: block;
+  }
+
+  /* Headline, body and table type as on the Serum page */
+  .dd-compare--enc.dd-compare--pdp-card .dd-compare__headline--pdp {
+    font-size: 2.355rem;
+    line-height: 2.735rem;
+    letter-spacing: 0.2rem;
+  }
+
+  .dd-compare--enc.dd-compare--pdp-card .dd-compare__headline--pdp .dd-compare__reg {
+    top: 0.3em;
+    margin-left: 0.07em;
+    font-size: 0.5em;
+  }
+
+  .dd-compare--enc.dd-compare--pdp-card .dd-compare__header--pdp {
+    margin-bottom: 2.32rem;
+  }
+
+  .dd-compare--enc.dd-compare--pdp-card .dd-compare__table-head {
+    margin-bottom: 1.24rem;
+  }
+
+  .dd-compare--enc.dd-compare--pdp-card .dd-compare__body--pdp {
+    max-width: 31rem;
+    margin-top: 1.55rem;
+    padding-top: 0;
+    font-size: 0.8rem;
+    font-weight: 401;
+    line-height: 1.04rem;
+    letter-spacing: 0.02rem;
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 85;
+  }
+
+  .dd-compare--enc.dd-compare--pdp-card .dd-compare__table {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .dd-compare--enc.dd-compare--pdp-card .dd-compare__table-head,
+  .dd-compare--enc.dd-compare--pdp-card .dd-compare__table-row {
+    grid-template-columns: 12.33rem 5.6rem minmax(0, 1fr);
+  }
+
+  .dd-compare--enc.dd-compare--pdp-card .dd-compare__table-row {
+    box-sizing: border-box;
+    min-height: 2.715rem;
+    border-bottom: 1px solid #a3a2a0;
+  }
+
+  .dd-compare--enc.dd-compare--pdp-card .dd-compare__table-head span:last-child,
+  .dd-compare--enc.dd-compare--pdp-card .dd-compare__table-row span:last-child {
+    padding-left: 2.55rem;
+  }
+
+  .dd-compare--enc.dd-compare--pdp-card .dd-compare__ingredients-btn {
+    width: 16.4rem;
+    min-height: 3.53rem;
+    margin: 2.7rem 0 0 0.07rem;
+  }
+
+  .dd-compare--enc.dd-compare--pdp-card .dd-compare__active-name {
+    line-height: 1.15;
+  }
+
+  .dd-compare--enc.dd-compare--pdp-card .dd-compare__active-icon,
+  .dd-compare--enc.dd-compare--pdp-card .dd-compare__active-dot {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
+  .dd-compare--enc.dd-compare--pdp-card .dd-compare__table-row span:last-child {
+    font-size: 0.8rem;
+    font-weight: 401;
+    line-height: 0.96rem;
+    letter-spacing: 0.02rem;
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 85;
+  }
+
+  .dd-compare--enc.dd-compare--pdp-card .dd-compare__active-action {
+    width: 5.6rem;
+    height: 1.75rem;
+  }
+}

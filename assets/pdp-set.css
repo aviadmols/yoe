@@ -1,0 +1,1006 @@
+/* Yoé set product pages (Figma "Sets Page" frames). Loaded only when the main product
+   section has "Set page layout" on. Desktop values: 1920px frame, 1rem = 20px.
+   Mobile values: 375px frame, 1rem = 12px. */
+
+.main-product-section--set .product__title-subline {
+  margin: 0.35rem 0 0;
+  color: #666460;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+}
+
+.main-product-section--set .product__title-subline span {
+  display: block;
+}
+
+.product-card .product-subtitle {
+  color: #666460;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* ==========================================================================
+   "You might also like.." on set pages (Figma 89-460): title on the left, two
+   538px-tall pack shots with the name and contents centred under them.
+   Scoped to set pages; the shared section keeps its look elsewhere.
+   ========================================================================== */
+@media screen and (min-width: 750px) {
+  body:has(.main-product-section--set) .product_detail_related_product_sec {
+    display: flex;
+    align-items: flex-start;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  body:has(.main-product-section--set) .product_detail_related_product_sec .text-area {
+    flex: 0 0 auto;
+    width: 35.9rem; /* 208px margin + 510px to the first image */
+    padding: 0 0 0 10.4rem;
+    box-sizing: border-box;
+    display: block;
+  }
+
+  body:has(.main-product-section--set) .product_detail_related_product_sec .in_text-area {
+    width: auto;
+    margin: 0;
+    padding-top: 12.4rem; /* first cap line 263px below the image top */
+  }
+
+  body:has(.main-product-section--set) .product_detail_related_product_sec .text-heading {
+    max-width: 6.6em; /* breaks after "MIGHT" as in the frame (type size: the shared section's) */
+    margin: 0;
+    text-align: left;
+  }
+
+  /* A real slider (swipe / drag), clipped at the title column */
+  body:has(.main-product-section--set) .product_detail_related_product_sec .carousel-area {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  body:has(.main-product-section--set) .product_detail_related_product_sec .swiper-container {
+    width: 100% !important;
+    overflow: hidden !important;
+    cursor: grab;
+  }
+
+  body:has(.main-product-section--set) .product_detail_related_product_sec .swiper-container:active {
+    cursor: grabbing;
+  }
+
+  /* The 293px gap is padding, so Swiper measures it with the slide (spaceBetween is 0 on set pages) */
+  body:has(.main-product-section--set) .product_detail_related_product_sec .swiper-slide.product-card:not(:last-child) {
+    padding-right: 14.65rem !important;
+  }
+
+  body:has(.main-product-section--set) .product_detail_related_product_sec .swiper-slide.product-card:last-child {
+    padding-right: 5.2rem !important;
+  }
+
+  body:has(.main-product-section--set) .product_detail_related_product_sec .swiper-slide.product-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 0 0 auto !important;
+    width: max-content !important;
+    max-width: none !important;
+    box-sizing: content-box !important;
+    margin: 0 !important;
+  }
+
+  body:has(.main-product-section--set) .product_detail_related_product_sec .slider_card_image {
+    width: auto !important;
+    max-width: none !important;
+    height: 26.9rem !important;
+    max-height: none !important;
+    padding: 0 !important;
+    object-fit: contain !important;
+  }
+
+  body:has(.main-product-section--set) .product_detail_related_product_sec .product-name {
+    position: static;
+    margin: 2.52rem 0 0 !important;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  body:has(.main-product-section--set) .product_detail_related_product_sec .product-subtitle {
+    margin: 0.12rem -10rem 0 !important; /* wide lines centre on the pack shot without widening the card */
+    font-size: 0.98rem;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+}
+
+/* ==========================================================================
+   Desktop hero (Figma 89-8 / 89-684)
+   ========================================================================== */
+@media screen and (min-width: 750px) {
+  /* Transparent header over the hero, with the thin rule under it */
+  body:has(.main-product-section--set) .header_sections .header-wrapper {
+    border-bottom: 1px solid rgba(102, 100, 96, 0.55);
+  }
+
+  .main-product-section--set .product__title-subline span {
+    display: inline;
+  }
+
+  .main-product-section--set .product__title-subline span + span::before {
+    content: " · ";
+  }
+
+  /* Hero image at full width from the top, like the 1920 frame (cover would scale it up
+     to the viewport height). Taller viewports continue in the image's edge colour. */
+  .main-product-section--set .custom-background-overlay {
+    background-size: 100% auto;
+    background-position: center top;
+  }
+
+  .main-product-section--set:not(.main-product-section--dark) .custom-background-overlay {
+    background-color: #e1e1e1;
+  }
+
+  /* Collection (dark) hero: the design darkens the right side behind the white info
+     column (Figma "Rectangle 920", multiplied over the photo from 52% to 73% across). */
+  .main-product-section--set.main-product-section--dark .custom-background-overlay {
+    background-color: #d6d4d3;
+    background-position: center top;
+  }
+
+  .main-product-section--set.main-product-section--dark .custom-background-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(188, 170, 173, 0) 52%, rgb(188, 170, 173) 73%);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+
+  /* The hero is as tall as the product info: the gallery sits behind it and
+     sticks, instead of the first product image setting the height. */
+  .main-product-section--set .product .grid__item.product__media-wrapper {
+    position: relative;
+    margin-top: 0;
+    min-height: 0;
+    align-self: stretch;
+  }
+
+  .main-product-section--set media-gallery.product__column-sticky {
+    position: absolute !important;
+    inset: 0;
+    height: auto;
+  }
+
+  .main-product-section--set media-gallery > slider-component.slider-right-thumnail {
+    position: sticky !important;
+    top: 0;
+    left: auto;
+    margin-left: 6.3rem;
+    width: calc(100% - 6.3rem);
+    height: 100vh;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 150px 1.5rem 30px;
+    box-sizing: border-box;
+  }
+
+  .main-product-section--set media-gallery > slider-component.slider-right-thumnail .product__media-item {
+    max-width: calc((100vh - 180px) * 0.667);
+    margin: 0 auto;
+  }
+
+  /* Info column: 1228px from the left, 517px wide */
+  .main-product-section--set .product__info-wrapper.grid__item {
+    padding: 9.42rem 0 1.05rem;
+  }
+
+  .main-product-section--set .product__info-container {
+    color: #666460;
+  }
+
+  /* Title + subline */
+  .main-product-section--set .product__title {
+    margin: 0 !important;
+  }
+
+  /* Type sizes in the info column match the other product pages (the Serum page's hero) */
+  .main-product-section--set .product__title h1 {
+    margin: 0;
+    color: #666460;
+    font-family: "Open Sans", sans-serif;
+    font-size: 2rem;
+    font-weight: 538;
+    line-height: 2.42rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 80;
+  }
+
+  .main-product-section--set .product__title-subline {
+    margin: 0.645rem 0 0;
+    font-size: 1.2rem;
+    line-height: 1.5rem;
+    letter-spacing: 0.125em;
+  }
+
+  .main-product-section--set .custom-review-stars {
+    margin: 1.085rem 0 0 !important;
+  }
+
+  /* Tagline + short description */
+  .main-product-section--set .product__description {
+    margin: 0.3rem 0 0 !important;
+  }
+
+  .main-product-section--set .product__description h3 {
+    margin: 0;
+    color: #666460;
+    font-size: 0.86rem;
+    font-weight: 550;
+    line-height: 1.405rem;
+    letter-spacing: 0.015rem;
+    text-transform: none;
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 85;
+  }
+
+  .main-product-section--set .product__description.rte p {
+    margin: 0.23rem 0 0;
+    color: #666460;
+    font-size: 0.78rem;
+    font-weight: 413;
+    line-height: 1.015rem;
+    letter-spacing: 0.01rem;
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 87;
+  }
+
+  /* Benefit icons: small, left aligned */
+  .main-product-section--set .pdp-benefit-icons {
+    justify-content: flex-start;
+    gap: 1.6rem;
+    margin: 0.57rem 0 0.475rem;
+    padding-left: 0.6rem;
+  }
+
+  .main-product-section--set .pdp-benefit-icons__item {
+    gap: 0.55rem;
+  }
+
+  .main-product-section--set .pdp-benefit-icons__icon {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
+  .main-product-section--set .pdp-benefit-icons__label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.28rem;
+    letter-spacing: 0.08rem;
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 86;
+  }
+
+  /* Accordions: 47.5px rows */
+  .main-product-section--set .product__accordion.accordion {
+    margin: 0 !important;
+    border-top: 0;
+    border-bottom: 1px solid #b4b3b2;
+  }
+
+  .main-product-section--set .product__accordion summary {
+    min-height: 2.325rem;
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+  }
+
+  .main-product-section--set .product__accordion .summary__title {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    padding: 0;
+  }
+
+  /* The title's line box sits high in the row; the design centres the caps on the + */
+  .main-product-section--set .product__accordion .summary__title h2 {
+    position: relative;
+    top: 0.375rem;
+    margin: 0 !important;
+  }
+
+  .main-product-section--set .product__accordion .summary__title h2.h4.accordion__title.inline-richtext {
+    color: #666460;
+    font-size: 0.8rem;
+    font-weight: 655;
+    line-height: 1.2;
+    letter-spacing: 0.1rem;
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 75;
+  }
+
+  /* Badges */
+  /* 70px items 10px apart, as on the Serum page, so the labels wrap between words */
+  .main-product-section--set ul.icon-with-text.icon-with-text--horizontal.list-unstyled {
+    gap: 0.5rem;
+    margin: 1.45rem 0 0 !important;
+  }
+
+  .main-product-section--set ul.icon-with-text.icon-with-text--horizontal.list-unstyled li.icon-with-text__item {
+    width: 3.5rem !important;
+    margin: 0 !important;
+  }
+
+  .main-product-section--set li.icon-with-text__item img {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+
+  .main-product-section--set ul.icon-with-text.icon-with-text--horizontal.list-unstyled li.icon-with-text__item span.h4 {
+    margin-top: 0.28rem;
+    font-size: 0.56rem;
+    font-weight: 350;
+    line-height: 0.73rem;
+    letter-spacing: 0.05rem;
+    text-align: center;
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 86;
+  }
+
+  /* Purchase row: transparent, thin grey border */
+  .main-product-section--set .yoe-buy-module .loop-one-time-purchase-option-position {
+    margin-top: 2rem !important;
+  }
+
+  .main-product-section--set .yoe-buy-module .loop-one-time-purchase-option,
+  .main-product-section--set .yoe-buy-module .loop-one-time-purchase-option.loop-selected-selling-plan-group {
+    min-height: 3.025rem;
+    column-gap: 0;
+    padding: 0 1.75rem 0 0.95rem !important;
+    border: 1px solid #b4b3b2 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .main-product-section--set .yoe-buy-module .loop-one-time-purchase-option-radio {
+    width: 0.8rem !important;
+    height: 0.8rem !important;
+    margin-right: 0.98rem !important;
+    border: 1px solid #666460 !important;
+    background: transparent !important;
+  }
+
+  .main-product-section--set .yoe-buy-module .loop-one-time-purchase-option-radio:checked {
+    border-color: #666460 !important;
+  }
+
+  .main-product-section--set .yoe-buy-module .loop-one-time-purchase-option-labell,
+  .main-product-section--set .yoe-buy-module .loop-one-time-purchase-option-price-amountl {
+    color: #666460 !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    line-height: 1.02rem !important;
+    letter-spacing: 0.015rem !important;
+    font-stretch: 100% !important;
+    font-variation-settings: "wdth" 85 !important;
+  }
+
+  .main-product-section--set .yoe-buy-module .loop-one-time-purchase-option-price-amountl {
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+    line-height: 1.5rem !important;
+    letter-spacing: 0.085rem !important;
+    font-variation-settings: "wdth" 78 !important;
+  }
+
+  /* Add to cart: no price in the label */
+  /* The buy blocks' own margins collapse into 30px gaps; the design has 23px and 24.5px */
+  .main-product-section--set .yoe-buy-module .no-js-hidden.kk,
+  .main-product-section--set .yoe-buy-module .loop-one-time-purchase-option-position {
+    margin-bottom: 0 !important;
+  }
+
+  .main-product-section--set .yoe-buy-module.product__info-container > div:not([class]),
+  .main-product-section--set .yoe-buy-module .product-form,
+  .main-product-section--set .yoe-buy-module .product-form__submit {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .main-product-section--set .yoe-buy-module .product-form__buttons {
+    margin: 1.15rem 0 0 !important;
+  }
+
+  .main-product-section--set .yoe-buy-module .product-form__submit {
+    min-height: 3.175rem;
+    background: #ab2920;
+    border-color: #ab2920;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.35rem;
+    letter-spacing: 0.03rem;
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 78;
+  }
+
+  .main-product-section--set .yoe-buy-module .product-form__submit .yoe-atc-price {
+    display: none;
+  }
+
+  .main-product-section--set .pdp-shipping-note {
+    margin: 1.225rem 0 0 !important;
+    color: #666460;
+    font-size: 0.85rem;
+    font-weight: 400;
+    line-height: 1.19rem;
+    letter-spacing: 0.02rem;
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 85;
+  }
+
+  /* Afterpay messaging is not in the set design */
+  .main-product-section--set .product__info-container > .shopify-app-block:has(square-placement) {
+    display: none;
+  }
+
+  /* Thumbnails: 75px squares, 97px apart */
+  .main-product-section--set span.explore {
+    top: 7.05rem !important;
+    left: 2.2rem !important;
+  }
+
+  .main-product-section--set .thumbnail-slider {
+    margin-top: 0 !important;
+    padding-top: 8.95rem !important;
+  }
+
+  .main-product-section--set span.explore {
+    margin-top: 0 !important;
+  }
+
+  .main-product-section--set .thumbnail-slider .thumbnail {
+    width: 3.75rem !important;
+    height: 3.75rem !important;
+    margin: 0 0 0 0.5rem !important;
+  }
+
+  .main-product-section--set .thumbnail-slider .thumbnail-list__item {
+    height: 4.85rem !important;
+  }
+
+  .main-product-section--set .thumbnail-slider .thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover !important;
+  }
+}
+
+@media screen and (min-width: 1191px) {
+  .main-product-section--set .product__info-wrapper.grid__item {
+    flex: 0 0 auto;
+    width: 25.85rem !important;
+    max-width: none !important;
+    margin: 0 0 0 calc(61.4rem - 50%);
+  }
+}
+
+/* ==========================================================================
+   Collection: dark hero (white type), desktop
+   ========================================================================== */
+@media screen and (min-width: 750px) {
+  /* Grey announcement bar as in the frame (pdp-hero-dark.css turns it red) */
+  body:has(.main-product-section--set.main-product-section--dark) .header_sections .announcement-bar-section .utility-bar,
+  body:has(.main-product-section--set.main-product-section--dark) .header_sections.homepageheader:not(.dark_header) .utility-bar--bottom-border {
+    background: #666460 !important;
+    border-bottom-color: #666460 !important;
+  }
+
+  body:has(.main-product-section--set.main-product-section--dark) .header_sections .header-wrapper {
+    border-bottom-color: rgba(255, 255, 255, 0.85);
+  }
+
+  .main-product-section--set.main-product-section--dark .product__info-wrapper.grid__item {
+    left: 0;
+    padding: 9.42rem 0 1.05rem;
+  }
+
+  /* Same title as the Refill Reserve (pdp-hero-dark.css sizes the single-product titles) */
+  .main-product-section--set.main-product-section--dark .product__info-wrapper .product__title h1 {
+    font-size: 2rem;
+    font-weight: 538;
+    line-height: 2.42rem;
+    letter-spacing: 0.09em;
+    font-variation-settings: "wdth" 80;
+  }
+
+  /* The Collection frame sets the two-line subline tighter, with the stars right under it */
+  .main-product-section--set.main-product-section--dark .product__title-subline {
+    margin-top: 0.395rem;
+  }
+
+  .main-product-section--set.main-product-section--dark .custom-review-stars {
+    margin-top: 0 !important;
+    /* white filled stars, as in the frame */
+    --oke-stars-foregroundColor: #fff;
+    --oke-stars-borderColor: #fff;
+  }
+
+  /* Same weights as the light hero (and the Serum page) */
+  .main-product-section--set.main-product-section--dark .product__info-wrapper .product__description h3 {
+    font-weight: 550;
+  }
+
+  .main-product-section--set.main-product-section--dark .product__info-wrapper .product__description p {
+    font-weight: 413;
+  }
+
+  .main-product-section--set.main-product-section--dark .product__info-container,
+  .main-product-section--set.main-product-section--dark .product__title h1,
+  .main-product-section--set.main-product-section--dark .product__title-subline,
+  .main-product-section--set.main-product-section--dark .product__description h3,
+  .main-product-section--set.main-product-section--dark .product__description.rte p,
+  .main-product-section--set.main-product-section--dark .pdp-benefit-icons__label,
+  .main-product-section--set.main-product-section--dark .product__accordion .summary__title h2.h4.accordion__title.inline-richtext,
+  .main-product-section--set.main-product-section--dark ul.icon-with-text.icon-with-text--horizontal.list-unstyled li.icon-with-text__item span.h4,
+  .main-product-section--set.main-product-section--dark .pdp-shipping-note {
+    color: #fff !important;
+  }
+
+  .main-product-section--set.main-product-section--dark .product__accordion.accordion {
+    border-bottom-color: rgba(255, 255, 255, 0.4);
+  }
+
+  .main-product-section--set.main-product-section--dark .yoe-buy-module .loop-one-time-purchase-option,
+  .main-product-section--set.main-product-section--dark .yoe-buy-module .loop-one-time-purchase-option.loop-selected-selling-plan-group {
+    border-color: rgba(255, 255, 255, 0.3) !important;
+  }
+
+  .main-product-section--set.main-product-section--dark .yoe-buy-module .loop-one-time-purchase-option-labell,
+  .main-product-section--set.main-product-section--dark .yoe-buy-module .loop-one-time-purchase-option-price-amountl {
+    color: #fff !important;
+  }
+
+  .main-product-section--set.main-product-section--dark .yoe-buy-module .loop-one-time-purchase-option-radio,
+  .main-product-section--set.main-product-section--dark .yoe-buy-module .loop-one-time-purchase-option-radio:checked {
+    border-color: #fff !important;
+  }
+}
+
+/* ==========================================================================
+   Mobile hero (Figma 89-1367 / 89-2026, 375px frame; px values)
+   Pack shot right under the announcement bar with the header over it, then a
+   white panel: 35px sides, 47.5px accordion rows, 54px purchase row, 64px button.
+   ========================================================================== */
+@media screen and (max-width: 749px) {
+  .main-product-section--set {
+    background: #fff;
+  }
+
+  .main-product-section--set .product {
+    padding-top: var(--set-bar-height, 43px) !important;
+  }
+
+  .main-product-section--set .product__media-wrapper {
+    margin: 0 !important;
+    min-height: calc(100vw * 556 / 375); /* the pack shot's full height (the gallery reports less) */
+  }
+
+  /* 375 x 556 pack shot, edge to edge (no gutter bleed, no peek) */
+  .main-product-section--set slider-component.slider-mobile-gutter {
+    width: 100% !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+  }
+
+  .main-product-section--set .product__media-list {
+    height: auto !important;
+  }
+
+  .main-product-section--set .product__media-list .product__media-item {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .main-product-section--set .product__media-list .product__media-item .product__media {
+    position: relative;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 375 / 556;
+    overflow: hidden;
+  }
+
+  .main-product-section--set .product__media-list .product__media-item .product__media img {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    object-fit: cover;
+  }
+
+  .main-product-section--set .product__media-list .product__media-item .product-media-container,
+  .main-product-section--set .product__media-list .product__media-item .product__modal-opener {
+    height: auto !important;
+  }
+
+  .main-product-section--set .product__info-wrapper.grid__item {
+    margin: 0 !important;
+    padding: 31px 35px 33px !important;
+    background: #fff;
+  }
+
+  .main-product-section--set .product__info-container {
+    color: #666460;
+  }
+
+  .main-product-section--set .product__title {
+    margin: 0 !important;
+  }
+
+  .main-product-section--set .product__title h1 {
+    margin: 0;
+    color: #666460;
+    font-family: "Open Sans", sans-serif;
+    font-size: 30px; /* type sizes as on the Serum page */
+    font-weight: 400;
+    line-height: 36px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 80;
+  }
+
+  .main-product-section--set .product__title-subline {
+    margin: 4.5px 0 0;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: 0.11em;
+  }
+
+  .main-product-section--set .custom-review-stars {
+    margin: 7px 0 0 !important;
+  }
+
+  .main-product-section--set .product__description {
+    margin: 10.5px 0 0 !important;
+  }
+
+  .main-product-section--set .product__description h3,
+  .main-product-section--set .product__description.rte h3 {
+    margin: 0;
+    color: #666460;
+    font-family: "Open Sans", sans-serif;
+    font-size: 14px !important;
+    font-weight: 550;
+    line-height: 19.6px !important;
+    letter-spacing: 0.3px;
+    text-transform: none;
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 85;
+  }
+
+  .main-product-section--set .product__description.rte p {
+    margin: 13px 0 0;
+    color: #666460;
+    font-size: 14px !important;
+    font-weight: 350;
+    line-height: 19.6px !important;
+    letter-spacing: 0.1px;
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 87;
+  }
+
+  .main-product-section--set .pdp-benefit-icons {
+    margin: 16px 0 0;
+  }
+
+  .main-product-section--set .pdp-benefit-icons__icon {
+    width: 29px;
+    height: 29px;
+  }
+
+  .main-product-section--set .pdp-benefit-icons__item {
+    gap: 14px;
+  }
+
+  .main-product-section--set .pdp-benefit-icons__label {
+    color: #666460;
+    font-size: 8.5px;
+    font-weight: 700;
+    line-height: 11.9px;
+    letter-spacing: 0.8px;
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 86;
+  }
+
+  .main-product-section--set .product__accordion.accordion {
+    margin: 0 !important;
+    border-top: 0;
+    border-bottom: 1px solid #666460;
+  }
+
+  .main-product-section--set .pdp-benefit-icons {
+    margin-bottom: 16.5px;
+  }
+
+  .main-product-section--set .product__accordion summary {
+    min-height: 46.5px;
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+  }
+
+  .main-product-section--set .product__accordion .summary__title {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    padding: 0;
+  }
+
+  .main-product-section--set .product__accordion .summary__title h2.h4.accordion__title.inline-richtext {
+    margin: 0 !important;
+    color: #666460;
+    font-size: 14px !important;
+    font-weight: 550;
+    line-height: 18.5px;
+    letter-spacing: 2px;
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 86;
+  }
+
+  .main-product-section--set .product__accordion summary > svg {
+    width: 16.5px;
+    height: 16.5px;
+    margin-right: -1px;
+  }
+
+  .main-product-section--set ul.icon-with-text.icon-with-text--horizontal.list-unstyled {
+    justify-content: space-between !important;
+    margin: 29px 0 0 !important;
+    gap: 0;
+  }
+
+  .main-product-section--set ul.icon-with-text.icon-with-text--horizontal.list-unstyled li.icon-with-text__item {
+    width: 62px !important; /* as on the Serum page */
+    margin: 0 !important;
+  }
+
+  .main-product-section--set ul.icon-with-text li.icon-with-text__item img {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .main-product-section--set ul.icon-with-text.icon-with-text--horizontal.list-unstyled li.icon-with-text__item span.h4 {
+    margin-top: 10px;
+    font-size: 10px !important;
+    font-weight: 350;
+    line-height: 13px !important;
+    letter-spacing: 0.9px;
+    text-align: center;
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 86;
+  }
+
+  .main-product-section--set ul.icon-with-text li.icon-with-text__item span.h4 {
+    display: block;
+    width: 62px !important;
+    min-width: 0 !important;
+    max-width: 62px !important;
+    margin-left: auto;
+    margin-right: auto;
+    white-space: normal !important;
+  }
+
+  .main-product-section--set .yoe-buy-module .no-js-hidden.kk,
+  .main-product-section--set .yoe-buy-module .loop-one-time-purchase-option-position {
+    margin-bottom: 0 !important;
+  }
+
+  .main-product-section--set .yoe-buy-module .loop-one-time-purchase-option-position {
+    margin-top: 26.5px !important;
+  }
+
+  .main-product-section--set .yoe-buy-module .loop-one-time-purchase-option,
+  .main-product-section--set .yoe-buy-module .loop-one-time-purchase-option.loop-selected-selling-plan-group {
+    min-height: 54.5px;
+    column-gap: 0;
+    padding: 0 27px 0 18px !important;
+    border: 1px solid #b4b3b2 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  .main-product-section--set .yoe-buy-module .loop-one-time-purchase-option-radio {
+    width: 14px !important;
+    height: 14px !important;
+    margin-right: 17px !important;
+    border: 1px solid #666460 !important;
+    background: transparent !important;
+  }
+
+  .main-product-section--set .yoe-buy-module .loop-one-time-purchase-option-radio:checked {
+    border-color: #666460 !important;
+  }
+
+  .main-product-section--set .yoe-buy-module .loop-one-time-purchase-option-labell,
+  .main-product-section--set .yoe-buy-module .loop-one-time-purchase-option-price-amountl {
+    color: #666460 !important;
+    font-size: 15px !important;
+    font-weight: 401 !important;
+    line-height: 18px !important;
+    letter-spacing: 0.3px !important;
+    font-stretch: 100% !important;
+    font-variation-settings: "wdth" 85 !important;
+  }
+
+  .main-product-section--set .yoe-buy-module .loop-one-time-purchase-option-price-amountl {
+    line-height: 21px !important;
+    letter-spacing: 1.4px !important;
+  }
+
+  .main-product-section--set .yoe-buy-module.product__info-container > div:not([class]),
+  .main-product-section--set .yoe-buy-module .product-form,
+  .main-product-section--set .yoe-buy-module .product-form__submit {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .main-product-section--set .yoe-buy-module .product-form__buttons {
+    margin: 14px 0 0 !important;
+  }
+
+  .main-product-section--set .yoe-buy-module .product-form__submit {
+    min-height: 64px;
+    background: #ab2920;
+    border-color: #ab2920;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 16.2px;
+    letter-spacing: 0.6px;
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 78;
+  }
+
+  .main-product-section--set .yoe-buy-module .product-form__submit .yoe-atc-price {
+    display: none;
+  }
+
+  .main-product-section--set .pdp-shipping-note {
+    margin: 18px 0 0 !important;
+    color: #666460;
+    font-size: 11.5px;
+    font-weight: 401;
+    line-height: 16.1px;
+    letter-spacing: 0.1px;
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 85;
+  }
+
+  .main-product-section--set .product__info-container > .shopify-app-block:has(square-placement) {
+    display: none;
+  }
+}
+
+/* Collection (dark theme) on mobile: the panel is the same white one as the other sets, so undo pdp-hero-dark's serum red and note indent */
+@media screen and (max-width: 749px) {
+  .main-product-section--set.main-product-section--dark .yoe-buy-module .product-form__submit {
+    background: #ab2920 !important;
+    border-color: #ab2920 !important;
+  }
+
+  .main-product-section--set.main-product-section--dark .pdp-shipping-note {
+    padding-left: 0;
+  }
+}
+
+/* Press quotes on set pages, mobile: spacing from Figma 89-1367; the masthead and quote keep the
+   shared section's type sizes, as on the other product pages.
+   The section styles itself through #id selectors, hence !important. */
+@media screen and (max-width: 749px) {
+  body:has(.main-product-section--set) .press-mentions {
+    /* the section wrapper adds 36px above and below: 242px block in all */
+    padding: 7.3px 0 7.7px !important;
+    min-height: 0 !important;
+  }
+
+  body:has(.main-product-section--set) .press-mentions .press-mention-item p {
+    max-width: none !important; /* lines are set by <br>s in the quotes */
+    padding-top: 12px !important;
+  }
+
+  body:has(.main-product-section--set) .press-mentions ul.slick-dots {
+    gap: 8px !important;
+    margin-top: 29px !important;
+  }
+
+  body:has(.main-product-section--set) .press-mentions ul.slick-dots li button,
+  body:has(.main-product-section--set) .press-mentions ul.slick-dots li button::before {
+    width: 5px !important;
+    height: 5px !important;
+  }
+}
+
+/* "You might also like" on set pages, mobile (Figma 89-1367): grey band, heading 48px under the band top,
+   bottles 256px tall with the name 36px under them. */
+@media screen and (max-width: 749px) {
+  body:has(.main-product-section--set) .product_detail_related_product_sec {
+    padding: 40px 0 40px !important;
+    background: #f7f6f4;
+  }
+
+  body:has(.main-product-section--set) .product_detail_related_product_sec .text-area {
+    padding: 0 !important;
+    background: transparent !important;
+  }
+
+  /* swiper's transformed track and slides are stacking contexts: give them the grey so the multiplied images blend into it */
+  body:has(.main-product-section--set) .product_detail_related_product_sec .swiper-wrapper,
+  body:has(.main-product-section--set) .product_detail_related_product_sec .swiper-slide {
+    background: #f7f6f4;
+  }
+
+  body:has(.main-product-section--set) .product_detail_related_product_sec .in_text-area {
+    margin: 0 auto !important;
+  }
+
+  body:has(.main-product-section--set) .product_detail_related_product_sec h2.text-heading {
+    max-width: 6.6em; /* breaks after "YOU MIGHT" (type size: the shared section's) */
+    margin: 0 auto !important;
+  }
+
+  body:has(.main-product-section--set) .product_detail_related_product_sec .swiper-container-product {
+    margin-top: 99px !important;
+    padding-left: 70px !important;
+  }
+
+  body:has(.main-product-section--set) .product_detail_related_product_sec .swiper-slide {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    width: max-content !important;
+    max-width: none !important;
+    padding: 0 76.6px 0 0 !important;
+    box-sizing: content-box !important;
+  }
+
+  body:has(.main-product-section--set) .product_detail_related_product_sec .slider_card_image {
+    width: auto !important;
+    height: 262px !important;
+    max-width: none !important;
+    max-height: none !important;
+    padding: 0 !important;
+    mix-blend-mode: multiply; /* the card shots have a white ground */
+  }
+
+  body:has(.main-product-section--set) .product_detail_related_product_sec .product-name {
+    margin: 26.9px 0 0 !important;
+    white-space: nowrap;
+  }
+
+  body:has(.main-product-section--set) .product_detail_related_product_sec .product-subtitle {
+    margin: 0 -10rem 0 !important;
+    font-size: 10.6px !important; /* same ratio to the name as on desktop */
+    line-height: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 1.4px !important;
+    font-stretch: 75% !important;
+    font-variation-settings: "wdth" 75 !important;
+    white-space: nowrap;
+  }
+
+  body:has(.main-product-section--set) .product_detail_related_product_sec .product-subtitle br {
+    display: none;
+  }
+}

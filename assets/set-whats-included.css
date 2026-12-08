@@ -1,0 +1,221 @@
+/* Set product pages: "What's included".
+   Mobile values: 375px Figma frame, root 12px. Desktop values: 1920px frame, root 20px (1rem = 20px). */
+.set-included {
+  --set-ink: #666460;
+  position: relative;
+  padding: 3.275rem 2.9167rem 4.5rem; /* heading cap 44px under the band; 35px sides */
+  background: #fff;
+  color: var(--set-ink);
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+}
+
+.set-included__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.set-included__heading {
+  margin: 0;
+  color: var(--set-ink);
+  font-size: 2.3333rem; /* 28px */
+  font-weight: 419;
+  line-height: 1;
+  letter-spacing: 0.2292rem; /* 2.75px */
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 75;
+}
+
+.set-included__nav {
+  display: none;
+}
+
+.set-included__track {
+  display: flex;
+  flex-direction: column;
+  gap: 3.9583rem; /* "Explore More" underline to the next image: 50px */
+  margin-top: 1.6417rem;
+}
+
+.set-included__item {
+  display: flex;
+  flex-direction: column;
+}
+
+.set-included__media {
+  width: 100%;
+  aspect-ratio: 305 / 406.67;
+  overflow: hidden;
+  background: #e6e6e6;
+}
+
+.set-included__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.set-included__copy {
+  padding-top: 1.3rem;
+}
+
+.set-included__title {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: var(--set-ink);
+  font-size: 1.375rem; /* 16.5px */
+  line-height: 1.75rem; /* 21px */
+  text-transform: uppercase;
+}
+
+.set-included__name {
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+
+.set-included__size {
+  font-weight: 300;
+  letter-spacing: 0.1em;
+}
+
+.set-included__text {
+  margin-top: 0.7083rem;
+  color: var(--set-ink);
+  font-family: "Open Sans", sans-serif;
+  font-size: 1.1667rem; /* 14px, as the product description text */
+  font-weight: 400;
+  line-height: 1.6333rem; /* 19.6px */
+  font-stretch: 87.5%;
+  font-variation-settings: "wdth" 87.5;
+}
+
+.set-included__text p {
+  margin: 0;
+}
+
+.set-included__link {
+  display: inline-block;
+  margin-top: 1.8333rem;
+  color: var(--set-ink);
+  font-family: "Open Sans", sans-serif;
+  font-size: 1.2917rem; /* 15.5px */
+  font-weight: 600;
+  font-stretch: 87.5%;
+  font-variation-settings: "wdth" 87.5;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+@media screen and (min-width: 750px) {
+  .set-included {
+    padding: 4.9rem 0 5.35rem 6.65rem; /* heading cap line 107px under the band; 133px left */
+    overflow: hidden;
+  }
+
+  .set-included__head {
+    padding-right: 17.3rem; /* arrows end 346px before the frame edge */
+  }
+
+  .set-included__heading {
+    font-size: 2.5rem; /* 50px */
+    letter-spacing: 0.175rem;
+  }
+
+  .set-included--carousel .set-included__nav {
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  .set-included__arrow {
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--set-ink);
+    cursor: pointer;
+  }
+
+  .set-included__arrow svg {
+    width: 0.55rem;
+    height: 1.05rem;
+  }
+
+  .set-included__arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .set-included__track {
+    flex-direction: row;
+    gap: 7.75rem; /* item pitch 839px */
+    margin-top: 2.15rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .set-included__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .set-included__item {
+    flex: 0 0 auto;
+    flex-direction: row;
+    gap: 1.45rem; /* 29px image to copy */
+    scroll-snap-align: start;
+  }
+
+  .set-included__media {
+    flex: 0 0 15.25rem; /* 305px */
+    width: 15.25rem;
+  }
+
+  .set-included__copy {
+    width: 17.45rem; /* 349px */
+    padding-top: 0.2rem;
+  }
+
+  /* copy is set semi-condensed in the desktop frame */
+  .set-included__copy,
+  .set-included__copy * {
+    font-family: "Open Sans", sans-serif;
+    font-stretch: 87.5%;
+    font-variation-settings: "wdth" 87.5;
+  }
+
+  .set-included__title {
+    display: block;
+    font-size: 0.9rem; /* 18px */
+    line-height: 1.2;
+  }
+
+  .set-included__name {
+    letter-spacing: 0.05em;
+    font-weight: 600;
+  }
+
+  .set-included__size {
+    margin-left: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+
+  .set-included__text {
+    margin-top: 1.05rem;
+    font-size: 0.78rem; /* 15.6px, as the product description text */
+    line-height: 1.015rem; /* 20.3px */
+  }
+
+  .set-included__link {
+    margin-top: 2.7rem;
+    font-size: 0.85rem; /* 17px */
+  }
+}

@@ -1,0 +1,633 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "benefit_icons_pdp": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'pdp-benefit-icons', icons: 'renews,firms,blurs,brightens' %}"
+          }
+        },
+        "collapsible_tab_mKjhEM": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Benefits",
+            "icon": "none",
+            "content": "<h4><span style=\"text-decoration:underline\"><strong>Ympossible Serum:</strong></span></h4><ul><li>Instantly blurs pores + fine lines</li><li>Boosts renewal + collagen</li><li>Visibly firms + lifts</li><li>Smooths lines + wrinkles</li><li>Refines texture</li><li>Brightens + evens tone</li><li>Reduces the look of dark spots</li><li>Hydrates + strengthens the barrier</li><li>Soothes + calms</li></ul>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_6RpJQj": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Full Description",
+            "icon": "check_mark",
+            "content": "<p>The lightweight texture and fast-absorbing, glowy finish of Ympossible Serum make it the first layer of any routine. Can be used day or night, suitable for all skin types including sensitive. Wear it as a makeup base or mix with foundation for healthy, radiant glass skin. For intensive renewal, use at night as a corrective treatment under Ympossible Cream or Ympossible Cream Light.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_WUPyXz": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "How to",
+            "icon": "check_mark",
+            "content": "<p>Apply 1 to 2 pumps to clean, dry skin on the face, neck, and décolletage. Use morning and evening before moisturizer. For best results, follow with Yoé Ympossible Cream or Ympossible Cream Light.</p>",
+            "page": ""
+          }
+        },
+        "icon_with_text_9jXtWM": {
+          "type": "icon-with-text",
+          "settings": {
+            "layout": "horizontal",
+            "icon_1": "apple",
+            "image_1": "shopify://shop_images/Group_1000004350_6565651c-a6aa-414b-a2da-e071a733dd50.svg",
+            "heading_1": "Ewg Verified",
+            "icon_2": "banana",
+            "image_2": "shopify://shop_images/Group_1000004349_e2e44436-e08d-4a8d-9176-3d45c9955229.svg",
+            "heading_2": "leap bunny certified",
+            "icon_3": "bottle",
+            "image_3": "shopify://shop_images/Group_1000004355_44c8c2b6-9f68-408c-895f-c81bc01e5b45.svg",
+            "heading_3": "Vegan",
+            "icon_4": "Cruelty-Free",
+            "image_4": "shopify://shop_images/Group_1000004353_71324ea1-781f-4655-8f7e-3e583bd443d7.svg",
+            "heading_4": "Fragrance Free",
+            "icon_5": "bottle",
+            "image_5": "shopify://shop_images/refil_icon_tag.svg",
+            "heading_5": "Refillable"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button"
+          }
+        },
+        "price_QRBtkG": {
+          "type": "price",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        },
+        "shipping_note_pdp": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'pdp-shipping-note' %}"
+          }
+        },
+        "afterpay_on_site_messaging_payments_messaging_pK7Gjz": {
+          "type": "shopify://apps/afterpay-on-site-messaging/blocks/payments-messaging/f45a5524-d177-4475-bf59-281efd2215a8",
+          "settings": {
+            "text_align": "inherit",
+            "margin_top": 16,
+            "margin_bottom": 16,
+            "color": "",
+            "size": "md",
+            "intro_text": "or",
+            "show_interest_free": true,
+            "payment_amount_is_bold": true,
+            "show_with": true,
+            "logo_type": "badge",
+            "logo_theme": "black-on-mint",
+            "modal_link_style": "circled-info-icon",
+            "modal_theme": "mint",
+            "breakpoint": 749,
+            "text_align_mobile": "inherit",
+            "margin_top_mobile": 16,
+            "margin_bottom_mobile": 16,
+            "show_lower_limit": true,
+            "show_upper_limit": true,
+            "show_if_outside_limits": true,
+            "product": "{{product}}"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "description",
+        "benefit_icons_pdp",
+        "collapsible_tab_mKjhEM",
+        "collapsible_tab_6RpJQj",
+        "collapsible_tab_WUPyXz",
+        "icon_with_text_9jXtWM",
+        "variant_picker",
+        "price_QRBtkG",
+        "buy_buttons",
+        "shipping_note_pdp",
+        "afterpay_on_site_messaging_payments_messaging_pK7Gjz"
+      ],
+      "custom_css": [],
+      "settings": {
+        "enable_sticky_info": true,
+        "media_size": "medium",
+        "constrain_to_viewport": false,
+        "media_fit": "cover",
+        "gallery_layout": "thumbnail_slider",
+        "media_position": "left",
+        "image_zoom": "none",
+        "mobile_thumbnails": "hide",
+        "hide_variants": true,
+        "enable_video_looping": true,
+        "padding_top": 0,
+        "padding_bottom": 12,
+        "set_layout": true,
+        "title_override": "The Refill Reserve",
+        "title_subline": "Ympossible Serum + Refill",
+        "description_override": "<h3>Advanced Multi-Corrective Bio-Renewal Concentrate. Refill Included.</h3><p>A potent treatment that instantly blurs the look of pores &amp; lines, visibly lifts, firms &amp; smooths wrinkles, and renews skin for a more even tone &amp; radiant glow. Gentle enough for daily use on sensitive skin. Powered by RetiCode™, a next-generation bio-retinoid, and by SynerGenius®, our proprietary biotech complex, through advanced encapsulation technology that delivers actives deeper for visible results. Comes with a matching refill, ready for when your bottle is empty.</p>",
+        "mobile_lead_image_asset": "set-hero-refill-reserve-ys-mobile.jpg",
+        "custom_background_asset": "set-hero-refill-reserve-ys-desktop.jpg",
+        "hero_theme": "light",
+        "hero_dark_background": "#3a0108"
+      }
+    },
+    "press": {
+      "type": "press-mention-custom",
+      "blocks": {
+        "quote_Hwqheb": {
+          "type": "quote",
+          "settings": {
+            "title": "COSMOPOLITAN",
+            "quote": "\"Behold: the rich-but-light skin-<br>soothing cream you didn’t know <br> you were missing.\""
+          }
+        },
+        "quote_jhJVDw": {
+          "type": "quote",
+          "settings": {
+            "title": "Oprah Daily",
+            "quote": "“It's so hard to find a rich,<br> luxurious anti-aging cream for <br> sensitive skin—but this is it!”"
+          }
+        },
+        "quote_6rxXmb": {
+          "type": "quote",
+          "settings": {
+            "title": "forbes",
+            "quote": "“In just a short time, this moisturizer <br> has become a go-to for some of the <br> biggest makeup artists.”"
+          }
+        },
+        "quote_CiB6tn": {
+          "type": "quote",
+          "settings": {
+            "title": "Glamour",
+            "quote": "“It does it all—it’s super <br> hydrating like a moisturizer but <br> also grips makeup like a primer”"
+          }
+        }
+      },
+      "block_order": [
+        "quote_Hwqheb",
+        "quote_jhJVDw",
+        "quote_6rxXmb",
+        "quote_CiB6tn"
+      ],
+      "custom_css": [
+        "{padding-top: 3rem; padding-bottom: 3rem;}",
+        ".press-mentions {background: #f7f6f5;}"
+      ],
+      "name": "Press Mentions",
+      "settings": {}
+    },
+    "whats_included": {
+      "type": "set-whats-included",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "image_asset": "set-included-ys.jpg",
+            "name": "Ympossible Serum",
+            "size": "30ML/1.0 FL.OZ",
+            "text": "<p>A potent treatment that instantly blurs the look of pores &amp; lines, visibly lifts, firms &amp; smooths wrinkles, and renews skin for a more even tone &amp; radiant glow. Gentle enough for daily use on sensitive skin. Powered by RetiCode™, a next-generation bio-retinoid, and by SynerGenius®, our proprietary biotech complex, through advanced encapsulation technology that delivers actives deeper for visible results.</p>",
+            "link": "shopify://products/ympossible-serum",
+            "link_label": "Explore More"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "image_asset": "set-included-ys-refill.jpg",
+            "name": "Ympossible Serum Refill",
+            "size": "30ML/1.0 FL.OZ",
+            "text": "<p>A potent treatment that instantly blurs the look of pores &amp; lines, visibly lifts, firms &amp; smooths wrinkles, and renews skin for a more even tone &amp; radiant glow. Gentle enough for daily use on sensitive skin. Powered by RetiCode™, a next-generation bio-retinoid, and by SynerGenius®, our proprietary biotech complex, through advanced encapsulation technology that delivers actives deeper for visible results.</p>",
+            "link": "shopify://products/ympossible-serum",
+            "link_label": "Explore More"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2"
+      ],
+      "settings": {
+        "heading": "What’s included"
+      }
+    },
+    "synergenius": {
+      "type": "discovery-duo-formula-comparison",
+      "blocks": {
+        "mechanism_1": {
+          "type": "mechanism",
+          "settings": {
+            "icon": "shopify://shop_images/11.png",
+            "title": "Shielded",
+            "text": "Each active protected at peak potency.",
+            "feature": "Shields actives\nfrom oxidation",
+            "benefit": "Maximum ingredient efficacy. No\nsurface degradation."
+          }
+        },
+        "mechanism_2": {
+          "type": "mechanism",
+          "settings": {
+            "icon": "shopify://shop_images/12.png",
+            "title": "Time-released",
+            "text": "Sustained delivery, longer-lasting.",
+            "feature": "Time-controlled\nrelease",
+            "benefit": "Sustained delivery\nfor deeper, longer-lasting results"
+          }
+        },
+        "mechanism_3": {
+          "type": "mechanism",
+          "settings": {
+            "icon": "shopify://shop_images/223.png",
+            "title": "Targeted",
+            "text": "Reaches deeper epidermal layers.",
+            "feature": "Targeted\ndelivery",
+            "benefit": "Delivered precisely where skin visibly\ntransforms."
+          }
+        },
+        "mechanism_4": {
+          "type": "mechanism",
+          "settings": {
+            "icon": "shopify://shop_images/Vector_1.png",
+            "title": "Gentle",
+            "text": "Suitable for sensitive, reactive skin.",
+            "feature": "Minimizes\nirritation",
+            "benefit": "High performance yet gentle, suitable for all skin\ntypes including sensitive and reactive skin."
+          }
+        },
+        "active_epidermal_growth_factor": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/desktop-vitamin-c.jpg",
+            "name": "Epidermal Growth Factor",
+            "action": "Renew",
+            "benefits": "Visibly renewed, younger-looking"
+          }
+        },
+        "active_vitamin_c": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/mobile-red-algae.jpg",
+            "name": "Vitamin C",
+            "action": "Firm",
+            "benefits": "Visibly firmer, lifted"
+          }
+        },
+        "active_hyaluronic_acid": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/desktop-hyaluronic-acid.jpg",
+            "name": "Hyaluronic Acid",
+            "action": "Plump",
+            "benefits": "Plumped, hydrated at every depth"
+          }
+        },
+        "active_tranexamic_acid": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/mobile-timut-pepper.jpg",
+            "name": "Tranexamic Acid",
+            "action": "Brighten",
+            "benefits": "Dark spots visibly reduced, brighter complexion"
+          }
+        },
+        "active_niacinamide": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/Protective_-_Niacinamide_1.png",
+            "name": "Niacinamide",
+            "action": "Refine",
+            "benefits": "Pores minimized, tone evened, barrier strengthened"
+          }
+        },
+        "active_ceramides": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/mobile-chebula.jpg",
+            "name": "Ceramides",
+            "action": "Protect",
+            "benefits": "Fortified, strengthened, barrier restored"
+          }
+        },
+        "active_vitamin_e": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/Hyaluronic_Acid_75814034-5f69-4cdc-9549-d79a71920723.png",
+            "name": "Vitamin E",
+            "action": "Fortify",
+            "benefits": "Protected against oxidative stress and free radicals"
+          }
+        },
+        "active_chebula": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/Vitamin_B.png",
+            "name": "Chebula",
+            "action": "Defend",
+            "benefits": "Defended against oxidative stress and environmental damage"
+          }
+        },
+        "active_diosmin": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/desktop-tranexamic-acid.jpg",
+            "name": "Diosmin",
+            "action": "Calm",
+            "benefits": "Visibly calmer, less reactive"
+          }
+        },
+        "active_red_algae": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/desktop-nicotiana-benthamiana.jpg",
+            "name": "Red Algae",
+            "action": "Shield",
+            "benefits": "Shielded from pollution and UV stress"
+          }
+        },
+        "active_timut_pepper": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/Squalene_b0fc49c7-dffd-43f8-bd65-732fe5460a52.png",
+            "name": "Timut Pepper",
+            "action": "Radiance",
+            "benefits": "Visibly brighter, more even-toned"
+          }
+        },
+        "active_rice_water": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/Hyaluronic_Acid_1.png",
+            "name": "Rice Water",
+            "action": "Smooth",
+            "benefits": "Smoother, more luminous"
+          }
+        },
+        "active_squalane": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/desktop-ceramides.jpg",
+            "name": "Squalane",
+            "action": "Nourish",
+            "benefits": "Deeply nourished, supple"
+          }
+        },
+        "active_panthenol": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/desktop-diosmin.jpg",
+            "name": "Panthenol",
+            "action": "Soothe",
+            "benefits": "Visibly soothed, restored"
+          }
+        }
+      },
+      "block_order": [
+        "mechanism_1",
+        "mechanism_2",
+        "mechanism_3",
+        "mechanism_4",
+        "active_epidermal_growth_factor",
+        "active_vitamin_c",
+        "active_hyaluronic_acid",
+        "active_tranexamic_acid",
+        "active_niacinamide",
+        "active_ceramides",
+        "active_squalane",
+        "active_panthenol",
+        "active_vitamin_e",
+        "active_chebula",
+        "active_diosmin",
+        "active_red_algae",
+        "active_timut_pepper",
+        "active_rice_water"
+      ],
+      "settings": {
+        "layout_mode": "pdp",
+        "pdp_style": "card",
+        "headline_prefix": "SynerGenius®",
+        "headline_accent": "",
+        "body": "SynerGenius® is a proprietary biotech complex, powered by advanced encapsulation technology that delivers actives deeper for visible results beyond the surface.",
+        "side_panel_desktop_image": "shopify://shop_images/ys-synergenius-panel-desktop.png",
+        "side_panel_mobile_image": "shopify://shop_images/ys-synergenius-panel-mobile.png",
+        "side_panel_alt": "",
+        "ingredients_list": "<p><strong>Ympossible Serum</strong></p><p>Water (Aqua/Eau), Glycerin, Oryza Sativa (Rice) Seed Water, Saccharomyces Ferment, Ethyl Macadamiate, Mannitol, Squalane, Niacinamide, Sodium Ascorbyl Phosphate, Tranexamic Acid, Hyaluronic Acid, Oligopeptide-1, Ferulic Acid, Tocopherol, Chlorella Vulgaris Extract, Porphyra Umbilicalis Extract, Terminalia Chebula Fruit Extract, Zanthoxylum Alatum Fruit Extract, Diosmin, Lactobacillus Ferment, Camelina Sativa Seed Oil, Helianthus Annuus (Sunflower) Seed Oil, Phosphatidylcholine, Lecithin, Pentylene Glycol, Propanediol, Lactic Acid, Malic Acid, Glyceryl Stearate, Cetyl Alcohol, Capryloyl Glycerin/Sebacic Acid Copolymer, Diheptyl Succinate, Sodium Stearoyl Glutamate, Sodium Acrylates Copolymer, Xanthan Gum, Cellulose, Decyl Glucoside, Citric Acid, Dipotassium Phosphate, Potassium Phosphate, Sodium Phytate, Sodium Chloride, Sodium Benzoate, Potassium Sorbate, Phenoxyethanol, Ethylhexylglycerin</p>",
+        "ingredients_button_label": "See full ingredients list",
+        "show_diagram": false,
+        "diagram_alt": "SynerGenius delivery diagram",
+        "diagram_label_1": "Surface",
+        "diagram_title_1": "Advanced encapsulation",
+        "diagram_label_2": "Epidermis",
+        "diagram_title_2": "Controlled release",
+        "diagram_label_3": "Dermis",
+        "diagram_title_3": "Targeted delivery within dermin",
+        "cta_product": "",
+        "cta_product_secondary": "",
+        "cta_go_to_checkout": false,
+        "cta_apply_discount": false,
+        "cta_checkout_discount_code": "",
+        "show_how_it_works": false,
+        "how_it_works_title": "Here's how it works",
+        "step_1": "Choose Ympossible Cream",
+        "step_2": "Refill added at no cost",
+        "step_3": "2 months of biotech-powered skincare",
+        "cta_label": "",
+        "cta_offer_display": "legacy",
+        "cta_discount_text": "| 20% OFF",
+        "cta_compare_price": "$235",
+        "cta_price": "$188",
+        "trust_1": "",
+        "trust_2": "",
+        "trust_3": "",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "pdp_side_mode": "encapsulation",
+        "enc_title": "Advanced Encapsulation",
+        "enc_body": "Advanced encapsulation technology gradually and precisely releases potent actives beyond the surface of the skin. Protecting ingredients at peak potency, maximizing efficacy, and minimizing irritation.",
+        "enc_diagram_desktop": "set-encapsulation-diagram-desktop.png",
+        "enc_diagram_mobile": "set-encapsulation-mobile.png",
+        "enc_feature_label": "Feature",
+        "enc_benefit_label": "Benefit"
+      }
+    },
+    "sustainability": {
+      "type": "Sustainability-Section",
+      "blocks": {
+        "feature_WrTeTM": {
+          "type": "feature",
+          "settings": {
+            "title_1": "Reusable cap",
+            "text_1": "made of minimum 50% post-consumer recycled content (PCR).",
+            "image": "shopify://shop_images/ys-sustainability-cap.png",
+            "title_2": "No adhesives",
+            "text_2": "Yoé emblem heat-fused into the cap, eliminating the need for adhesive."
+          }
+        },
+        "feature_CqNq8Q": {
+          "type": "feature",
+          "settings": {
+            "title_1": "Metal-free",
+            "text_1": "Metal-free spring within the pump optimized for recycling.",
+            "image": "shopify://shop_images/ys-sustainability-pump.png",
+            "title_2": "",
+            "text_2": ""
+          }
+        },
+        "feature_bJNGBk": {
+          "type": "feature",
+          "settings": {
+            "title_1": "PCR GLASS",
+            "text_1": "Glass bottles are composed of at minimum 50% PCR",
+            "image": "shopify://shop_images/ys-sustainability-bottle.png",
+            "title_2": "Refillable bottles",
+            "text_2": "Made of minimum 50% post-consumer recycled content (PCR)"
+          }
+        }
+      },
+      "block_order": [
+        "feature_WrTeTM",
+        "feature_CqNq8Q",
+        "feature_bJNGBk"
+      ],
+      "name": "Sustainability Section",
+      "settings": {
+        "desktop_style": "exploded",
+        "heading": "SUSTAINABILITY",
+        "description": "The Yoé production process and refillable packaging system are designed to minimize our carbon footprint and overall environmental impact throughout the product life cycle.",
+        "badge_1": "shopify://shop_images/Group_1000004786.png",
+        "badge_2": "shopify://shop_images/Group_1000004787.png",
+        "badge_3": "shopify://shop_images/Group_1000004788.png",
+        "badge_mobile_1": "shopify://shop_images/Group_1000005039.png",
+        "badge_mobile_2": "shopify://shop_images/Group_1000004787_1.png",
+        "badge_mobile_3": "shopify://shop_images/Group_1000004788_1.png",
+        "button_link": "shopify://pages/the-impact",
+        "button_text": "LEARN MORE ABOUT IMPACT",
+        "mobile_banner_image": "shopify://shop_images/ys-sustainability-mobile-banner.png",
+        "mobile_banner_alt": "",
+        "section_heading": "",
+        "feature_title_mobile_1": "NO ADHESIVES",
+        "feature_text_mobile_1": "Yoé emblem heat-fused into the cap, eliminating the need for adhesive.",
+        "feature_title_mobile_2": "ECO MATERIALS",
+        "feature_text_mobile_2": "Packaging designed with sustainable, recyclable materials.",
+        "feature_title_mobile_3": "REFILL SYSTEM",
+        "feature_text_mobile_3": "Refillable design reduces single-use packaging.",
+        "feature_title_mobile_4": "LOW CARBON",
+        "feature_text_mobile_4": "Production process optimized for a minimal carbon footprint.",
+        "feature_title_mobile_5": "RECYCLABLE",
+        "feature_text_mobile_5": "Designed for recyclability at end-of-life.",
+        "feature_image_1": "shopify://shop_images/ys-sustainability-cap.png",
+        "feature_image_2": "shopify://shop_images/ys-sustainability-pump.png",
+        "feature_image_3": "shopify://shop_images/ys-sustainability-bottle.png"
+      }
+    },
+    "two_column_images": {
+      "type": "two-column-image-section",
+      "name": "Two Column Images",
+      "settings": {
+        "layout_style": "pdp",
+        "left_image": "shopify://shop_images/ys-two-column-left.jpg",
+        "right_image": "shopify://shop_images/ys-two-column-right.png"
+      }
+    },
+    "you_might_also_like": {
+      "type": "Products_slide_Section",
+      "blocks": {
+        "set_refill_reserve_yc": {
+          "type": "product",
+          "settings": {
+            "product_image_asset": "set-card-refill-reserve-yc.jpg",
+            "show_cosmopolitan_icon": false,
+            "show_beauty_awards": false,
+            "show_snippets": false,
+            "show_snippets_right": false,
+            "show_snippets01": false,
+            "show_snippets01_right": false,
+            "product_name": "The Refill Reserve",
+            "product_subtitle": "Ympossible Cream + Refill",
+            "product_url": "/products/the-refill-reserve-ympossible-cream"
+          }
+        },
+        "set_ympossible_collection": {
+          "type": "product",
+          "settings": {
+            "product_image_asset": "set-card-ympossible-collection.jpg",
+            "show_cosmopolitan_icon": false,
+            "show_beauty_awards": false,
+            "show_snippets": false,
+            "show_snippets_right": false,
+            "show_snippets01": false,
+            "show_snippets01_right": false,
+            "product_name": "The Ympossible Collection",
+            "product_subtitle": "Ympossible Serum · Ympossible Cream · Ympossible Cream Light",
+            "product_url": "/products/the-ympossible-collection"
+          }
+        }
+      },
+      "block_order": [
+        "set_refill_reserve_yc",
+        "set_ympossible_collection"
+      ],
+      "settings": {
+        "heading": "You might also like..",
+        "description": ""
+      }
+    },
+    "reviews": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_set": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_set"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "press",
+    "whats_included",
+    "synergenius",
+    "sustainability",
+    "two_column_images",
+    "you_might_also_like",
+    "reviews"
+  ]
+}

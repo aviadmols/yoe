@@ -197,8 +197,15 @@
                   <img src="https://cdn.shopify.com/s/files/1/0691/9959/3720/files/image002_1_1.png?v=1745347709"  style=" object-fit: contain; height: auto;min-height: 0;  min-width: 100%;">
                 </div>
             {% endif %}
+            {%- if block.settings.product_image == blank and block.settings.product_image_asset != blank -%}
+            <img class="slider_card_image" src="{{ block.settings.product_image_asset | asset_url }}" loading="lazy" alt="{{ block.settings.product_name | escape }}">
+            {%- else -%}
             <img class="slider_card_image" src="{{ block.settings.product_image | image_url: width: 800 }}" srcset="{{ block.settings.product_image | image_url: width: 400 }} 400w, {{ block.settings.product_image | image_url: width: 800 }} 800w" sizes="(min-width: 750px) 25vw, 70vw" loading="lazy" alt="{{ block.settings.product_name }}">
+            {%- endif -%}
             <div class="product-name">{{ block.settings.product_name }}</div>
+            {%- if block.settings.product_subtitle != blank -%}
+              <div class="product-subtitle">{{ block.settings.product_subtitle }}</div>
+            {%- endif -%}
           </div>
         {% endfor %}
       </div>
@@ -210,9 +217,12 @@
 
 <script>
   document.addEventListener('DOMContentLoaded', function() {
+    // Set pages space the cards with CSS padding (pdp-set.css), so Swiper adds no gap of its own
+    var isSetPage = !!document.querySelector('.main-product-section--set');
     new Swiper('.swiper-container-product', {
       slidesPerView: 'auto',
-      spaceBetween: 20,
+      spaceBetween: isSetPage ? 0 : 20,
+      grabCursor: isSetPage,
       navigation: {
         nextEl: '.swiper-button-next',
         prevEl: '.swiper-button-prev',
@@ -324,6 +334,18 @@
           "id": "product_name",
           "label": "Product Name",
           "default": "Default Product"
+        },
+        {
+          "type": "text",
+          "id": "product_subtitle",
+          "label": "Line under the name",
+          "info": "Optional, e.g. Ympossible Cream + Refill."
+        },
+        {
+          "type": "text",
+          "id": "product_image_asset",
+          "label": "Image from theme assets",
+          "info": "Used when no image is picked."
         },
         {
           "type": "url",

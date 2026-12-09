@@ -361,6 +361,7 @@
             "hover_image_asset": "bundle-card-ympossible-collection-hover.jpg",
             "subtitle": "Ympossible Serum · Ympossible Cream · Ympossible Cream <em>Light</em>",
             "custom_text": "<p>The Ympossible Collection</p>",
+            "light_text": true,
             "custom_url": "",
             "price_type": "lowest"
           }

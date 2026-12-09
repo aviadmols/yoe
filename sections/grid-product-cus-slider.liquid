@@ -129,6 +129,13 @@
           "info": "Optional line under the name (used by the bundles slider). Italic text shows in an outlined pill."
         },
         {
+          "type": "checkbox",
+          "id": "light_text",
+          "label": "White name text",
+          "info": "For dark card images.",
+          "default": false
+        },
+        {
           "type": "richtext",
           "id": "custom_text",
           "label": "Custom Text",
@@ -244,7 +251,7 @@
                         {%- endif -%}
                         {%- assign custom_text = block.settings.custom_text | default: product.title -%}
 
-                        <a href="{{ product_url }}" class="product-item">
+                        <a href="{{ product_url }}" class="product-item{% if block.settings.light_text %} product-item--light{% endif %}">
                             <div class="product-image-container">
 
                                 {% if section.settings.show_snippets_overlay != false and block.settings.show_snippets %}
@@ -971,12 +978,25 @@
 
     .main-product-grid-cus .product-subtitle {
         display: block;
-        margin: 0.15rem 0 0.35rem;
-        font-size: 0.75rem;
+        margin: 0.1rem 0 0.35rem;
+        color: #666460;
+        font-family: "Open Sans", sans-serif;
+        font-size: 0.62rem;
         font-weight: 400;
-        line-height: 1.2rem;
-        letter-spacing: 0.09em;
+        line-height: 1.1rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        font-variation-settings: 'wdth' 78;
         transition: color 0.75s ease;
+    }
+
+    .main-product-grid-cus .product-item--light .product-name,
+    .main-product-grid-cus .product-item--light .product-name p,
+    .main-product-grid-cus .product-item--light .product-name-mobile,
+    .main-product-grid-cus .product-item--light .product-name-mobile p,
+    .main-product-grid-cus .product-item--light .product-subtitle,
+    .main-product-grid-cus .product-item--light .product-size {
+        color: #fff;
     }
 
     .main-product-grid-cus .product-subtitle em {
@@ -993,8 +1013,10 @@
     @media only screen and (max-width: 767px) {
         .main-product-grid-cus .product-subtitle {
             margin: 2px 0 4px;
-            font-size: 11px;
-            line-height: 16px;
+            padding: 0 8px;
+            font-size: 10px;
+            line-height: 15px;
+            letter-spacing: 0.04em;
         }
     }
 

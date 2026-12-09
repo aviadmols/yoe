@@ -624,6 +624,29 @@
     padding-top: var(--set-bar-height, 43px) !important;
   }
 
+  /* The header stays fixed on these sets (not the Collection, whose header scrolls away over
+     its hero): give it its scrolled background from the start and start the gallery under it,
+     so the slides never show through the header. */
+  body:has(.main-product-section--set:not(.main-product-section--dark)) .header_sections sticky-header header.header {
+    background: linear-gradient(to right, #ececec, #ededed);
+  }
+
+  .main-product-section--set:not(.main-product-section--dark) .product {
+    padding-top: var(--set-header-height, 110px) !important;
+  }
+
+  /* Slides wider than the 375 x 556 frame sat on its bottom edge, the spare band hidden under
+     the transparent header. Now they start right under the header, and the band below them
+     runs into the white info panel. */
+  .main-product-section--set:not(.main-product-section--dark) .product__media-list .product__media-item .product__media img {
+    object-position: center top !important;
+  }
+
+  .main-product-section--set:not(.main-product-section--dark) .product__media-list .product__media-item:not(:has(img[src*="-pack-shot"])) .product-media-container,
+  .main-product-section--set:not(.main-product-section--dark) .product__media-list .product__media-item:not(:has(img[src*="-pack-shot"])) .product__media {
+    background: #fff !important;
+  }
+
   .main-product-section--set .product__media-wrapper {
     margin: 0 !important;
     min-height: calc(100vw * 556 / 375); /* the pack shot's full height (the gallery reports less) */

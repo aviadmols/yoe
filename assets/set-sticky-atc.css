@@ -9,6 +9,7 @@
   bottom: 1.5rem;
   z-index: 25;
   width: max-content;
+  min-width: min(52rem, calc(100vw - 4rem));
   max-width: calc(100vw - 4rem);
   background: rgba(255, 255, 255, 0.97);
   border: 1px solid rgba(102, 100, 96, 0.14);
@@ -97,7 +98,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  min-width: 16rem;
+  min-width: 19rem;
   min-height: 2.75rem;
   padding: 0 2rem;
   border: 0;
@@ -144,6 +145,7 @@
     right: 0;
     bottom: 0;
     width: auto;
+    min-width: 0;
     max-width: none;
     border: 0;
     border-top: 1px solid rgba(102, 100, 96, 0.18);

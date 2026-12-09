@@ -46,11 +46,16 @@
     {%- if section.settings.set_layout -%}
         {{ 'pdp-set.css' | asset_url | stylesheet_tag }}
         <script>
-          /* Set pages, mobile: the pack shot starts right under the announcement bar (its height varies with the message) */
+          /* Set pages, mobile: the gallery starts right under the announcement bar (the Collection, header over its
+             hero) or under the whole fixed header (the other sets). Both heights vary with the message's length. */
           (function () {
             function setBarHeight() {
               var bar = document.querySelector('.header_sections .announcement-bar-section');
+              var header = document.querySelector('.header_sections .section-header');
               if (bar) document.documentElement.style.setProperty('--set-bar-height', bar.offsetHeight + 'px');
+              if (bar && header) {
+                document.documentElement.style.setProperty('--set-header-height', bar.offsetHeight + header.offsetHeight + 'px');
+              }
             }
             document.addEventListener('DOMContentLoaded', setBarHeight);
             window.addEventListener('load', setBarHeight);

@@ -53,6 +53,32 @@
   padding: 0 0.6rem;
 }
 
+/* When the content scrolls (e.g. while the panel opens), a thin, quiet bar instead of the system one */
+.accordion__content::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+.accordion__content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.accordion__content::-webkit-scrollbar-thumb {
+  background: rgba(102, 100, 96, 0.3);
+  border-radius: 3px;
+}
+
+.accordion__content::-webkit-scrollbar-button {
+  display: none;
+}
+
+@supports (-moz-appearance: none) {
+  .accordion__content {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(102, 100, 96, 0.3) transparent;
+  }
+}
+
 .accordion__content img {
   max-width: 100%;
 }

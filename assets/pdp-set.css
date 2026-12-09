@@ -25,28 +25,9 @@
   letter-spacing: 0.12em;
 }
 
-/* Subtitles wider than the pack shot (the three-product sets) spill into the 293px gap instead of being cut.
-   Desktop only: the mobile cards sit closer, so their lines would run into each other. */
-@media screen and (min-width: 750px) {
-  body:has(.main-product-section--set) .product_detail_related_product_sec .swiper-slide.product-card {
-    overflow: visible !important;
-  }
-
-  /* The clip edge moves 8rem left into the empty gap after the title, so the first card's subtitle is not cut
-     there either; the cards start where they did (the padding offsets the margin). */
-  body:has(.main-product-section--set) .product_detail_related_product_sec .carousel-area {
-    margin-left: -8rem !important;
-  }
-
-  body:has(.main-product-section--set) .product_detail_related_product_sec .swiper-container {
-    padding-left: 8rem !important;
-    box-sizing: border-box !important;
-  }
-}
-
 /* ==========================================================================
-   "You might also like.." on set pages (Figma 89-460): title on the left, two
-   538px-tall pack shots with the name and contents centred under them.
+   "You might also like.." on set pages: title on the left, pack shots the size of the
+   largest one on the single-product pages (Ympossible Cream), on the same card rhythm.
    Scoped to set pages; the shared section keeps its look elsewhere.
    ========================================================================== */
 @media screen and (min-width: 750px) {
@@ -68,7 +49,7 @@
   body:has(.main-product-section--set) .product_detail_related_product_sec .in_text-area {
     width: auto;
     margin: 0;
-    padding-top: 12.4rem; /* first cap line 263px below the image top */
+    padding-top: 5.1rem; /* the two-line title centred on the 16rem pack shots */
   }
 
   body:has(.main-product-section--set) .product_detail_related_product_sec .text-heading {
@@ -94,9 +75,10 @@
     cursor: grabbing;
   }
 
-  /* The 293px gap is padding, so Swiper measures it with the slide (spaceBetween is 0 on set pages) */
+  /* Fixed cards like the single-product pages (339px + 8px at 1440); the gap is padding, so Swiper
+     measures it with the slide (spaceBetween is 0 on set pages) */
   body:has(.main-product-section--set) .product_detail_related_product_sec .swiper-slide.product-card:not(:last-child) {
-    padding-right: 14.65rem !important;
+    padding-right: 0.55rem !important;
   }
 
   body:has(.main-product-section--set) .product_detail_related_product_sec .swiper-slide.product-card:last-child {
@@ -108,7 +90,7 @@
     flex-direction: column;
     align-items: center;
     flex: 0 0 auto !important;
-    width: max-content !important;
+    width: 22.6rem !important;
     max-width: none !important;
     box-sizing: content-box !important;
     margin: 0 !important;
@@ -116,8 +98,8 @@
 
   body:has(.main-product-section--set) .product_detail_related_product_sec .slider_card_image {
     width: auto !important;
-    max-width: none !important;
-    height: 26.9rem !important;
+    max-width: 100% !important;
+    height: 16rem !important;
     max-height: none !important;
     padding: 0 !important;
     object-fit: contain !important;
@@ -131,10 +113,11 @@
   }
 
   body:has(.main-product-section--set) .product_detail_related_product_sec .product-subtitle {
-    margin: 0.12rem -10rem 0 !important; /* wide lines centre on the pack shot without widening the card */
+    margin: 0.12rem 0 0 !important;
     font-size: 0.98rem;
     line-height: 1.2;
-    white-space: nowrap;
+    white-space: normal;
+    text-wrap: balance; /* the three-product line breaks into two even lines inside the card */
   }
 }
 
@@ -216,6 +199,16 @@
   .main-product-section--set media-gallery > slider-component.slider-right-thumnail .product__media-item {
     max-width: calc((100vh - 180px) * 1.104);
     margin: 0 auto;
+  }
+
+  /* Pack shots sit on the grey page once the hero fades (a thumbnail is picked): their light ground and the
+     card's off-white would show as a pale box, so the card takes the page grey and the ground darkens into it */
+  .main-product-section--set:not(.main-product-section--dark) media-gallery .product__media-item:has(img[src*="-pack-shot"]) .product-media-container {
+    background: #ececec !important;
+  }
+
+  .main-product-section--set:not(.main-product-section--dark) media-gallery .product__media-item img[src*="-pack-shot"] {
+    mix-blend-mode: darken;
   }
 
   /* Info column: 1228px from the left, 517px wide */

@@ -1,0 +1,178 @@
+/* Set pages: floating Add to cart bar (snippets/set-sticky-atc.liquid).
+   Type and button match the set page's info column (assets/pdp-set.css).
+   Desktop in rem (1rem = 20px on the 1920 frame), mobile in px. */
+
+.set-sticky-atc {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 25;
+  background: rgba(255, 255, 255, 0.97);
+  border-top: 1px solid rgba(102, 100, 96, 0.18);
+  box-shadow: 0 -0.4rem 1.6rem rgba(0, 0, 0, 0.05);
+  transform: translateY(calc(100% + 2rem));
+  visibility: hidden;
+  transition: transform 0.5s ease, visibility 0s linear 0.5s;
+}
+
+.set-sticky-atc.is-visible {
+  transform: translateY(0);
+  visibility: visible;
+  transition: transform 0.5s ease, visibility 0s;
+}
+
+.set-sticky-atc[hidden] {
+  display: none;
+}
+
+.set-sticky-atc__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 4.6rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  box-sizing: border-box;
+}
+
+.set-sticky-atc__info {
+  min-width: 0;
+}
+
+.set-sticky-atc__title,
+.set-sticky-atc__subline {
+  margin: 0;
+  color: #666460;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.set-sticky-atc__title {
+  font-family: "Open Sans", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 538;
+  line-height: 1.4rem;
+  letter-spacing: 0.09em;
+  font-stretch: 100%;
+  font-variation-settings: "wdth" 80;
+}
+
+.set-sticky-atc__subline {
+  margin-top: 0.15rem;
+  font-size: 0.7rem;
+  font-weight: 400;
+  line-height: 1rem;
+  letter-spacing: 0.125em;
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+}
+
+.set-sticky-atc__subline span + span::before {
+  content: " · ";
+}
+
+.set-sticky-atc__buy {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-shrink: 0;
+}
+
+.set-sticky-atc__price {
+  color: #666460;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.set-sticky-atc__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 16rem;
+  min-height: 2.75rem;
+  padding: 0 2rem;
+  border: 0;
+  border-radius: 0;
+  background: #ab2920;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.35rem;
+  letter-spacing: 0.03rem;
+  text-transform: uppercase;
+  font-stretch: 100%;
+  font-variation-settings: "wdth" 78;
+  cursor: pointer;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.set-sticky-atc__btn:hover:not([disabled]) {
+  filter: brightness(0.94);
+}
+
+.set-sticky-atc__btn[disabled] {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.set-sticky-atc__btn.is-loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Desktop shows the price beside the button, not in it */
+.set-sticky-atc__btn-price {
+  display: none;
+}
+
+/* ==========================================================================
+   Mobile: the button alone, full width, price in its label
+   ========================================================================== */
+@media screen and (max-width: 749px) {
+  .set-sticky-atc {
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+    transform: translateY(calc(100% + 20px));
+  }
+
+  .set-sticky-atc__inner {
+    display: block;
+    min-height: 0;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  }
+
+  .set-sticky-atc__info,
+  .set-sticky-atc__price {
+    display: none;
+  }
+
+  .set-sticky-atc__buy {
+    display: block;
+  }
+
+  .set-sticky-atc__btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 50px;
+    gap: 0;
+    padding: 0 20px;
+    font-size: 14px;
+    line-height: 16.2px;
+    letter-spacing: 0.6px;
+  }
+
+  .set-sticky-atc__btn-price:not(:empty) {
+    display: inline;
+  }
+
+  .set-sticky-atc__btn-price:not(:empty)::before {
+    content: "\00a0·\00a0";
+  }
+}

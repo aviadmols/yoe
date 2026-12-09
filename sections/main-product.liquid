@@ -830,6 +830,20 @@
     </script>
 </section>
 
+{%- if section.settings.set_layout -%}
+    {%- liquid
+        assign sticky_variant = product.selected_or_first_available_variant
+        assign sticky_price = sticky_variant.price | money | replace: 'US$', '$'
+        assign sticky_title = section.settings.title_override | default: product.title
+    -%}
+    {% render 'set-sticky-atc',
+        section_id: section.id,
+        title: sticky_title,
+        subline: section.settings.title_subline,
+        price: sticky_price
+    %}
+{%- endif -%}
+
 <script>
   (function() {
     const sectionId = '{{ section.id }}';

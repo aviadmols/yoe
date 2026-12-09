@@ -1,0 +1,32 @@
+{%- comment -%}
+  Set pages: a floating Add to cart bar that slides in once the main product section has
+  scrolled out of view. It mirrors the section's own Add to cart button (label, price,
+  sold out / loading state) and clicks it, so the purchase option chosen in the section
+  (one-time or subscription) and the cart drawer work exactly as they do up there.
+
+  Accepts:
+  - section_id: the main product section id
+  - title: product title to show
+  - subline: optional subline HTML (the set's products)
+  - price: fallback price text (used while the section's button shows none, e.g. sold out)
+{%- endcomment -%}
+{{ 'set-sticky-atc.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'set-sticky-atc.js' | asset_url }}" defer="defer"></script>
+
+<div class="set-sticky-atc" data-set-sticky-atc="{{ section_id }}" aria-hidden="true" inert>
+  <div class="set-sticky-atc__inner page-width">
+    <div class="set-sticky-atc__info">
+      <p class="set-sticky-atc__title">{{ title | escape }}</p>
+      {%- if subline != blank -%}
+        <p class="set-sticky-atc__subline">{{ subline }}</p>
+      {%- endif -%}
+    </div>
+    <div class="set-sticky-atc__buy">
+      <span class="set-sticky-atc__price" data-fallback="{{ price | escape }}">{{ price }}</span>
+      <button type="button" class="set-sticky-atc__btn">
+        <span class="set-sticky-atc__label">{{ 'products.product.add_to_cart' | t }}</span>
+        <span class="set-sticky-atc__btn-price" aria-hidden="true">{{ price }}</span>
+      </button>
+    </div>
+  </div>
+</div>

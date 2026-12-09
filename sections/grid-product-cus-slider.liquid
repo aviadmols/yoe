@@ -111,6 +111,24 @@
           "label": "Hover Image"
         },
         {
+          "type": "text",
+          "id": "background_image_asset",
+          "label": "Background image from theme assets",
+          "info": "Used when no background image is picked."
+        },
+        {
+          "type": "text",
+          "id": "hover_image_asset",
+          "label": "Hover image from theme assets",
+          "info": "Used when no hover image is picked."
+        },
+        {
+          "type": "inline_richtext",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "info": "Optional line under the name (used by the bundles slider). Italic text shows in an outlined pill."
+        },
+        {
           "type": "richtext",
           "id": "custom_text",
           "label": "Custom Text",
@@ -214,6 +232,16 @@
 
                         {%- assign background_image = block.settings.background_image | default: product.featured_image -%}
                         {%- assign hover_image = block.settings.hover_image | default: product.featured_image -%}
+                        {%- if block.settings.background_image != blank or block.settings.background_image_asset == blank -%}
+                            {%- assign background_src = background_image | img_url: 'master' -%}
+                        {%- else -%}
+                            {%- assign background_src = block.settings.background_image_asset | asset_url -%}
+                        {%- endif -%}
+                        {%- if block.settings.hover_image != blank or block.settings.hover_image_asset == blank -%}
+                            {%- assign hover_src = hover_image | img_url: 'master' -%}
+                        {%- else -%}
+                            {%- assign hover_src = block.settings.hover_image_asset | asset_url -%}
+                        {%- endif -%}
                         {%- assign custom_text = block.settings.custom_text | default: product.title -%}
 
                         <a href="{{ product_url }}" class="product-item">
@@ -252,12 +280,13 @@
 
                                 <div class="product-name">
                                     {{ custom_text }}
+                                    {%- if block.settings.subtitle != blank -%}<span class="product-subtitle">{{ block.settings.subtitle }}</span>{%- endif -%}
                                     <span class="product-size">{{ block.settings.size }}</span>
                                 </div>
 
-                                <img src="{{ background_image | img_url: 'master' }}" alt="{{ product.title }}"
+                                <img src="{{ background_src }}" alt="{{ product.title | escape }}" loading="lazy"
                                      class="background-image">
-                                <img src="{{ hover_image | img_url: 'master' }}" alt="{{ product.title }}"
+                                <img src="{{ hover_src }}" alt="{{ product.title | escape }}" loading="lazy"
                                      class="hover-image">
 
                                 <div class="hover-content">
@@ -279,6 +308,7 @@
                             <div class="info_product_mobile hide-pc">
                                 <div class="product-name-mobile">
                                     {{ custom_text }}
+                                    {%- if block.settings.subtitle != blank -%}<span class="product-subtitle">{{ block.settings.subtitle }}</span>{%- endif -%}
                                     <span class="product-size">{{ block.settings.size }}</span>
                                 </div>
                                 <div class="tagline-mobile">{{ block.settings.tagline }}</div>
@@ -938,6 +968,35 @@
         height: auto!important;
     } {% endcomment %}
 
+
+    .main-product-grid-cus .product-subtitle {
+        display: block;
+        margin: 0.15rem 0 0.35rem;
+        font-size: 0.75rem;
+        font-weight: 400;
+        line-height: 1.2rem;
+        letter-spacing: 0.09em;
+        transition: color 0.75s ease;
+    }
+
+    .main-product-grid-cus .product-subtitle em {
+        font-style: normal;
+        border: 1px solid currentColor;
+        border-radius: 1em;
+        padding: 0 0.4em;
+    }
+
+    .main-product-grid-cus .product-item:hover .product-subtitle {
+        color: #fff;
+    }
+
+    @media only screen and (max-width: 767px) {
+        .main-product-grid-cus .product-subtitle {
+            margin: 2px 0 4px;
+            font-size: 11px;
+            line-height: 16px;
+        }
+    }
 
     .snippets-overlay {
         position: absolute;

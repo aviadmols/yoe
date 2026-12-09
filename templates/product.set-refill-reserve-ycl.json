@@ -156,8 +156,8 @@
         "title_override": "The Refill Reserve",
         "title_subline": "Ympossible Cream Light + Refill",
         "description_override": "<h3>Weightless, Revitalizing, Radiant Hydration. Refill Included.</h3><p>This clinically tested lightweight cream instantly hydrates and helps smooth the appearance of fine lines and wrinkles. A light, airy texture with a dewy finish. Powered by SynerGenius®, our proprietary biotech complex. Comes with a matching refill, ready for when your bottle is empty.</p>",
-        "mobile_lead_image_asset": "",
-        "custom_background_asset": "",
+        "mobile_lead_image_asset": "set-hero-refill-reserve-ycl-mobile.jpg",
+        "custom_background_asset": "set-hero-refill-reserve-ycl-desktop.jpg",
         "hero_theme": "light",
         "hero_dark_background": "#3a0108",
         "desktop_gallery_image_1": "shopify://shop_images/set-d-y-cream-light-30-ml-and-matching-refill-pack-shot.png",
@@ -591,11 +591,75 @@
             "product_subtitle": "Ympossible Serum · Ympossible Cream · Ympossible Cream Light",
             "product_url": "/products/the-ympossible-collection"
           }
+        },
+        "set_discovery_trio": {
+          "type": "product",
+          "settings": {
+            "product_image_asset": "set-card-discovery-trio.jpg",
+            "show_cosmopolitan_icon": false,
+            "show_beauty_awards": false,
+            "show_snippets": false,
+            "show_snippets_right": false,
+            "show_snippets01": false,
+            "show_snippets01_right": false,
+            "product_name": "The Discovery Trio",
+            "product_subtitle": "Ympossible Serum · Ympossible Cream · Ympossible Cream Light",
+            "product_url": "/products/the-discovery-trio"
+          }
+        },
+        "set_renewal_duo": {
+          "type": "product",
+          "settings": {
+            "product_image_asset": "set-card-renewal-duo.jpg",
+            "show_cosmopolitan_icon": false,
+            "show_beauty_awards": false,
+            "show_snippets": false,
+            "show_snippets_right": false,
+            "show_snippets01": false,
+            "show_snippets01_right": false,
+            "product_name": "The Renewal Duo",
+            "product_subtitle": "Ympossible Serum · Ympossible Cream",
+            "product_url": "/products/the-renewal-duo"
+          }
+        },
+        "set_renewal_duo_light": {
+          "type": "product",
+          "settings": {
+            "product_image_asset": "set-card-renewal-duo-light.jpg",
+            "show_cosmopolitan_icon": false,
+            "show_beauty_awards": false,
+            "show_snippets": false,
+            "show_snippets_right": false,
+            "show_snippets01": false,
+            "show_snippets01_right": false,
+            "product_name": "The Renewal Duo Light",
+            "product_subtitle": "Ympossible Serum · Ympossible Cream Light",
+            "product_url": "/products/the-renewal-duo-light"
+          }
+        },
+        "set_refill_reserve_ys": {
+          "type": "product",
+          "settings": {
+            "product_image_asset": "set-card-refill-reserve-ys.jpg",
+            "show_cosmopolitan_icon": false,
+            "show_beauty_awards": false,
+            "show_snippets": false,
+            "show_snippets_right": false,
+            "show_snippets01": false,
+            "show_snippets01_right": false,
+            "product_name": "The Refill Reserve",
+            "product_subtitle": "Ympossible Serum + Refill",
+            "product_url": "/products/the-refill-reserve-ympossible-serum"
+          }
         }
       },
       "block_order": [
         "set_refill_reserve_yc",
-        "set_ympossible_collection"
+        "set_ympossible_collection",
+        "set_discovery_trio",
+        "set_renewal_duo",
+        "set_renewal_duo_light",
+        "set_refill_reserve_ys"
       ],
       "settings": {
         "heading": "You might also like..",

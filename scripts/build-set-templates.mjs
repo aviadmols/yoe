@@ -147,15 +147,28 @@ function synergeniusSection(keys) {
   return s;
 }
 
-function ymalSection() {
+// "You might also like": the other six sets, in this order (the designer's frames start with Refill Reserve YC +
+// the Collection). Card images are the designer's YMAL frames (Figma 89:3008 ... 89:3098), in theme assets.
+const YMAL_SETS = [
+  ["refill_reserve_yc", "The Refill Reserve", "Ympossible Cream + Refill", "/products/the-refill-reserve-ympossible-cream"],
+  ["ympossible_collection", "The Ympossible Collection", "Ympossible Serum · Ympossible Cream · Ympossible Cream Light", "/products/the-ympossible-collection"],
+  ["discovery_trio", "The Discovery Trio", "Ympossible Serum · Ympossible Cream · Ympossible Cream Light", "/products/the-discovery-trio"],
+  ["renewal_duo", "The Renewal Duo", "Ympossible Serum · Ympossible Cream", "/products/the-renewal-duo"],
+  ["renewal_duo_light", "The Renewal Duo Light", "Ympossible Serum · Ympossible Cream Light", "/products/the-renewal-duo-light"],
+  ["refill_reserve_ycl", "The Refill Reserve", "Ympossible Cream Light + Refill", "/products/the-refill-reserve-ympossible-cream-light"],
+  ["refill_reserve_ys", "The Refill Reserve", "Ympossible Serum + Refill", "/products/the-refill-reserve-ympossible-serum"],
+];
+
+function ymalSection(handle) {
   const card = (name, subtitle, image, url) => ({ type: "product", settings: { product_image_asset: image, show_cosmopolitan_icon: false, show_beauty_awards: false, show_snippets: false, show_snippets_right: false, show_snippets01: false, show_snippets01_right: false, product_name: name, product_subtitle: subtitle, product_url: url } });
+  const sets = YMAL_SETS.filter(([, , , url]) => url !== `/products/${handle}`);
+  if (sets.length !== YMAL_SETS.length - 1) throw new Error(`ymalSection: unknown handle ${handle}`);
+  const blocks = {};
+  for (const [id, name, subtitle, url] of sets) blocks[`set_${id}`] = card(name, subtitle, `set-card-${id.replace(/_/g, "-")}.jpg`, url);
   return {
     type: "Products_slide_Section",
-    blocks: {
-      set_refill_reserve_yc: card("The Refill Reserve", "Ympossible Cream + Refill", "set-card-refill-reserve-yc.jpg", "/products/the-refill-reserve-ympossible-cream"),
-      set_ympossible_collection: card("The Ympossible Collection", "Ympossible Serum · Ympossible Cream · Ympossible Cream Light", "set-card-ympossible-collection.jpg", "/products/the-ympossible-collection"),
-    },
-    block_order: ["set_refill_reserve_yc", "set_ympossible_collection"],
+    blocks,
+    block_order: Object.keys(blocks),
     settings: { heading: "You might also like..", description: "" },
   };
 }
@@ -182,7 +195,7 @@ function template(o) {
     sections.two_column_images = clone(serumTpl.sections.two_column_images);
     order.push("two_column_images");
   }
-  sections.you_might_also_like = ymalSection();
+  sections.you_might_also_like = {}; // filled per page below (needs the product handle)
   sections.reviews = reviewsSection();
   order.push("you_might_also_like", "reviews");
   return { sections, order };
@@ -231,6 +244,8 @@ const TEMPLATES = {
     subline: "<span>Ympossible Serum</span><span>Ympossible Cream</span><span>Ympossible Cream Light</span>",
     tagline: "Three Hero Formulas, One Complete Routine. Travel-Size.",
     short: "Ympossible Serum, powered by RetiCode™, a next-generation bio-retinoid, instantly blurs the look of pores & lines, visibly lifts, firms & smooths wrinkles. Follow with clinically tested Ympossible Cream for rich, velvety moisture and a soft satin finish, or Ympossible Cream Light for airy hydration and a dewy finish. Powered by SynerGenius®, our proprietary biotech complex, which delivers actives deeper for visible results.",
+    heroDesktop: "set-hero-discovery-trio-desktop.jpg",
+    heroMobile: "set-hero-discovery-trio-mobile.jpg",
     keys: ["serum", "cream", "light"],
     fullIntro: "Three powerful skincare essentials, in an on-the-go format: Ympossible Serum, the lightweight, fast-absorbing first layer of any routine; the Ympossible Cream, a rich, deeply nourishing formula ideal for nighttime use; and Ympossible Cream Light, a weightless, dewy finish moisturizer perfect for daytime. Powered by the revolutionary SynerGenius® complex, together, they work to deliver a rejuvenated and radiant complexion.",
     icons: "renews,firms,blurs,brightens",
@@ -247,6 +262,8 @@ const TEMPLATES = {
     subline: "<span>Ympossible Serum</span><span>Ympossible Cream</span>",
     tagline: "Bio-Renewal Serum + Ultra-Rich, Advanced Repair Cream",
     short: "Ympossible Serum, powered by RetiCode™, a next-generation bio-retinoid, instantly blurs the look of pores & lines, visibly lifts, firms & smooths wrinkles, and renews skin for a more even tone & radiant glow. Follow with Ympossible Cream, the clinically tested rich cream that hydrates skin, targets the appearance of forehead, under-eye and frown wrinkles, improves jawline firmness, and reduces the appearance of dark spots. Powered by SynerGenius®, our proprietary biotech complex, which delivers actives deeper for visible results.",
+    heroDesktop: "set-hero-renewal-duo-desktop.jpg",
+    heroMobile: "set-hero-renewal-duo-mobile.jpg",
     keys: ["serum", "cream"],
     icons: "renews,firms,blurs,brightens",
     items: [
@@ -261,6 +278,8 @@ const TEMPLATES = {
     subline: "<span>Ympossible Serum</span><span>Ympossible Cream Light</span>",
     tagline: "Bio-Renewal Serum + Weightless, Radiant Hydration",
     short: "Ympossible Serum, powered by RetiCode™, a next-generation bio-retinoid, instantly blurs the look of pores & lines, visibly lifts, firms & smooths wrinkles, and renews skin for a more even tone & radiant glow. Follow with Ympossible Cream Light, the clinically tested lightweight cream that instantly hydrates and helps smooth the appearance of fine lines and wrinkles, with a light, airy texture and a dewy finish. Powered by SynerGenius®, our proprietary biotech complex, which delivers actives deeper for visible results.",
+    heroDesktop: "set-hero-renewal-duo-light-desktop.jpg",
+    heroMobile: "set-hero-renewal-duo-light-mobile.jpg",
     keys: ["serum", "light"],
     icons: "renews,firms,blurs,brightens",
     items: [
@@ -275,6 +294,8 @@ const TEMPLATES = {
     subline: "Ympossible Cream + Refill",
     tagline: "Ultra-Rich, Age-Defying, Advanced Repair. Refill Included.",
     short: "This clinically tested rich cream hydrates skin, targets the appearance of forehead, under-eye and frown wrinkles, improves jawline firmness, and reduces the appearance of dark spots. A rich, velvety texture with a soft satin finish. Powered by SynerGenius®, our proprietary biotech complex. Comes with a matching refill, ready for when your bottle is empty.",
+    heroDesktop: "set-hero-refill-reserve-yc-desktop.jpg",
+    heroMobile: "set-hero-refill-reserve-yc-mobile.jpg",
     keys: ["cream"],
     icons: "",
     items: [
@@ -289,6 +310,8 @@ const TEMPLATES = {
     subline: "Ympossible Cream Light + Refill",
     tagline: "Weightless, Revitalizing, Radiant Hydration. Refill Included.",
     short: "This clinically tested lightweight cream instantly hydrates and helps smooth the appearance of fine lines and wrinkles. A light, airy texture with a dewy finish. Powered by SynerGenius®, our proprietary biotech complex. Comes with a matching refill, ready for when your bottle is empty.",
+    heroDesktop: "set-hero-refill-reserve-ycl-desktop.jpg",
+    heroMobile: "set-hero-refill-reserve-ycl-mobile.jpg",
     keys: ["light"],
     icons: "",
     items: [
@@ -303,6 +326,7 @@ for (const [file, data] of Object.entries(TEMPLATES)) {
   const desktop = GALLERY[file]?.desktop || [];
   if (desktop.length > 15) throw new Error(`${file}: ${desktop.length} desktop images, the gallery has 15 slots`);
   desktop.forEach((img, i) => (data.sections.main.settings[`desktop_gallery_image_${i + 1}`] = `shopify://shop_images/${img}`));
+  data.sections.you_might_also_like = ymalSection(GALLERY[file].handle);
   fs.writeFileSync(path.join(ROOT, "templates", file), HEADER + JSON.stringify(data, null, 2) + "\n", "utf8");
   console.log("wrote", file);
 }

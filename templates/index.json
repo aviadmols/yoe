@@ -340,6 +340,183 @@
         "show_snippets_overlay": false
       }
     },
+    "grid_product_cus_slider_bundles": {
+      "type": "grid-product-cus-slider",
+      "blocks": {
+        "bundle_ympossible_collection": {
+          "type": "product",
+          "settings": {
+            "product": "the-ympossible-collection",
+            "tagline": "Three Full-Size Hero Formulas, One Complete Routine",
+            "size": "3 x 30ML | 3 x 1.0 FL.OZ",
+            "show_cosmopolitan_icon": false,
+            "show_beauty_awards": false,
+            "show_snippets": false,
+            "show_snippets_right": false,
+            "show_snippets01": false,
+            "show_snippets01_right": false,
+            "show_snippets02": false,
+            "show_snippets02_right": false,
+            "background_image_asset": "bundle-card-ympossible-collection.jpg",
+            "hover_image_asset": "bundle-card-ympossible-collection-hover.jpg",
+            "subtitle": "Ympossible Serum · Ympossible Cream · Ympossible Cream <em>Light</em>",
+            "custom_text": "<p>The Ympossible Collection</p>",
+            "custom_url": "",
+            "price_type": "lowest"
+          }
+        },
+        "bundle_discovery_trio": {
+          "type": "product",
+          "settings": {
+            "product": "the-discovery-trio",
+            "tagline": "Three Hero Formulas, One Complete Routine. Travel-Size",
+            "size": "3 x 8ML | 3 x 0.27 FL.OZ",
+            "show_cosmopolitan_icon": false,
+            "show_beauty_awards": false,
+            "show_snippets": false,
+            "show_snippets_right": false,
+            "show_snippets01": false,
+            "show_snippets01_right": false,
+            "show_snippets02": false,
+            "show_snippets02_right": false,
+            "background_image_asset": "bundle-card-discovery-trio.jpg",
+            "hover_image_asset": "bundle-card-discovery-trio-hover.jpg",
+            "subtitle": "Ympossible Serum · Ympossible Cream · Ympossible Cream <em>Light</em>",
+            "custom_text": "<p>The Discovery Trio</p>",
+            "custom_url": "",
+            "price_type": "lowest"
+          }
+        },
+        "bundle_refill_reserve_yc": {
+          "type": "product",
+          "settings": {
+            "product": "the-refill-reserve-ympossible-cream",
+            "tagline": "Ultra-Rich, Age-Defying, Advanced Repair. Refill Included",
+            "size": "30ML/1.0 FL.OZ | 30ML/1.0 FL.OZ",
+            "show_cosmopolitan_icon": false,
+            "show_beauty_awards": false,
+            "show_snippets": false,
+            "show_snippets_right": false,
+            "show_snippets01": false,
+            "show_snippets01_right": false,
+            "show_snippets02": false,
+            "show_snippets02_right": false,
+            "background_image_asset": "bundle-card-refill-reserve-yc.jpg",
+            "hover_image_asset": "bundle-card-refill-reserve-yc-hover.jpg",
+            "subtitle": "Ympossible Cream + Refill",
+            "custom_text": "<p>The Refill Reserve</p>",
+            "custom_url": "",
+            "price_type": "lowest"
+          }
+        },
+        "bundle_refill_reserve_ycl": {
+          "type": "product",
+          "settings": {
+            "product": "the-refill-reserve-ympossible-cream-light",
+            "tagline": "Weightless, Revitalizing, Radiant Hydration. Refill Included",
+            "size": "30ML/1.0 FL.OZ | 30ML/1.0 FL.OZ",
+            "show_cosmopolitan_icon": false,
+            "show_beauty_awards": false,
+            "show_snippets": false,
+            "show_snippets_right": false,
+            "show_snippets01": false,
+            "show_snippets01_right": false,
+            "show_snippets02": false,
+            "show_snippets02_right": false,
+            "background_image_asset": "bundle-card-refill-reserve-ycl.jpg",
+            "hover_image_asset": "bundle-card-refill-reserve-ycl-hover.jpg",
+            "subtitle": "Ympossible Cream <em>Light</em> + Refill",
+            "custom_text": "<p>The Refill Reserve</p>",
+            "custom_url": "",
+            "price_type": "lowest"
+          }
+        },
+        "bundle_refill_reserve_ys": {
+          "type": "product",
+          "settings": {
+            "product": "the-refill-reserve-ympossible-serum",
+            "tagline": "Advanced Multi-Corrective Bio-Renewal Concentrate. Refill Included",
+            "size": "30ML/1.0 FL.OZ | 30ML/1.0 FL.OZ",
+            "show_cosmopolitan_icon": false,
+            "show_beauty_awards": false,
+            "show_snippets": false,
+            "show_snippets_right": false,
+            "show_snippets01": false,
+            "show_snippets01_right": false,
+            "show_snippets02": false,
+            "show_snippets02_right": false,
+            "background_image_asset": "bundle-card-refill-reserve-ys.jpg",
+            "hover_image_asset": "bundle-card-refill-reserve-ys-hover.jpg",
+            "subtitle": "Ympossible Serum + Refill",
+            "custom_text": "<p>The Refill Reserve</p>",
+            "custom_url": "",
+            "price_type": "lowest"
+          }
+        },
+        "bundle_renewal_duo": {
+          "type": "product",
+          "settings": {
+            "product": "the-renewal-duo",
+            "tagline": "Bio-Renewal Serum + Ultra-Rich, Advanced Repair Cream",
+            "size": "2 x 30ML | 2 x 1.0 FL.OZ",
+            "show_cosmopolitan_icon": false,
+            "show_beauty_awards": false,
+            "show_snippets": false,
+            "show_snippets_right": false,
+            "show_snippets01": false,
+            "show_snippets01_right": false,
+            "show_snippets02": false,
+            "show_snippets02_right": false,
+            "background_image_asset": "bundle-card-renewal-duo.jpg",
+            "hover_image_asset": "bundle-card-renewal-duo-hover.jpg",
+            "subtitle": "Ympossible Serum · Ympossible Cream",
+            "custom_text": "<p>The Renewal Duo</p>",
+            "custom_url": "",
+            "price_type": "lowest"
+          }
+        },
+        "bundle_renewal_duo_light": {
+          "type": "product",
+          "settings": {
+            "product": "the-renewal-duo-light",
+            "tagline": "Bio-Renewal Serum + Weightless, Radiant Hydration",
+            "size": "2 x 30ML | 2 x 1.0 FL.OZ",
+            "show_cosmopolitan_icon": false,
+            "show_beauty_awards": false,
+            "show_snippets": false,
+            "show_snippets_right": false,
+            "show_snippets01": false,
+            "show_snippets01_right": false,
+            "show_snippets02": false,
+            "show_snippets02_right": false,
+            "background_image_asset": "bundle-card-renewal-duo-light.jpg",
+            "hover_image_asset": "bundle-card-renewal-duo-light-hover.jpg",
+            "subtitle": "Ympossible Serum · Ympossible Cream <em>Light</em>",
+            "custom_text": "<p>The Renewal Duo Light</p>",
+            "custom_url": "",
+            "price_type": "lowest"
+          }
+        }
+      },
+      "block_order": [
+        "bundle_ympossible_collection",
+        "bundle_discovery_trio",
+        "bundle_refill_reserve_yc",
+        "bundle_refill_reserve_ycl",
+        "bundle_refill_reserve_ys",
+        "bundle_renewal_duo",
+        "bundle_renewal_duo_light"
+      ],
+      "name": "Yoé Bundles slider",
+      "disabled": true,
+      "settings": {
+        "custom-class": "yoe-bundles-slider",
+        "product-grid-heading": "Yoé Bundles",
+        "product-grid-sub-heading": "",
+        "shop-btn-url": "",
+        "show_snippets_overlay": false
+      }
+    },
     "custom_image_with_text_PrniB3": {
       "type": "custom-image-with-text",
       "name": "image with text section",
@@ -1184,6 +1361,7 @@
     "slideshow_9Uzz9f",
     "press_mention_custom_XY7Bzw",
     "grid_product_cus_slider_zxWNz9",
+    "grid_product_cus_slider_bundles",
     "custom_image_with_text_PrniB3",
     "image_banner_UJGjCd",
     "custom_liquid_37Ucka",

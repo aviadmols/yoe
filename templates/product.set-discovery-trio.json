@@ -156,8 +156,8 @@
         "title_override": "The Discovery Trio",
         "title_subline": "<span>Ympossible Serum</span><span>Ympossible Cream</span><span>Ympossible Cream Light</span>",
         "description_override": "<h3>Three Hero Formulas, One Complete Routine. Travel-Size.</h3><p>Ympossible Serum, powered by RetiCode™, a next-generation bio-retinoid, instantly blurs the look of pores &amp; lines, visibly lifts, firms &amp; smooths wrinkles. Follow with clinically tested Ympossible Cream for rich, velvety moisture and a soft satin finish, or Ympossible Cream Light for airy hydration and a dewy finish. Powered by SynerGenius®, our proprietary biotech complex, which delivers actives deeper for visible results.</p>",
-        "mobile_lead_image_asset": "",
-        "custom_background_asset": "",
+        "mobile_lead_image_asset": "set-hero-discovery-trio-mobile.jpg",
+        "custom_background_asset": "set-hero-discovery-trio-desktop.jpg",
         "hero_theme": "light",
         "hero_dark_background": "#3a0108",
         "desktop_gallery_image_1": "shopify://shop_images/set-d-discovery-trio-pack-shot.png",
@@ -608,11 +608,75 @@
             "product_subtitle": "Ympossible Serum · Ympossible Cream · Ympossible Cream Light",
             "product_url": "/products/the-ympossible-collection"
           }
+        },
+        "set_renewal_duo": {
+          "type": "product",
+          "settings": {
+            "product_image_asset": "set-card-renewal-duo.jpg",
+            "show_cosmopolitan_icon": false,
+            "show_beauty_awards": false,
+            "show_snippets": false,
+            "show_snippets_right": false,
+            "show_snippets01": false,
+            "show_snippets01_right": false,
+            "product_name": "The Renewal Duo",
+            "product_subtitle": "Ympossible Serum · Ympossible Cream",
+            "product_url": "/products/the-renewal-duo"
+          }
+        },
+        "set_renewal_duo_light": {
+          "type": "product",
+          "settings": {
+            "product_image_asset": "set-card-renewal-duo-light.jpg",
+            "show_cosmopolitan_icon": false,
+            "show_beauty_awards": false,
+            "show_snippets": false,
+            "show_snippets_right": false,
+            "show_snippets01": false,
+            "show_snippets01_right": false,
+            "product_name": "The Renewal Duo Light",
+            "product_subtitle": "Ympossible Serum · Ympossible Cream Light",
+            "product_url": "/products/the-renewal-duo-light"
+          }
+        },
+        "set_refill_reserve_ycl": {
+          "type": "product",
+          "settings": {
+            "product_image_asset": "set-card-refill-reserve-ycl.jpg",
+            "show_cosmopolitan_icon": false,
+            "show_beauty_awards": false,
+            "show_snippets": false,
+            "show_snippets_right": false,
+            "show_snippets01": false,
+            "show_snippets01_right": false,
+            "product_name": "The Refill Reserve",
+            "product_subtitle": "Ympossible Cream Light + Refill",
+            "product_url": "/products/the-refill-reserve-ympossible-cream-light"
+          }
+        },
+        "set_refill_reserve_ys": {
+          "type": "product",
+          "settings": {
+            "product_image_asset": "set-card-refill-reserve-ys.jpg",
+            "show_cosmopolitan_icon": false,
+            "show_beauty_awards": false,
+            "show_snippets": false,
+            "show_snippets_right": false,
+            "show_snippets01": false,
+            "show_snippets01_right": false,
+            "product_name": "The Refill Reserve",
+            "product_subtitle": "Ympossible Serum + Refill",
+            "product_url": "/products/the-refill-reserve-ympossible-serum"
+          }
         }
       },
       "block_order": [
         "set_refill_reserve_yc",
-        "set_ympossible_collection"
+        "set_ympossible_collection",
+        "set_renewal_duo",
+        "set_renewal_duo_light",
+        "set_refill_reserve_ycl",
+        "set_refill_reserve_ys"
       ],
       "settings": {
         "heading": "You might also like..",

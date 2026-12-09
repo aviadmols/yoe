@@ -181,7 +181,9 @@
             <div class="product-top-heading-section">
                 <div class="content-sec-cu">
                     <h1 class="product-grid-title">{{ section.settings.product-grid-heading }}</h1>
-                    <p class="product-grid-sub-title">{{ section.settings.product-grid-sub-heading }}</p>
+                    {%- if section.settings.product-grid-sub-heading != blank -%}
+                      <p class="product-grid-sub-title">{{ section.settings.product-grid-sub-heading }}</p>
+                    {%- endif -%}
                 </div>
                 <div class="shop-now-button">
                     <a href="{{ section.settings.shop-btn-url }}">
@@ -502,6 +504,11 @@
         letter-spacing: 5px;
         line-height: 65px;
         font-weight: 400;
+    }
+
+    /* No subheading: the title keeps the subheading's space above the cards */
+    .product-grid-main h1.product-grid-title:last-child {
+        margin-bottom: 36px;
     }
 
     .product-image-container {

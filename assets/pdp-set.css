@@ -205,6 +205,12 @@
     opacity: 0;
   }
 
+  /* No fade on the hidden first image: it must be gone the moment the gallery is revealed behind the hero,
+     or the pack shot shows through while the hero fades in (the slides fade 0.45s otherwise) */
+  .main-product-section--set media-gallery .product__media-item[style*="opacity: 0"] {
+    transition: none !important;
+  }
+
   /* The Collection's header scrolls away with the page: there the image sticks 2rem from the top */
   .main-product-section--set.main-product-section--dark media-gallery > slider-component.slider-right-thumnail {
     top: calc(2rem - var(--set-gallery-top));
@@ -1030,5 +1036,18 @@
 
   body:has(.main-product-section--set) .product_detail_related_product_sec .product-subtitle br {
     display: none;
+  }
+}
+
+/* Reviews (Okendo) under "You might also like": some space above and below */
+body:has(.main-product-section--set) .shopify-section[id$="__reviews"] > .page-width {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+@media screen and (min-width: 750px) {
+  body:has(.main-product-section--set) .shopify-section[id$="__reviews"] > .page-width {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
   }
 }

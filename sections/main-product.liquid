@@ -121,6 +121,11 @@
             display: none;
         }
 
+        /* The rating line's Okendo widget shows "Loading reviews..." for a moment, which pushes the info column down */
+        .custom-review-stars [data-oke-widget]:has(.oke-state-loading) {
+            display: none;
+        }
+
         .custom-review-stars:has(.oke-w-ratingAverageModule) .pdp-no-reviews {
             display: none;
         }

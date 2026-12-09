@@ -31,6 +31,17 @@
   body:has(.main-product-section--set) .product_detail_related_product_sec .swiper-slide.product-card {
     overflow: visible !important;
   }
+
+  /* The clip edge moves 8rem left into the empty gap after the title, so the first card's subtitle is not cut
+     there either; the cards start where they did (the padding offsets the margin). */
+  body:has(.main-product-section--set) .product_detail_related_product_sec .carousel-area {
+    margin-left: -8rem !important;
+  }
+
+  body:has(.main-product-section--set) .product_detail_related_product_sec .swiper-container {
+    padding-left: 8rem !important;
+    box-sizing: border-box !important;
+  }
 }
 
 /* ==========================================================================

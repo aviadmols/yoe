@@ -36,6 +36,8 @@
     align-items: flex-start;
     max-width: 100%;
     overflow: hidden;
+    padding-top: 5rem !important; /* some white space above and below the cards */
+    padding-bottom: 5rem !important;
   }
 
   body:has(.main-product-section--set) .product_detail_related_product_sec .text-area {

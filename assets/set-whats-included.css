@@ -204,8 +204,10 @@
   }
 
   .set-included__size {
+    display: inline-block; /* a long name pushes the whole size to the next line, never "1.0 / FL.OZ" */
     margin-left: 0.5rem;
     letter-spacing: 0.02em;
+    white-space: nowrap;
   }
 
   .set-included__text {

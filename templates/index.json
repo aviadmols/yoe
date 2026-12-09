@@ -14,6 +14,7 @@
       "blocks": {
         "slide_wdLJaD": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Hero_-_Mothers_Day_-_Option_13_3_ec49d05c-8205-41ca-a688-6fafbd83863a.jpg",
             "mobile_image": "shopify://shop_images/black-friday-spacial-sale-mb.jpg",
@@ -32,8 +33,7 @@
             "text_alignment_mobile": "left",
             "custom_slide_class": "valentine-slide",
             "enable_promo_style": true
-          },
-          "disabled": true
+          }
         },
         "slide_7Cxd8R": {
           "type": "slide",
@@ -238,6 +238,10 @@
             "show_snippets02": true,
             "show_snippets02_right": false,
             "hover_image": "shopify://shop_images/YC_-_Hover.webp",
+            "background_image_asset": "",
+            "hover_image_asset": "",
+            "subtitle": "",
+            "light_text": false,
             "custom_text": "<p>YMPOSSIBLE CREAM</p>",
             "custom_url": "",
             "price_type": "lowest"
@@ -258,6 +262,10 @@
             "show_snippets02": false,
             "show_snippets02_right": false,
             "hover_image": "shopify://shop_images/YCL_-_Hover.webp",
+            "background_image_asset": "",
+            "hover_image_asset": "",
+            "subtitle": "",
+            "light_text": false,
             "custom_text": "<p>YMPOSSIBLE CREAM <em>LIGHT</em></p>",
             "custom_url": "",
             "price_type": "lowest"
@@ -278,6 +286,10 @@
             "show_snippets02": true,
             "show_snippets02_right": false,
             "hover_image": "shopify://shop_images/Duo_-_Gallery_-_3.webp",
+            "background_image_asset": "",
+            "hover_image_asset": "",
+            "subtitle": "",
+            "light_text": false,
             "custom_text": "<p>Discovery Duo</p>",
             "custom_url": "",
             "price_type": "lowest"
@@ -298,6 +310,10 @@
             "show_snippets02": true,
             "show_snippets02_right": false,
             "hover_image": "shopify://shop_images/Rectangle1233_4.png",
+            "background_image_asset": "",
+            "hover_image_asset": "",
+            "subtitle": "",
+            "light_text": false,
             "custom_text": "<p>YMPOSSIBLE CREAM | <em>Refill</em></p>",
             "custom_url": "shopify://products/ympossible-cream-refill",
             "price_type": "lowest"
@@ -318,6 +334,10 @@
             "show_snippets02": false,
             "show_snippets02_right": false,
             "hover_image": "shopify://shop_images/YCL_-_Hover.webp",
+            "background_image_asset": "",
+            "hover_image_asset": "",
+            "subtitle": "",
+            "light_text": false,
             "custom_text": "<p>YMPOSSIBLE CREAM <em>LIGHT | Refill</em></p>",
             "custom_url": "shopify://products/ympossible-cream-light-refill",
             "price_type": "lowest"
@@ -360,8 +380,8 @@
             "background_image_asset": "bundle-card-ympossible-collection.jpg",
             "hover_image_asset": "bundle-card-ympossible-collection-hover.jpg",
             "subtitle": "Ympossible Serum · Ympossible Cream · Ympossible Cream <em>Light</em>",
-            "custom_text": "<p>The Ympossible Collection</p>",
             "light_text": true,
+            "custom_text": "<p>The Ympossible Collection</p>",
             "custom_url": "",
             "price_type": "lowest"
           }
@@ -383,6 +403,7 @@
             "background_image_asset": "bundle-card-discovery-trio.jpg",
             "hover_image_asset": "bundle-card-discovery-trio-hover.jpg",
             "subtitle": "Ympossible Serum · Ympossible Cream · Ympossible Cream <em>Light</em>",
+            "light_text": false,
             "custom_text": "<p>The Discovery Trio</p>",
             "custom_url": "",
             "price_type": "lowest"
@@ -405,6 +426,7 @@
             "background_image_asset": "bundle-card-refill-reserve-yc.jpg",
             "hover_image_asset": "bundle-card-refill-reserve-yc-hover.jpg",
             "subtitle": "Ympossible Cream + Refill",
+            "light_text": false,
             "custom_text": "<p>The Refill Reserve</p>",
             "custom_url": "",
             "price_type": "lowest"
@@ -427,6 +449,7 @@
             "background_image_asset": "bundle-card-refill-reserve-ycl.jpg",
             "hover_image_asset": "bundle-card-refill-reserve-ycl-hover.jpg",
             "subtitle": "Ympossible Cream <em>Light</em> + Refill",
+            "light_text": false,
             "custom_text": "<p>The Refill Reserve</p>",
             "custom_url": "",
             "price_type": "lowest"
@@ -449,6 +472,7 @@
             "background_image_asset": "bundle-card-refill-reserve-ys.jpg",
             "hover_image_asset": "bundle-card-refill-reserve-ys-hover.jpg",
             "subtitle": "Ympossible Serum + Refill",
+            "light_text": false,
             "custom_text": "<p>The Refill Reserve</p>",
             "custom_url": "",
             "price_type": "lowest"
@@ -471,6 +495,7 @@
             "background_image_asset": "bundle-card-renewal-duo.jpg",
             "hover_image_asset": "bundle-card-renewal-duo-hover.jpg",
             "subtitle": "Ympossible Serum · Ympossible Cream",
+            "light_text": false,
             "custom_text": "<p>The Renewal Duo</p>",
             "custom_url": "",
             "price_type": "lowest"
@@ -493,6 +518,7 @@
             "background_image_asset": "bundle-card-renewal-duo-light.jpg",
             "hover_image_asset": "bundle-card-renewal-duo-light-hover.jpg",
             "subtitle": "Ympossible Serum · Ympossible Cream <em>Light</em>",
+            "light_text": false,
             "custom_text": "<p>The Renewal Duo Light</p>",
             "custom_url": "",
             "price_type": "lowest"
@@ -509,7 +535,6 @@
         "bundle_renewal_duo_light"
       ],
       "name": "Yoé Bundles slider",
-      "disabled": true,
       "settings": {
         "custom-class": "yoe-bundles-slider",
         "product-grid-heading": "Yoé Bundles",

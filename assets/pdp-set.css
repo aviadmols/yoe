@@ -190,14 +190,21 @@
     max-height: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding: 150px 1.5rem 30px;
+    justify-content: flex-start;
+    padding: var(--set-gallery-top) 1.5rem var(--set-gallery-bottom);
     box-sizing: border-box;
+    --set-gallery-top: calc(7.5rem + 2rem); /* just under the fixed header (7.5rem), so it sticks to the top while scrolling */
+    --set-gallery-bottom: 2rem;
   }
 
-  /* The set gallery slides are 3372 x 3054 (designer's desktop frames): as wide as fits the viewport height */
-  .main-product-section--set media-gallery > slider-component.slider-right-thumnail .product__media-item {
-    max-width: calc((100vh - 180px) * 1.104);
+  /* The Collection's header scrolls away with the page: there the image sticks 2rem from the top */
+  .main-product-section--set.main-product-section--dark media-gallery > slider-component.slider-right-thumnail {
+    top: calc(2rem - var(--set-gallery-top));
+  }
+
+  /* Each image as wide as fits the viewport height (frames are 3372 x 3054, pack shots square) */
+  .main-product-section--set media-gallery > slider-component.slider-right-thumnail .product-media-container {
+    max-width: calc((100vh - var(--set-gallery-top) - var(--set-gallery-bottom)) * var(--ratio, 1.104));
     margin: 0 auto;
   }
 

@@ -534,7 +534,6 @@
         "bundle_renewal_duo",
         "bundle_renewal_duo_light"
       ],
-      "disabled": true,
       "name": "Yoé Bundles slider",
       "settings": {
         "custom-class": "yoe-bundles-slider",

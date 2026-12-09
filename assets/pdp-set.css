@@ -199,6 +199,12 @@
     --set-gallery-bottom: 2rem;
   }
 
+  /* Until the hero background has loaded, keep the gallery hidden: otherwise the first gallery image
+     (the pack shot) shows for a moment and is then swapped for the hero (pdp-hero-dark does the same) */
+  .main-product-section--set.custom-background-gallery-delay:not(.custom-background-ready) media-gallery > slider-component.slider-right-thumnail {
+    opacity: 0;
+  }
+
   /* The Collection's header scrolls away with the page: there the image sticks 2rem from the top */
   .main-product-section--set.main-product-section--dark media-gallery > slider-component.slider-right-thumnail {
     top: calc(2rem - var(--set-gallery-top));

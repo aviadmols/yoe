@@ -25,6 +25,14 @@
   letter-spacing: 0.12em;
 }
 
+/* Subtitles wider than the pack shot (the three-product sets) spill into the 293px gap instead of being cut.
+   Desktop only: the mobile cards sit closer, so their lines would run into each other. */
+@media screen and (min-width: 750px) {
+  body:has(.main-product-section--set) .product_detail_related_product_sec .swiper-slide.product-card {
+    overflow: visible !important;
+  }
+}
+
 /* ==========================================================================
    "You might also like.." on set pages (Figma 89-460): title on the left, two
    538px-tall pack shots with the name and contents centred under them.

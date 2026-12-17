@@ -170,16 +170,18 @@
         "enable_video_looping": true,
         "padding_top": 0,
         "padding_bottom": 12,
-        "desktop_gallery_image_1": "shopify://shop_images/01_-_website_desktop_-_YCL.webp",
-        "desktop_gallery_image_2": "shopify://shop_images/02_-_website_desktop_-_YCL.webp",
-        "desktop_gallery_image_3": "shopify://shop_images/03_-_website_desktop_-_YCL.webp",
-        "desktop_gallery_image_4": "shopify://shop_images/04_-_website_desktop_-_YCL.webp",
-        "desktop_gallery_image_5": "shopify://shop_images/06_-_website_desktop_-_YCL.webp",
-        "desktop_gallery_image_6": "shopify://shop_images/07_-_website_desktop_-_YCL.webp",
-        "desktop_gallery_image_7": "shopify://shop_images/08_-_website_desktop_-_YCL.webp",
-        "desktop_gallery_image_8": "shopify://shop_images/10_-_website_desktop_-_YCL.webp",
-        "desktop_gallery_image_9": "shopify://shop_images/11_-_website_desktop_-_YCL.webp",
-        "custom_background_image": "shopify://shop_images/Rectangle_915_1.png"
+        "desktop_gallery_image_1": "shopify://shop_images/ycl-d-01-pack-shot.webp",
+        "desktop_gallery_image_2": "shopify://shop_images/ycl-d-02-one-formula-every-benefit.png",
+        "desktop_gallery_image_3": "shopify://shop_images/ycl-d-03-before-and-after.png",
+        "desktop_gallery_image_4": "shopify://shop_images/ycl-d-04-clinical-results.png",
+        "desktop_gallery_image_5": "shopify://shop_images/ycl-d-05-consumer-perception.webp",
+        "desktop_gallery_image_6": "shopify://shop_images/ycl-d-06-synergenius.png",
+        "desktop_gallery_image_7": "shopify://shop_images/ycl-d-07-advanced-encapsulation.webp",
+        "desktop_gallery_image_8": "shopify://shop_images/ycl-d-08-one-step-routine.webp",
+        "desktop_gallery_image_9": "shopify://shop_images/ycl-d-09-certifications.webp",
+        "custom_background_image": "shopify://shop_images/Rectangle_915_1.png",
+        "desktop_gallery_image_10": "shopify://shop_images/ycl-d-10-how-to-use.webp",
+        "desktop_gallery_image_11": "shopify://shop_images/ycl-d-11-refill-system.webp"
       }
     },
     "press_mention_custom_tBb8eV": {

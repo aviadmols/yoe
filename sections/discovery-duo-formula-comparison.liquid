@@ -64,7 +64,13 @@
                   aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
                   data-formula="{{ tab_key }}"
                 >
-                  {{- tab_label | escape -}}
+                  {%- assign tab_words = tab_label | split: ' ' -%}
+                  {%- if tab_words.size > 1 and tab_words.first == 'Ympossible' -%}
+                    <span class="dd-compare__formula-tab-brand">{{ tab_words.first | escape }} </span>
+                    {{- tab_label | remove_first: 'Ympossible ' | escape -}}
+                  {%- else -%}
+                    {{- tab_label | escape -}}
+                  {%- endif -%}
                 </button>
               {%- endfor -%}
             </div>

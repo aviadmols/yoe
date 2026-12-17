@@ -48,8 +48,12 @@
                             <nav class="menu-drawer__navigation">
                                 {% for block in section.blocks %}
                                     <li class="link_drawer">
-                                        <img src="{{ block.settings.image_url | image_url }}"
-                                             alt="{{ block.settings.image_alt }}" class="menu-item__image">
+                                        {%- if block.settings.image_url != blank -%}
+                                        <img src="{{ block.settings.image_url | image_url: width: 240 }}"
+                                             alt="{{ block.settings.image_alt }}" class="menu-item__image"
+                                             width="240" height="{{ 240 | divided_by: block.settings.image_url.aspect_ratio | round }}"
+                                             loading="lazy" decoding="async">
+                                        {%- endif -%}
                                         <a href="{{ block.settings.link }}"
                                            class="menu-item__link">{{ block.settings.text }}</a>
                                     </li>

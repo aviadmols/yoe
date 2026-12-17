@@ -130,8 +130,16 @@
 
       {%- if show_desktop_gallery_override -%}
         {%- capture desktop_sizes -%}
-          (min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | times: media_width | round }}px, (min-width: 990px) calc({{ media_width | times: 100 }}vw - 10rem), (min-width: 750px) calc((100vw - 11.5rem) / 2), 568px
+          {%- if section.settings.set_layout -%}
+            (min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | times: media_width | round }}px, (min-width: 990px) calc({{ media_width | times: 100 }}vw - 10rem), (min-width: 750px) calc((100vw - 11.5rem) / 2), 568px
+          {%- else -%}
+            {%- comment -%} Product pages (the creams): the slide fills about half the screen above 1070px, capped at 1200px, and the full width below it {%- endcomment -%}
+            (min-width: 2400px) 1200px, (min-width: 1070px) 50vw, 100vw
+          {%- endif -%}
         {%- endcapture -%}
+        {%- assign desktop_widths = '246, 493, 600, 713, 823, 990, 1100, 1206' -%}
+        {%- assign desktop_max_width = 1206 -%}
+        {%- unless section.settings.set_layout -%}{%- assign desktop_widths = '493, 713, 990, 1206, 1400, 1600, 1800' -%}{%- assign desktop_max_width = 1800 -%}{%- endunless -%}
         {%- assign desktop_position = 0 -%}
         {%- for index in (1..15) -%}
           {%- assign desktop_gallery_setting = 'desktop_gallery_image_' | append: index -%}
@@ -151,24 +159,24 @@
                   {%- if desktop_position == 1 -%}
                     {{
                       desktop_image
-                      | image_url: width: 1206
+                      | image_url: width: desktop_max_width
                       | image_tag:
                         class: desktop_image_class,
                         loading: 'eager',
                         fetchpriority: 'high',
                         sizes: desktop_sizes,
-                        widths: '246, 493, 600, 713, 823, 990, 1100, 1206',
+                        widths: desktop_widths,
                         alt: desktop_image.alt
                     }}
                   {%- else -%}
                     {{
                       desktop_image
-                      | image_url: width: 1206
+                      | image_url: width: desktop_max_width
                       | image_tag:
                         class: desktop_image_class,
                         loading: 'lazy',
                         sizes: desktop_sizes,
-                        widths: '246, 493, 600, 713, 823, 990, 1100, 1206',
+                        widths: desktop_widths,
                         alt: desktop_image.alt
                     }}
                   {%- endif -%}
@@ -744,6 +752,25 @@
 
       .header_sections:not(.homepageheader) {
         position: ABSOLUTE!important;
+      }
+
+      /* Product pages (not the sets, whose header is solid): the header sits over the top of the gallery and a
+         slide reaches part-way up under it. A see-through, blurred page-colour layer frosts that part instead of
+         cutting it off on a hard line. It is a pseudo-element, not backdrop-filter on the header itself, which
+         would trap the fixed menu drawer inside the header. Solid while the menu is open. */
+      body:has(.main-product-section:not(.main-product-section--set)) .header_sections:not(.homepageheader) .section-header::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background: rgba(247, 246, 245, 0.72);
+        -webkit-backdrop-filter: blur(14px) saturate(1.1);
+        backdrop-filter: blur(14px) saturate(1.1);
+      }
+
+      body.overflow-hidden-tablet:has(.main-product-section:not(.main-product-section--set)) .header_sections:not(.homepageheader) .section-header::before {
+        background: #F7F6F5;
       }
     }
 

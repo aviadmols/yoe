@@ -31,7 +31,7 @@
           "settings": {
             "heading": "Benefits",
             "icon": "none",
-            "content": "<ul><li>Instant hydration</li><li>Deep, long-lasting nourishment</li><li>Strengthens skin barrier. Supports collagen production</li><li>Reduces fine lines and wrinkles</li><li>Improves firmness and elasticity</li><li>Targets dark spots & hyperpigmentation Evens skin tone</li><li>Smooths texture</li><li>Soothes irritation and redness</li><li>Defends against pollution, UV and blue light</li></ul>",
+            "content": "<ul><li>Firms + Lifts</li><li>Smooths Fine Lines + Wrinkles</li><li>Hydrates + Nourishes</li><li>Brightens Dark Spots + Evens Tone</li><li>Strengthens Barrier</li><li>Calms + Soothes</li></ul>",
             "page": ""
           }
         },
@@ -40,7 +40,7 @@
           "settings": {
             "heading": "Full Description",
             "icon": "check_mark",
-            "content": "<p>The velvet texture and satin finish of the Ympossible Cream makes it perfect for use under makeup. Can be used day or night, suitable for dry climates and normal-to-dry complexions. For a more intensive treatment, apply a generous layer of Ympossible Cream to parched or stressed skin as an overnight mask, and wake up refreshed and glowing. </p>",
+            "content": "<p>This rich, restorative cream is clinically proven to visibly firm and lift, smooth fine lines and wrinkles, brighten the look of dark spots, and deeply hydrate while strengthening the skin barrier. Powered by SynerGenius®, our proprietary biotech complex, it delivers 14 high-performance bioactives deeper through advanced encapsulation for visible results beyond the surface. The velvety, cocooning texture leaves a soft satin finish. Best for normal, dry, mature, and sensitive skin.</p>",
             "page": ""
           }
         },
@@ -104,7 +104,7 @@
             "subscription_read_more_label": "Read more",
             "subscription_read_less_label": "Read less",
             "subscription_reasons": "<ul><li>Enjoy 20% off on your Yoé subscriptions</li><li>Pause or cancel your subscription anytime</li><li>Adjust your cycle frequency anytime to suit your needs</li><li>Easily swap between our Ympossible Cream and Ympossible Light Cream</li><li>Free delivery on all auto-replenish cycles</li><li>To ensure your Yoé arrives before you run out, billing occurs 7 days prior</li></ul>",
-            "show_free_gifts": true,
+            "show_free_gifts": false,
             "free_gifts_title": "Exclusive free gifts",
             "free_gifts_text": "Get the Discovery Duo as a gift with your second order",
             "free_gifts_value": "$86",
@@ -752,20 +752,6 @@
             "product_url": "shopify://products/ympossible-cream-light-refill"
           }
         },
-        "product_GdrYrQ": {
-          "type": "product",
-          "settings": {
-            "product_image": "shopify://shop_images/Discovety_kit_-_transperant.webp",
-            "show_cosmopolitan_icon": false,
-            "show_beauty_awards": false,
-            "show_snippets": false,
-            "show_snippets_right": false,
-            "show_snippets01": false,
-            "show_snippets01_right": false,
-            "product_name": "Discovery Duo",
-            "product_url": "shopify://products/discovery-duo"
-          }
-        },
         "product_WMggQe": {
           "type": "product",
           "settings": {
@@ -784,7 +770,6 @@
       "block_order": [
         "product_83Gaw6",
         "product_zbMnFe",
-        "product_GdrYrQ",
         "product_WMggQe"
       ],
       "custom_css": [

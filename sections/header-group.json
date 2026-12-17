@@ -52,21 +52,11 @@
             "text": "YMPOSSIBLE CREAM LIGHT",
             "link": "shopify://products/ympossible-cream-light"
           }
-        },
-        "menu_item_mEiFXA": {
-          "type": "menu_item",
-          "settings": {
-            "image_url": "shopify://shop_images/Discovety_kit_-_transperant.webp",
-            "image_alt": "Discovery Duo",
-            "text": "Discovery Duo",
-            "link": "shopify://products/discovery-duo"
-          }
         }
       },
       "block_order": [
         "menu_item_pLf8FR",
-        "menu_item_U3eDYU",
-        "menu_item_mEiFXA"
+        "menu_item_U3eDYU"
       ],
       "settings": {
         "logo_position": "middle-center",

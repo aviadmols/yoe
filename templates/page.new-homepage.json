@@ -46,25 +46,6 @@
             "text_alignment_mobile": "center"
           }
         },
-        "slide_6aQjj7": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/Hero_-_2.webp",
-            "mobile_image": "shopify://shop_images/Hero_-_2_-_Mobile.webp",
-            "heading": "Minis Reimagined",
-            "heading_size": "h1",
-            "subheading": "",
-            "button_label": "Shop Discovery Duo",
-            "link": "shopify://pages/discover-yoe",
-            "button_style_secondary": false,
-            "box_align": "middle-left",
-            "show_text_box": true,
-            "text_alignment": "left",
-            "image_overlay_opacity": 0,
-            "color_scheme": "",
-            "text_alignment_mobile": "center"
-          }
-        },
         "slide_wgggkW": {
           "type": "slide",
           "settings": {
@@ -106,7 +87,6 @@
       },
       "block_order": [
         "slide_3p8TnX",
-        "slide_6aQjj7",
         "slide_wgggkW",
         "slide_qKy49D"
       ],
@@ -215,26 +195,6 @@
             "price_type": "lowest"
           }
         },
-        "product_NwKHF7": {
-          "type": "product",
-          "settings": {
-            "product": "discovery-duo",
-            "tagline": "Discover Our Heroes",
-            "size": "8ml + 8ml",
-            "show_cosmopolitan_icon": true,
-            "show_beauty_awards": true,
-            "show_snippets": true,
-            "show_snippets_right": false,
-            "show_snippets01": true,
-            "show_snippets01_right": false,
-            "show_snippets02": true,
-            "show_snippets02_right": false,
-            "hover_image": "shopify://shop_images/Duo_-_Gallery_-_3.webp",
-            "custom_text": "<p>Discovery Duo</p>",
-            "custom_url": "",
-            "price_type": "lowest"
-          }
-        },
         "product_DjHD6M": {
           "type": "product",
           "settings": {
@@ -279,7 +239,6 @@
       "block_order": [
         "product_iDffY7",
         "product_rbAGee",
-        "product_NwKHF7",
         "product_DjHD6M",
         "product_g4gcg7"
       ],
@@ -483,7 +442,7 @@
         "title-caption": "Science-Backed Innovation",
         "sub-title": "Get acquainted with SynerGenius® complex, a proprietary blend of botanical and bioengineered actives that work synergistically to deeply hydrate, repair and visibly revitalize skin. ",
         "discover-btn": "Discover",
-        "btn-url": "shopify://products/discovery-duo",
+        "btn-url": "shopify://pages/the-science",
         "right-image": "shopify://shop_images/Frame_119357450.jpg",
         "right-image-2": "shopify://shop_images/03_YC_Model_1_02c271b7-53a4-4d66-969c-a77a03a5e4fd.png"
       }

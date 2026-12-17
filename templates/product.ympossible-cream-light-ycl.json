@@ -31,7 +31,7 @@
           "settings": {
             "heading": "Benefits",
             "icon": "none",
-            "content": "<ul><li>Supplies instant hydration</li><li>Deep, long-lasting nourishment</li><li>Delivers a radiant glow</li><li>Strengthens skin barrier</li><li>Addresses fine lines </li><li>Supports collagen production</li><li>Smooths skin texture </li><li>Evens skin tone </li><li>Soothes irritation and redness</li><li>Defends against pollution, UV and blue light</li></ul>",
+            "content": "<ul><li>Instantly Hydrates</li><li>Restores Radiant Glow</li><li>Smooths Fine Lines + Wrinkles</li><li>Plumps + Smooths Texture</li><li>Strengthens Barrier</li><li>Calms + Soothes</li></ul>",
             "page": ""
           }
         },
@@ -40,7 +40,7 @@
           "settings": {
             "heading": "Full Description",
             "icon": "check_mark",
-            "content": "<p>Can be used day or night, suitable for hot and humid climates, and normal-to-oily complexions, Ympossible Cream Light absorbs instantly, creating a healthy radiance. It may be applied under makeup, mixed with foundation, or on top of makeup for an enhanced glow. </p>",
+            "content": "<p>This weightless cream is clinically proven to instantly hydrate, restore radiance, smooth fine lines, and visibly plump skin while strengthening the barrier. Powered by SynerGenius®, our proprietary biotech complex, it delivers 13 high-performance bioactives deeper through advanced encapsulation for visible results beyond the surface. The bouncy, airy texture absorbs quickly to a dewy finish and replaces multiple steps in your routine.</p>",
             "page": ""
           }
         },
@@ -100,7 +100,7 @@
             "subscription_read_more_label": "Read more",
             "subscription_read_less_label": "Read less",
             "subscription_reasons": "<ul><li>Enjoy 20% off on your Yoé subscriptions</li><li>Pause or cancel your subscription anytime</li><li>Adjust your cycle frequency anytime to suit your needs</li><li>Easily swap between our Ympossible Cream and Ympossible Light Cream</li><li>Free delivery on all auto-replenish cycles</li><li>To ensure your Yoé arrives before you run out, billing occurs 7 days prior</li></ul>",
-            "show_free_gifts": true,
+            "show_free_gifts": false,
             "free_gifts_title": "Exclusive free gifts",
             "free_gifts_text": "Get the Discovery Duo as a gift with your second order",
             "free_gifts_value": "$86",
@@ -743,20 +743,6 @@
             "product_url": "shopify://products/ympossible-cream-light-refill"
           }
         },
-        "product_GdrYrQ": {
-          "type": "product",
-          "settings": {
-            "product_image": "shopify://shop_images/Discovety_kit_-_transperant.webp",
-            "show_cosmopolitan_icon": false,
-            "show_beauty_awards": false,
-            "show_snippets": false,
-            "show_snippets_right": false,
-            "show_snippets01": false,
-            "show_snippets01_right": false,
-            "product_name": "Discovery Duo",
-            "product_url": "shopify://products/discovery-duo"
-          }
-        },
         "product_WMggQe": {
           "type": "product",
           "settings": {
@@ -775,7 +761,6 @@
       "block_order": [
         "product_83Gaw6",
         "product_zbMnFe",
-        "product_GdrYrQ",
         "product_WMggQe"
       ],
       "custom_css": [

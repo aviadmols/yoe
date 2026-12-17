@@ -518,20 +518,6 @@
             "product_url": "shopify://products/ympossible-cream-light-refill"
           }
         },
-        "product_cxAHTN": {
-          "type": "product",
-          "settings": {
-            "product_image": "shopify://shop_images/Discovety_kit_-_transperant.webp",
-            "show_cosmopolitan_icon": true,
-            "show_beauty_awards": true,
-            "show_snippets": true,
-            "show_snippets_right": false,
-            "show_snippets01": true,
-            "show_snippets01_right": false,
-            "product_name": "Discovery Duo",
-            "product_url": "shopify://products/discovery-duo"
-          }
-        },
         "product_gqBJxe": {
           "type": "product",
           "settings": {
@@ -550,7 +536,6 @@
       "block_order": [
         "product_E3kcrg",
         "product_LmQnAd",
-        "product_cxAHTN",
         "product_gqBJxe"
       ],
       "settings": {

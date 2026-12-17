@@ -185,11 +185,14 @@
                       <p class="product-grid-sub-title">{{ section.settings.product-grid-sub-heading }}</p>
                     {%- endif -%}
                 </div>
+                {%- comment -%} No URL set: no button (an empty link only reloads the page) {%- endcomment -%}
+                {%- if section.settings.shop-btn-url != blank -%}
                 <div class="shop-now-button">
                     <a href="{{ section.settings.shop-btn-url }}">
                         <button type="text">SHop All</button>
                     </a>
                 </div>
+                {%- endif -%}
             </div>
         </div>
     </div>

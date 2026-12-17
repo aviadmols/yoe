@@ -13,7 +13,7 @@
       "set-d-serum-reticode-comparison.png",
       "set-d-y-serum-synergenius-14-actives.png",
       "set-d-y-cream-light-synergenius-12-actives.png",
-      "set-d-y-cream-synergenius-original-cream-formula.webp",
+      "set-d-y-cream-synergenius-original-cream-formula.jpg",
       "set-d-serum-advanced-encapsulation.png",
       "set-d-discovery-trio-credentials.png",
       "set-d-discovery-trio-how-to-use.png"
@@ -50,7 +50,7 @@
       "set-d-serum-reticode-comparison.png",
       "set-d-y-serum-synergenius-14-actives.png",
       "set-d-y-cream-light-synergenius-12-actives.png",
-      "set-d-y-cream-synergenius-original-cream-formula.webp",
+      "set-d-y-cream-synergenius-original-cream-formula.jpg",
       "set-d-serum-advanced-encapsulation.png",
       "set-d-collection-credentials.png",
       "set-d-collection-how-to-use.png"
@@ -80,10 +80,10 @@
       "set-d-y-serum-benefits.png",
       "set-d-y-cream-benefits.png",
       "set-d-y-cream-before-and-after.webp",
-      "set-d-cream-clinical-results.webp",
+      "set-d-cream-clinical-results.jpg",
       "set-d-serum-reticode-diagram.png",
       "set-d-serum-reticode-comparison.png",
-      "set-d-y-cream-synergenius.webp",
+      "set-d-y-cream-synergenius.png",
       "set-d-y-serum-synergenius-14-actives.png",
       "set-d-serum-advanced-encapsulation.png",
       "set-d-renewal-duo-your-routine-simplified.png",
@@ -144,14 +144,14 @@
     "desktop": [
       "set-d-y-cream-30-ml-and-matching-refill-pack-shot.png",
       "set-d-y-cream-benefits-rryc.png",
-      "set-d-cream-before-and-after.webp",
-      "set-d-cream-clinical-results.webp",
-      "set-d-y-cream-synergenius.webp",
-      "set-d-cream-advanced-encapsulation.webp",
-      "set-d-cream-routine.webp",
-      "set-d-cream-certifications.webp",
-      "set-d-cream-how-to-use.webp",
-      "set-d-cream-refill-system.webp"
+      "set-d-cream-before-and-after.jpg",
+      "set-d-cream-clinical-results.jpg",
+      "set-d-y-cream-synergenius.png",
+      "set-d-cream-advanced-encapsulation.jpg",
+      "set-d-cream-routine.jpg",
+      "set-d-cream-certifications.png",
+      "set-d-cream-how-to-use.jpg",
+      "set-d-cream-refill-system.jpg"
     ],
     "mobile": [
       "rryc-01-y-cream-30-ml-and-matching-refill-pack-shot.png",
@@ -171,14 +171,14 @@
     "desktop": [
       "set-d-y-cream-light-30-ml-and-matching-refill-pack-shot.png",
       "set-d-y-cream-light-benefits-rrycl.png",
-      "set-d-cream-light-before-and-after.webp",
-      "set-d-cream-light-clinical-results.webp",
+      "set-d-cream-light-before-and-after.jpg",
+      "set-d-cream-light-clinical-results.jpg",
       "set-d-y-cream-light-synergenius-12-actives.png",
-      "set-d-cream-light-advanced-encapsulation.webp",
-      "set-d-cream-light-routine.webp",
+      "set-d-cream-light-advanced-encapsulation.jpg",
+      "set-d-cream-light-routine.jpg",
       "set-d-cream-light-certifications.webp",
-      "set-d-cream-light-how-to-use.webp",
-      "set-d-cream-light-refill-system.webp"
+      "set-d-cream-light-how-to-use.jpg",
+      "set-d-cream-light-refill-system.jpg"
     ],
     "mobile": [
       "rrycl-01-y-cream-light-30-ml-and-matching-refill-pack-shot.png",

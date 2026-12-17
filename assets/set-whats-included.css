@@ -196,6 +196,8 @@
     display: block;
     font-size: 0.9rem; /* 18px */
     line-height: 1.2;
+    /* Figma: "YMPOSSIBLE SERUM REFILL 30ML/1.0 FL.OZ" stays on one line, slightly wider than the copy below */
+    white-space: nowrap;
   }
 
   .set-included__name {

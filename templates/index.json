@@ -356,7 +356,7 @@
         "custom-class": "",
         "product-grid-heading": "Yoé Heroes",
         "product-grid-sub-heading": "",
-        "shop-btn-url": "",
+        "shop-btn-url": "shopify://pages/shop",
         "show_snippets_overlay": false
       }
     },

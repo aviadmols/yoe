@@ -102,6 +102,8 @@ function mainSection(o) {
   m.blocks.buy_buttons = { type: "buy_buttons", settings: { show_dynamic_checkout: false, show_gift_card_recipient: false } };
   m.blocks.icon_with_text_9jXtWM = clone(serumTpl.sections.main.blocks.icon_with_text_9jXtWM);
   m.blocks.icon_with_text_9jXtWM.settings.heading_2 = 'leap bunny certified'; // label as in the Figma set frames
+  // Serum-only page: no EWG Verified badge (review: the page must not imply the Serum is EWG Verified)
+  if (o.noEwg) m.blocks.icon_with_text_9jXtWM.settings.heading_1 = "";
   delete m.blocks.text_cT8XEa;
   m.block_order = m.block_order.filter((b) => b !== "text_cT8XEa");
   return m;
@@ -140,12 +142,48 @@ function synergeniusSection(keys) {
     mechanism_4: ["Minimizes\nirritation", "High performance yet gentle, suitable for all skin\ntypes including sensitive and reactive skin."],
   };
   for (const [id, [feature, benefit]] of Object.entries(features)) Object.assign(s.blocks[id].settings, { feature, benefit });
-  // The set frames list 14 actives: Squalane and Panthenol follow Ceramides (icons as on the Discovery Duo pages)
-  s.blocks.active_squalane = { type: "active", settings: { icon: "shopify://shop_images/desktop-ceramides.jpg", name: "Squalane", action: "Nourish", benefits: "Deeply nourished, supple" } };
-  s.blocks.active_panthenol = { type: "active", settings: { icon: "shopify://shop_images/desktop-diosmin.jpg", name: "Panthenol", action: "Soothe", benefits: "Visibly soothed, restored" } };
-  if (!s.block_order.includes("active_squalane")) s.block_order.splice(s.block_order.indexOf("active_ceramides") + 1, 0, "active_squalane", "active_panthenol");
+
+  // Actives table: each formula's own list, as in the designer's numbered SynerGenius files
+  // (09A Serum 14 actives, 09B Cream Light 12 actives, 10 Cream original formula). Sets with more
+  // than one product show one tab per product, serum first.
+  for (const id of Object.keys(s.blocks)) if (s.blocks[id].type === "active") delete s.blocks[id];
+  s.block_order = s.block_order.filter((id) => s.blocks[id]);
+  for (const k of keys) {
+    for (const name of FORMULA_ACTIVES[k]) {
+      const a = ACTIVES[name];
+      const id = `active_${k}_${name.toLowerCase().replace(/[^a-z]+/g, "_")}`;
+      s.blocks[id] = { type: "active", settings: { ...a.icon, formula: k, name, action: a.action, benefits: a.benefits } };
+      s.block_order.push(id);
+    }
+  }
+  s.settings.formula_tabs = keys.length > 1 ? keys.map((k) => `${k}:${P[k].title}`).join("|") : "";
   return s;
 }
+
+// Icons as on the live product pages (file names there do not match the active), new ones cut from the 09A file
+const ACTIVES = {
+  "Epidermal Growth Factor": { action: "Renew", benefits: "Visibly renewed, younger-looking", icon: { icon: "shopify://shop_images/desktop-vitamin-c.jpg" } },
+  "Vitamin C": { action: "Firm", benefits: "Visibly firmer, lifted", icon: { icon: "shopify://shop_images/mobile-red-algae.jpg" } },
+  "Hyaluronic Acid": { action: "Plump", benefits: "Plumped, hydrated at every depth", icon: { icon: "shopify://shop_images/desktop-hyaluronic-acid.jpg" } },
+  "Tranexamic Acid": { action: "Brighten", benefits: "Dark spots visibly reduced, brighter complexion", icon: { icon: "shopify://shop_images/mobile-timut-pepper.jpg" } },
+  Niacinamide: { action: "Refine", benefits: "Pores minimized, tone evened, barrier strengthened", icon: { icon: "shopify://shop_images/Protective_-_Niacinamide_1.png" } },
+  "Ferulic Acid": { action: "Boost", benefits: "Provides antioxidant support", icon: { icon_asset: "set-active-ferulic-acid.jpg" } },
+  Ceramides: { action: "Protect", benefits: "Fortified, strengthened, barrier restored", icon: { icon: "shopify://shop_images/mobile-chebula.jpg" } },
+  Squalane: { action: "Nourish", benefits: "Deeply nourished, supple", icon: { icon: "shopify://shop_images/desktop-ceramides.jpg" } },
+  "Camelina Seed Oil": { action: "Replenish", benefits: "Replenishes moisture", icon: { icon_asset: "set-active-camelina-seed-oil.jpg" } },
+  Panthenol: { action: "Soothe", benefits: "Visibly soothed, restored", icon: { icon: "shopify://shop_images/desktop-diosmin.jpg" } },
+  "Vitamin E": { action: "Fortify", benefits: "Protected against oxidative stress and free radicals", icon: { icon: "shopify://shop_images/Hyaluronic_Acid_75814034-5f69-4cdc-9549-d79a71920723.png" } },
+  Chebula: { action: "Defend", benefits: "Defended against oxidative stress and environmental damage", icon: { icon: "shopify://shop_images/Vitamin_B.png" } },
+  Diosmin: { action: "Calm", benefits: "Visibly calmer, less reactive", icon: { icon: "shopify://shop_images/desktop-tranexamic-acid.jpg" } },
+  "Red Algae": { action: "Shield", benefits: "Shielded from pollution and UV stress", icon: { icon: "shopify://shop_images/desktop-nicotiana-benthamiana.jpg" } },
+  "Timut Pepper": { action: "Radiance", benefits: "Visibly brighter, more even-toned", icon: { icon: "shopify://shop_images/Squalene_b0fc49c7-dffd-43f8-bd65-732fe5460a52.png" } },
+  "Rice Water": { action: "Smooth", benefits: "Smoother, more luminous", icon: { icon: "shopify://shop_images/Hyaluronic_Acid_1.png" } },
+};
+const FORMULA_ACTIVES = {
+  serum: ["Epidermal Growth Factor", "Vitamin C", "Hyaluronic Acid", "Tranexamic Acid", "Niacinamide", "Ferulic Acid", "Squalane", "Camelina Seed Oil", "Vitamin E", "Chebula", "Diosmin", "Red Algae", "Timut Pepper", "Rice Water"],
+  cream: ["Epidermal Growth Factor", "Vitamin C", "Hyaluronic Acid", "Tranexamic Acid", "Niacinamide", "Ceramides", "Squalane", "Panthenol", "Vitamin E", "Chebula", "Diosmin", "Red Algae", "Timut Pepper", "Rice Water"],
+  light: ["Epidermal Growth Factor", "Vitamin C", "Hyaluronic Acid", "Ceramides", "Squalane", "Panthenol", "Vitamin E", "Chebula", "Diosmin", "Red Algae", "Timut Pepper", "Rice Water"],
+};
 
 // "You might also like": the other six sets, in this order (the designer's frames start with Refill Reserve YC +
 // the Collection). Card images are the designer's YMAL frames (Figma 89:3008 ... 89:3098), in theme assets.
@@ -183,14 +221,19 @@ function reviewsSection() {
 }
 
 function template(o) {
-  const sections = {
-    main: mainSection(o),
-    press: clone(creamTpl.sections.press_mention_custom_tBb8eV),
+  const sections = { main: mainSection(o) };
+  const order = ["main"];
+  // The four press quotes are about the creams: not on the Serum-only page (as on the Serum product page)
+  if (o.keys.some((k) => k !== "serum")) {
+    sections.press = clone(creamTpl.sections.press_mention_custom_tBb8eV);
+    order.push("press");
+  }
+  Object.assign(sections, {
     whats_included: includedSection(o.items),
     synergenius: synergeniusSection(o.keys),
     sustainability: clone(serumTpl.sections.sustainability),
-  };
-  const order = ["main", "press", "whats_included", "synergenius", "sustainability"];
+  });
+  order.push("whats_included", "synergenius", "sustainability");
   if (o.twoColumn) {
     sections.two_column_images = clone(serumTpl.sections.two_column_images);
     order.push("two_column_images");
@@ -209,6 +252,7 @@ const TEMPLATES = {
     tagline: "Advanced Multi-Corrective Bio-Renewal Concentrate. Refill Included.",
     short: "A potent treatment that instantly blurs the look of pores & lines, visibly lifts, firms & smooths wrinkles, and renews skin for a more even tone & radiant glow. Gentle enough for daily use on sensitive skin. Powered by RetiCode™, a next-generation bio-retinoid, and by SynerGenius®, our proprietary biotech complex, through advanced encapsulation technology that delivers actives deeper for visible results. Comes with a matching refill, ready for when your bottle is empty.",
     keys: ["serum"],
+    noEwg: true,
     icons: "renews,firms,blurs,brightens",
     heroDesktop: "set-hero-refill-reserve-ys-desktop.jpg",
     heroMobile: "set-hero-refill-reserve-ys-mobile.jpg",

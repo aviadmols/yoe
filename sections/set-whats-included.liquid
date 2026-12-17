@@ -65,7 +65,17 @@
           {%- if block.settings.text != blank -%}
             <div class="set-included__text">{{ block.settings.text }}</div>
           {%- endif -%}
-          {%- if block.settings.link != blank and block.settings.link_label != blank -%}
+          {%- liquid
+            # A product that is not published (e.g. still a draft) would open a 404: no link then
+            assign link_ok = true
+            if block.settings.link contains '/products/'
+              assign link_handle = block.settings.link | split: '/products/' | last | split: '?' | first | split: '#' | first
+              if all_products[link_handle].id == blank
+                assign link_ok = false
+              endif
+            endif
+          -%}
+          {%- if link_ok and block.settings.link != blank and block.settings.link_label != blank -%}
             <a class="set-included__link" href="{{ block.settings.link }}">{{ block.settings.link_label | escape }}</a>
           {%- endif -%}
         </div>

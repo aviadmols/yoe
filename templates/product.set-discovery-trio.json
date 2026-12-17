@@ -171,7 +171,7 @@
         "desktop_gallery_image_9": "shopify://shop_images/set-d-serum-reticode-comparison.png",
         "desktop_gallery_image_10": "shopify://shop_images/set-d-y-serum-synergenius-14-actives.png",
         "desktop_gallery_image_11": "shopify://shop_images/set-d-y-cream-light-synergenius-12-actives.png",
-        "desktop_gallery_image_12": "shopify://shop_images/set-d-y-cream-synergenius-original-cream-formula.webp",
+        "desktop_gallery_image_12": "shopify://shop_images/set-d-y-cream-synergenius-original-cream-formula.jpg",
         "desktop_gallery_image_13": "shopify://shop_images/set-d-serum-advanced-encapsulation.png",
         "desktop_gallery_image_14": "shopify://shop_images/set-d-discovery-trio-credentials.png",
         "desktop_gallery_image_15": "shopify://shop_images/set-d-discovery-trio-how-to-use.png"
@@ -311,130 +311,404 @@
             "benefit": "High performance yet gentle, suitable for all skin\ntypes including sensitive and reactive skin."
           }
         },
-        "active_epidermal_growth_factor": {
+        "active_serum_epidermal_growth_factor": {
           "type": "active",
           "settings": {
             "icon": "shopify://shop_images/desktop-vitamin-c.jpg",
+            "formula": "serum",
             "name": "Epidermal Growth Factor",
             "action": "Renew",
             "benefits": "Visibly renewed, younger-looking"
           }
         },
-        "active_vitamin_c": {
+        "active_serum_vitamin_c": {
           "type": "active",
           "settings": {
             "icon": "shopify://shop_images/mobile-red-algae.jpg",
+            "formula": "serum",
             "name": "Vitamin C",
             "action": "Firm",
             "benefits": "Visibly firmer, lifted"
           }
         },
-        "active_hyaluronic_acid": {
+        "active_serum_hyaluronic_acid": {
           "type": "active",
           "settings": {
             "icon": "shopify://shop_images/desktop-hyaluronic-acid.jpg",
+            "formula": "serum",
             "name": "Hyaluronic Acid",
             "action": "Plump",
             "benefits": "Plumped, hydrated at every depth"
           }
         },
-        "active_tranexamic_acid": {
+        "active_serum_tranexamic_acid": {
           "type": "active",
           "settings": {
             "icon": "shopify://shop_images/mobile-timut-pepper.jpg",
+            "formula": "serum",
             "name": "Tranexamic Acid",
             "action": "Brighten",
             "benefits": "Dark spots visibly reduced, brighter complexion"
           }
         },
-        "active_niacinamide": {
+        "active_serum_niacinamide": {
           "type": "active",
           "settings": {
             "icon": "shopify://shop_images/Protective_-_Niacinamide_1.png",
+            "formula": "serum",
             "name": "Niacinamide",
             "action": "Refine",
             "benefits": "Pores minimized, tone evened, barrier strengthened"
           }
         },
-        "active_ceramides": {
+        "active_serum_ferulic_acid": {
           "type": "active",
           "settings": {
-            "icon": "shopify://shop_images/mobile-chebula.jpg",
-            "name": "Ceramides",
-            "action": "Protect",
-            "benefits": "Fortified, strengthened, barrier restored"
+            "icon_asset": "set-active-ferulic-acid.jpg",
+            "formula": "serum",
+            "name": "Ferulic Acid",
+            "action": "Boost",
+            "benefits": "Provides antioxidant support"
           }
         },
-        "active_vitamin_e": {
-          "type": "active",
-          "settings": {
-            "icon": "shopify://shop_images/Hyaluronic_Acid_75814034-5f69-4cdc-9549-d79a71920723.png",
-            "name": "Vitamin E",
-            "action": "Fortify",
-            "benefits": "Protected against oxidative stress and free radicals"
-          }
-        },
-        "active_chebula": {
-          "type": "active",
-          "settings": {
-            "icon": "shopify://shop_images/Vitamin_B.png",
-            "name": "Chebula",
-            "action": "Defend",
-            "benefits": "Defended against oxidative stress and environmental damage"
-          }
-        },
-        "active_diosmin": {
-          "type": "active",
-          "settings": {
-            "icon": "shopify://shop_images/desktop-tranexamic-acid.jpg",
-            "name": "Diosmin",
-            "action": "Calm",
-            "benefits": "Visibly calmer, less reactive"
-          }
-        },
-        "active_red_algae": {
-          "type": "active",
-          "settings": {
-            "icon": "shopify://shop_images/desktop-nicotiana-benthamiana.jpg",
-            "name": "Red Algae",
-            "action": "Shield",
-            "benefits": "Shielded from pollution and UV stress"
-          }
-        },
-        "active_timut_pepper": {
-          "type": "active",
-          "settings": {
-            "icon": "shopify://shop_images/Squalene_b0fc49c7-dffd-43f8-bd65-732fe5460a52.png",
-            "name": "Timut Pepper",
-            "action": "Radiance",
-            "benefits": "Visibly brighter, more even-toned"
-          }
-        },
-        "active_rice_water": {
-          "type": "active",
-          "settings": {
-            "icon": "shopify://shop_images/Hyaluronic_Acid_1.png",
-            "name": "Rice Water",
-            "action": "Smooth",
-            "benefits": "Smoother, more luminous"
-          }
-        },
-        "active_squalane": {
+        "active_serum_squalane": {
           "type": "active",
           "settings": {
             "icon": "shopify://shop_images/desktop-ceramides.jpg",
+            "formula": "serum",
             "name": "Squalane",
             "action": "Nourish",
             "benefits": "Deeply nourished, supple"
           }
         },
-        "active_panthenol": {
+        "active_serum_camelina_seed_oil": {
+          "type": "active",
+          "settings": {
+            "icon_asset": "set-active-camelina-seed-oil.jpg",
+            "formula": "serum",
+            "name": "Camelina Seed Oil",
+            "action": "Replenish",
+            "benefits": "Replenishes moisture"
+          }
+        },
+        "active_serum_vitamin_e": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/Hyaluronic_Acid_75814034-5f69-4cdc-9549-d79a71920723.png",
+            "formula": "serum",
+            "name": "Vitamin E",
+            "action": "Fortify",
+            "benefits": "Protected against oxidative stress and free radicals"
+          }
+        },
+        "active_serum_chebula": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/Vitamin_B.png",
+            "formula": "serum",
+            "name": "Chebula",
+            "action": "Defend",
+            "benefits": "Defended against oxidative stress and environmental damage"
+          }
+        },
+        "active_serum_diosmin": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/desktop-tranexamic-acid.jpg",
+            "formula": "serum",
+            "name": "Diosmin",
+            "action": "Calm",
+            "benefits": "Visibly calmer, less reactive"
+          }
+        },
+        "active_serum_red_algae": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/desktop-nicotiana-benthamiana.jpg",
+            "formula": "serum",
+            "name": "Red Algae",
+            "action": "Shield",
+            "benefits": "Shielded from pollution and UV stress"
+          }
+        },
+        "active_serum_timut_pepper": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/Squalene_b0fc49c7-dffd-43f8-bd65-732fe5460a52.png",
+            "formula": "serum",
+            "name": "Timut Pepper",
+            "action": "Radiance",
+            "benefits": "Visibly brighter, more even-toned"
+          }
+        },
+        "active_serum_rice_water": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/Hyaluronic_Acid_1.png",
+            "formula": "serum",
+            "name": "Rice Water",
+            "action": "Smooth",
+            "benefits": "Smoother, more luminous"
+          }
+        },
+        "active_cream_epidermal_growth_factor": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/desktop-vitamin-c.jpg",
+            "formula": "cream",
+            "name": "Epidermal Growth Factor",
+            "action": "Renew",
+            "benefits": "Visibly renewed, younger-looking"
+          }
+        },
+        "active_cream_vitamin_c": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/mobile-red-algae.jpg",
+            "formula": "cream",
+            "name": "Vitamin C",
+            "action": "Firm",
+            "benefits": "Visibly firmer, lifted"
+          }
+        },
+        "active_cream_hyaluronic_acid": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/desktop-hyaluronic-acid.jpg",
+            "formula": "cream",
+            "name": "Hyaluronic Acid",
+            "action": "Plump",
+            "benefits": "Plumped, hydrated at every depth"
+          }
+        },
+        "active_cream_tranexamic_acid": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/mobile-timut-pepper.jpg",
+            "formula": "cream",
+            "name": "Tranexamic Acid",
+            "action": "Brighten",
+            "benefits": "Dark spots visibly reduced, brighter complexion"
+          }
+        },
+        "active_cream_niacinamide": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/Protective_-_Niacinamide_1.png",
+            "formula": "cream",
+            "name": "Niacinamide",
+            "action": "Refine",
+            "benefits": "Pores minimized, tone evened, barrier strengthened"
+          }
+        },
+        "active_cream_ceramides": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/mobile-chebula.jpg",
+            "formula": "cream",
+            "name": "Ceramides",
+            "action": "Protect",
+            "benefits": "Fortified, strengthened, barrier restored"
+          }
+        },
+        "active_cream_squalane": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/desktop-ceramides.jpg",
+            "formula": "cream",
+            "name": "Squalane",
+            "action": "Nourish",
+            "benefits": "Deeply nourished, supple"
+          }
+        },
+        "active_cream_panthenol": {
           "type": "active",
           "settings": {
             "icon": "shopify://shop_images/desktop-diosmin.jpg",
+            "formula": "cream",
             "name": "Panthenol",
             "action": "Soothe",
             "benefits": "Visibly soothed, restored"
+          }
+        },
+        "active_cream_vitamin_e": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/Hyaluronic_Acid_75814034-5f69-4cdc-9549-d79a71920723.png",
+            "formula": "cream",
+            "name": "Vitamin E",
+            "action": "Fortify",
+            "benefits": "Protected against oxidative stress and free radicals"
+          }
+        },
+        "active_cream_chebula": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/Vitamin_B.png",
+            "formula": "cream",
+            "name": "Chebula",
+            "action": "Defend",
+            "benefits": "Defended against oxidative stress and environmental damage"
+          }
+        },
+        "active_cream_diosmin": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/desktop-tranexamic-acid.jpg",
+            "formula": "cream",
+            "name": "Diosmin",
+            "action": "Calm",
+            "benefits": "Visibly calmer, less reactive"
+          }
+        },
+        "active_cream_red_algae": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/desktop-nicotiana-benthamiana.jpg",
+            "formula": "cream",
+            "name": "Red Algae",
+            "action": "Shield",
+            "benefits": "Shielded from pollution and UV stress"
+          }
+        },
+        "active_cream_timut_pepper": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/Squalene_b0fc49c7-dffd-43f8-bd65-732fe5460a52.png",
+            "formula": "cream",
+            "name": "Timut Pepper",
+            "action": "Radiance",
+            "benefits": "Visibly brighter, more even-toned"
+          }
+        },
+        "active_cream_rice_water": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/Hyaluronic_Acid_1.png",
+            "formula": "cream",
+            "name": "Rice Water",
+            "action": "Smooth",
+            "benefits": "Smoother, more luminous"
+          }
+        },
+        "active_light_epidermal_growth_factor": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/desktop-vitamin-c.jpg",
+            "formula": "light",
+            "name": "Epidermal Growth Factor",
+            "action": "Renew",
+            "benefits": "Visibly renewed, younger-looking"
+          }
+        },
+        "active_light_vitamin_c": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/mobile-red-algae.jpg",
+            "formula": "light",
+            "name": "Vitamin C",
+            "action": "Firm",
+            "benefits": "Visibly firmer, lifted"
+          }
+        },
+        "active_light_hyaluronic_acid": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/desktop-hyaluronic-acid.jpg",
+            "formula": "light",
+            "name": "Hyaluronic Acid",
+            "action": "Plump",
+            "benefits": "Plumped, hydrated at every depth"
+          }
+        },
+        "active_light_ceramides": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/mobile-chebula.jpg",
+            "formula": "light",
+            "name": "Ceramides",
+            "action": "Protect",
+            "benefits": "Fortified, strengthened, barrier restored"
+          }
+        },
+        "active_light_squalane": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/desktop-ceramides.jpg",
+            "formula": "light",
+            "name": "Squalane",
+            "action": "Nourish",
+            "benefits": "Deeply nourished, supple"
+          }
+        },
+        "active_light_panthenol": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/desktop-diosmin.jpg",
+            "formula": "light",
+            "name": "Panthenol",
+            "action": "Soothe",
+            "benefits": "Visibly soothed, restored"
+          }
+        },
+        "active_light_vitamin_e": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/Hyaluronic_Acid_75814034-5f69-4cdc-9549-d79a71920723.png",
+            "formula": "light",
+            "name": "Vitamin E",
+            "action": "Fortify",
+            "benefits": "Protected against oxidative stress and free radicals"
+          }
+        },
+        "active_light_chebula": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/Vitamin_B.png",
+            "formula": "light",
+            "name": "Chebula",
+            "action": "Defend",
+            "benefits": "Defended against oxidative stress and environmental damage"
+          }
+        },
+        "active_light_diosmin": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/desktop-tranexamic-acid.jpg",
+            "formula": "light",
+            "name": "Diosmin",
+            "action": "Calm",
+            "benefits": "Visibly calmer, less reactive"
+          }
+        },
+        "active_light_red_algae": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/desktop-nicotiana-benthamiana.jpg",
+            "formula": "light",
+            "name": "Red Algae",
+            "action": "Shield",
+            "benefits": "Shielded from pollution and UV stress"
+          }
+        },
+        "active_light_timut_pepper": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/Squalene_b0fc49c7-dffd-43f8-bd65-732fe5460a52.png",
+            "formula": "light",
+            "name": "Timut Pepper",
+            "action": "Radiance",
+            "benefits": "Visibly brighter, more even-toned"
+          }
+        },
+        "active_light_rice_water": {
+          "type": "active",
+          "settings": {
+            "icon": "shopify://shop_images/Hyaluronic_Acid_1.png",
+            "formula": "light",
+            "name": "Rice Water",
+            "action": "Smooth",
+            "benefits": "Smoother, more luminous"
           }
         }
       },
@@ -443,20 +717,46 @@
         "mechanism_2",
         "mechanism_3",
         "mechanism_4",
-        "active_epidermal_growth_factor",
-        "active_vitamin_c",
-        "active_hyaluronic_acid",
-        "active_tranexamic_acid",
-        "active_niacinamide",
-        "active_ceramides",
-        "active_squalane",
-        "active_panthenol",
-        "active_vitamin_e",
-        "active_chebula",
-        "active_diosmin",
-        "active_red_algae",
-        "active_timut_pepper",
-        "active_rice_water"
+        "active_serum_epidermal_growth_factor",
+        "active_serum_vitamin_c",
+        "active_serum_hyaluronic_acid",
+        "active_serum_tranexamic_acid",
+        "active_serum_niacinamide",
+        "active_serum_ferulic_acid",
+        "active_serum_squalane",
+        "active_serum_camelina_seed_oil",
+        "active_serum_vitamin_e",
+        "active_serum_chebula",
+        "active_serum_diosmin",
+        "active_serum_red_algae",
+        "active_serum_timut_pepper",
+        "active_serum_rice_water",
+        "active_cream_epidermal_growth_factor",
+        "active_cream_vitamin_c",
+        "active_cream_hyaluronic_acid",
+        "active_cream_tranexamic_acid",
+        "active_cream_niacinamide",
+        "active_cream_ceramides",
+        "active_cream_squalane",
+        "active_cream_panthenol",
+        "active_cream_vitamin_e",
+        "active_cream_chebula",
+        "active_cream_diosmin",
+        "active_cream_red_algae",
+        "active_cream_timut_pepper",
+        "active_cream_rice_water",
+        "active_light_epidermal_growth_factor",
+        "active_light_vitamin_c",
+        "active_light_hyaluronic_acid",
+        "active_light_ceramides",
+        "active_light_squalane",
+        "active_light_panthenol",
+        "active_light_vitamin_e",
+        "active_light_chebula",
+        "active_light_diosmin",
+        "active_light_red_algae",
+        "active_light_timut_pepper",
+        "active_light_rice_water"
       ],
       "settings": {
         "layout_mode": "pdp",
@@ -503,7 +803,8 @@
         "enc_diagram_desktop": "set-encapsulation-diagram-desktop.png",
         "enc_diagram_mobile": "set-encapsulation-mobile.png",
         "enc_feature_label": "Feature",
-        "enc_benefit_label": "Benefit"
+        "enc_benefit_label": "Benefit",
+        "formula_tabs": "serum:Ympossible Serum|cream:Ympossible Cream|light:Ympossible Cream Light"
       }
     },
     "sustainability": {

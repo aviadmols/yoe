@@ -122,7 +122,7 @@
           "settings": {
             "heading": "When will I get my refund?",
             "icon": "check_mark",
-            "row_content": "<p>Once your return has been processed, you will be notified through email when the refund has been issued. As is processed through Shopify , It typically takes <strong>7-10 business days</strong> for the refund to reflect in your account.</p>",
+            "row_content": "<p>Once your return has been processed, you will be notified through email when the refund has been issued. As it is processed through Shopify, it typically takes <strong>7-10 business days</strong> for the refund to reflect in your account.</p>",
             "page": ""
           }
         },

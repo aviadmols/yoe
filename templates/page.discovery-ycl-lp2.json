@@ -397,6 +397,7 @@
         "cta_checkout_discount_code": "myYCLfreeRefill",
         "show_how_it_works": true,
         "how_it_works_title": "Here's how it works",
+        "how_it_works_image": "shopify://shop_images/stand_bottle.png",
         "step_1": "Choose Ympossible Cream Light",
         "step_2": "Refill added at no cost",
         "step_3": "",

@@ -799,24 +799,9 @@ body:has(.dd-hero--light-text).scrolled sticky-header header.header {
   font-variation-settings: "wdth" 85;
 }
 
-.dd-hero__offer-label {
-  margin: 1.8rem 0 0;
-  padding: 0.5rem 0.9rem;
-  border-radius: 0.456rem;
-  background-color: #bd1e18;
-  color: #fff;
-  font-family: "Open Sans", sans-serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.09rem;
-  text-transform: uppercase;
-  font-variation-settings: "wdth" 75;
-}
-
-.dd-hero--light-text .dd-hero__offer-label {
-  background-color: #fff;
-  color: #bd1e18;
+/* Shares every style with .dd-hero__badge; only the spacing above differs */
+.dd-hero--campaign .dd-hero__offer-label {
+  margin-top: 1.8rem;
 }
 
 .dd-hero__gift {
@@ -925,12 +910,8 @@ body .dd-hero--campaign .dd-hero__form .dd-hero__cta {
     letter-spacing: 0;
   }
 
-  .dd-hero__offer-label {
+  .dd-hero--campaign .dd-hero__offer-label {
     margin-top: 18px;
-    padding: 6px 11px;
-    border-radius: 6px;
-    font-size: 12.5px;
-    letter-spacing: 1.1px;
   }
 
   .dd-hero__gift {

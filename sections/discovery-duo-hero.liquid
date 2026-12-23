@@ -61,7 +61,7 @@
       {%- endif -%}
 
       {%- if section.settings.offer_label != blank -%}
-        <p class="dd-hero__offer-label">{{ section.settings.offer_label | escape }}</p>
+        <span class="dd-hero__badge dd-hero__offer-label">{{ section.settings.offer_label | escape }}</span>
       {%- endif -%}
 
       {%- if section.settings.offer_text != blank -%}

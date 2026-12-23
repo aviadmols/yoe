@@ -1,9 +1,9 @@
 {{ 'discovery-duo-hero.css' | asset_url | stylesheet_tag }}
 
 <section
-  class="dd-hero{% if section.settings.light_text_on_dark %} dd-hero--light-text{% endif %}"
+  class="dd-hero{% if section.settings.light_text_on_dark %} dd-hero--light-text{% endif %}{% if section.settings.campaign_line != blank %} dd-hero--campaign{% endif %}"
   style="--dd-hero-padding-top: {{ section.settings.padding_top }}px; --dd-hero-padding-bottom: {{ section.settings.padding_bottom }}px;"
-  aria-label="{{ section.settings.headline | default: 'Discovery Duo hero' | escape }}"
+  aria-label="{{ section.settings.campaign_line | default: section.settings.headline | default: 'Discovery Duo hero' | escape }}"
 >
   {%- assign cta_product = section.settings.cta_product -%}
   {%- assign cta_product_secondary = section.settings.cta_product_secondary -%}
@@ -33,16 +33,39 @@
 
   <div class="dd-hero__inner">
     <div class="dd-hero__content">
+      {%- if section.settings.campaign_line != blank -%}
+        <h1 class="dd-hero__campaign">
+          <span>{{ section.settings.campaign_line | escape }}</span>
+          {%- if section.settings.campaign_line_2 != blank %} <span>{{ section.settings.campaign_line_2 | escape }}</span>{% endif -%}
+        </h1>
+      {%- endif -%}
+
+      {%- if section.settings.campaign_body != blank -%}
+        <p class="dd-hero__campaign-body">{{ section.settings.campaign_body | escape }}</p>
+      {%- endif -%}
+
       {%- if section.settings.badge_text != blank -%}
         <span class="dd-hero__badge">{{ section.settings.badge_text }}</span>
       {%- endif -%}
 
       {%- if section.settings.headline != blank -%}
-        <h1 class="dd-hero__headline">{{ section.settings.headline }}</h1>
+        {%- if section.settings.campaign_line != blank -%}
+          <p class="dd-hero__headline">{{ section.settings.headline }}</p>
+        {%- else -%}
+          <h1 class="dd-hero__headline">{{ section.settings.headline }}</h1>
+        {%- endif -%}
       {%- endif -%}
 
       {%- if section.settings.subheadline != blank -%}
         <p class="dd-hero__subheadline">{{ section.settings.subheadline }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.offer_label != blank -%}
+        <p class="dd-hero__offer-label">{{ section.settings.offer_label | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.offer_text != blank -%}
+        <p class="dd-hero__gift">{{ section.settings.offer_text | escape | replace: "Cream Light", "Cream&nbsp;Light" | replace: "Ympossible Cream", "Ympossible&nbsp;Cream" | replace: "FREE", "<strong>FREE</strong>" }}</p>
       {%- endif -%}
 
       {%- if section.settings.cta_label != blank -%}
@@ -73,6 +96,7 @@
         </form>
       {%- endif -%}
 
+      {%- if section.settings.campaign_line != blank -%}<div class="dd-hero__proof">{%- endif -%}
       {%- if section.settings.trust_1 != blank or section.settings.trust_2 != blank or section.settings.trust_3 != blank -%}
         <ul class="dd-hero__trust">
           {%- if section.settings.trust_1 != blank -%}
@@ -115,6 +139,8 @@
           {%- endif -%}
         </div>
       {%- endif -%}
+
+      {%- if section.settings.campaign_line != blank -%}</div>{%- endif -%}
 
       {%- if section.settings.press_quote != blank or section.settings.press_source != blank or section.settings.retailer_note != blank -%}
         <div class="dd-hero__press">
@@ -199,6 +225,36 @@
       "type": "image_picker",
       "id": "mobile_product_image",
       "label": "Mobile product image (bottles)"
+    },
+    {
+      "type": "header",
+      "content": "Campaign (optional)",
+      "info": "When the campaign line is filled in, it becomes the big headline and the regular headline moves under it, smaller."
+    },
+    {
+      "type": "text",
+      "id": "campaign_line",
+      "label": "Campaign line"
+    },
+    {
+      "type": "text",
+      "id": "campaign_line_2",
+      "label": "Campaign line, second sentence"
+    },
+    {
+      "type": "text",
+      "id": "campaign_body",
+      "label": "Campaign text (under the campaign line)"
+    },
+    {
+      "type": "text",
+      "id": "offer_label",
+      "label": "Offer label (small tag)"
+    },
+    {
+      "type": "text",
+      "id": "offer_text",
+      "label": "Offer line (above button)"
     },
     {
       "type": "header",

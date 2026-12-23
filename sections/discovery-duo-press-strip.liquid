@@ -1,7 +1,7 @@
 {{ 'discovery-duo-press-strip.css' | asset_url | stylesheet_tag }}
 
 <section
-  class="dd-press{% if section.settings.invert_colors %} dd-press--inverted{% endif %}"
+  class="dd-press{% if section.settings.invert_colors %} dd-press--inverted{% endif %}{% if section.settings.show_quote_desktop %} dd-press--quote-desktop{% endif %}"
   style="--dd-press-speed: {{ section.settings.speed }}s;"
   aria-label="{{ section.settings.accessibility_label | default: 'Press mentions' | escape }}"
 >
@@ -65,6 +65,13 @@
       "label": "Red text on white background",
       "default": false,
       "info": "Inverts the marquee strip to white background with red text (DUE-style)."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quote_desktop",
+      "label": "Show the quote on computers too",
+      "default": false,
+      "info": "Off: the quote under the strip shows on phones only."
     },
     {
       "type": "text",

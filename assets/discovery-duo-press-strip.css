@@ -168,3 +168,58 @@
     font-variation-settings: "wdth" 75;
   }
 }
+
+/* Quote under the strip on computers too, only when switched on */
+@media screen and (min-width: 750px) {
+  .dd-press--quote-desktop {
+    height: auto;
+  }
+
+  .dd-press--quote-desktop .dd-press__track {
+    height: 3.4rem;
+  }
+
+  .dd-press--quote-desktop .dd-press__mobile-quote {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2.4rem 3rem;
+    background: #666460;
+    color: #fff;
+    text-align: center;
+  }
+
+  .dd-press--quote-desktop .dd-press__mobile-quote-text {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    font-size: 2.2rem;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.1;
+    font-variation-settings: "wdth" 75;
+  }
+
+  .dd-press--quote-desktop .dd-press__mobile-source,
+  .dd-press--quote-desktop .dd-press__mobile-note {
+    margin: 0.7rem 0 0;
+    color: inherit;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+  }
+
+  .dd-press--quote-desktop .dd-press__mobile-divider {
+    display: block;
+    width: 2.85rem;
+    height: 1px;
+    margin-top: 1.2rem;
+    background: rgba(255, 255, 255, 0.58);
+  }
+
+  .dd-press--quote-desktop .dd-press__mobile-note {
+    margin-top: 0.9rem;
+  }
+}

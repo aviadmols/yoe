@@ -150,18 +150,50 @@
     }
   }
 
-  function suppressCartUiAfterPreload(durationMs) {
+  // True only when a bag panel is really open. Closing one that is already closed
+  // changes its attributes and wakes the observer again, so check first.
+  function isCartUiOpen() {
+    var drawer = document.querySelector('cart-drawer');
+    if (drawer && drawer.classList.contains('active')) return true;
+
+    var rebuyCart = document.getElementById('rebuy-cart');
+    if (rebuyCart && rebuyCart.classList.contains('is-visible')) return true;
+
+    return false;
+  }
+
+  var CART_OPENERS =
+    '#cart-icon-bubble, a[href$="/cart"], a[href*="/cart?"], [data-rebuy-cart-toggle], .rebuy-button, [name="add"]';
+
+  // Keeps the bag closed after the page fills it, until the shopper asks for it.
+  function suppressCartUiAfterPreload() {
     stopCartUiSuppress();
 
-    var duration = durationMs || 4000;
-    var endAt = Date.now() + duration;
     var observer = null;
     var bodyObserver = null;
     var intervalId = null;
+    var checkQueued = false;
 
     function suppressIfNeeded() {
-      if (Date.now() > endAt) return;
-      closeCartUiSilently();
+      if (isCartUiOpen()) closeCartUiSilently();
+    }
+
+    // Wait for the next frame, so a change that keeps coming back can never freeze the page.
+    function queueCheck() {
+      if (checkQueued) return;
+      checkQueued = true;
+      window.requestAnimationFrame(function () {
+        checkQueued = false;
+        if (!observer) return;
+        observeCartNodes();
+        suppressIfNeeded();
+      });
+    }
+
+    function onShopperIntent(event) {
+      if (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ') return;
+      var target = event.target;
+      if (target && target.closest && target.closest(CART_OPENERS)) cleanup();
     }
 
     function observeCartNodes() {
@@ -188,6 +220,8 @@
     }
 
     function cleanup() {
+      document.removeEventListener('click', onShopperIntent, true);
+      document.removeEventListener('keydown', onShopperIntent, true);
       if (intervalId) {
         window.clearInterval(intervalId);
         intervalId = null;
@@ -204,28 +238,21 @@
     }
 
     cartUiSuppressCleanup = cleanup;
+    document.addEventListener('click', onShopperIntent, true);
+    document.addEventListener('keydown', onShopperIntent, true);
 
     suppressIfNeeded();
 
-    observer = new MutationObserver(suppressIfNeeded);
+    observer = new MutationObserver(queueCheck);
     observeCartNodes();
 
     intervalId = window.setInterval(function () {
-      if (Date.now() > endAt) {
-        cleanup();
-        return;
-      }
       observeCartNodes();
       suppressIfNeeded();
-    }, 100);
+    }, 250);
 
-    bodyObserver = new MutationObserver(function () {
-      observeCartNodes();
-      suppressIfNeeded();
-    });
+    bodyObserver = new MutationObserver(queueCheck);
     bodyObserver.observe(document.body, { childList: true, subtree: true });
-
-    window.setTimeout(cleanup, duration);
   }
 
   function markButtonBusy(button) {

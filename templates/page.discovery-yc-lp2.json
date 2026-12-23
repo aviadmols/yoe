@@ -43,14 +43,14 @@
         "desktop_background": "shopify://shop_images/SMALL_YOE_by_DAN_PEREZ_16_LP_YC_1.jpg",
         "mobile_background": "shopify://shop_images/SMALL_YOE_by_DAN_PEREZ_16_LP_YC_1_1.jpg",
         "badge_text": "Clinically proven",
-        "headline": "Visibly firms, lifts and reduces fine lines, wrinkles and dark spots.",
-        "subheadline": "ALL IN ONE FORMULA.",
+        "headline": "Visibly firms, lifts and reduces fine lines, wrinkles and dark spots. All in one formula.",
+        "subheadline": "",
         "cta_product": "ympossible-cream",
         "cta_product_secondary": "ympossible-cream-refill",
         "cta_go_to_checkout": true,
         "cta_apply_discount": true,
         "cta_checkout_discount_code": "myYCfreeRefill",
-        "cta_label": "Claim your offer",
+        "cta_label": "Ympossible Cream + Free Refill",
         "cta_offer_display": "price",
         "cta_discount_text": "| 20% OFF",
         "cta_compare_price": "$345",
@@ -61,11 +61,16 @@
         "trust_3": "Limited-Time Offer",
         "rating_value": "4.9",
         "rating_text": "1,000+ Verified Buyers",
-        "press_quote": "Acts as a gentle retinol alternative",
-        "press_source": "The Sunday Times",
-        "retailer_note": "Available at select Bloomingdale's.",
+        "press_quote": "",
+        "press_source": "",
+        "retailer_note": "",
         "padding_top": 0,
-        "padding_bottom": 0
+        "padding_bottom": 0,
+        "campaign_line": "Invest in Your Skin.",
+        "campaign_line_2": "We’ll Match Every Drop.",
+        "campaign_body": "",
+        "offer_label": "Limited-time New Year offer",
+        "offer_text": "Purchase a full-size Ympossible Cream and receive a FREE refill."
       }
     },
     "dd_press_strip": {
@@ -106,6 +111,7 @@
         "accessibility_label": "Press mentions",
         "speed": 28,
         "invert_colors": true,
+        "show_quote_desktop": true,
         "mobile_quote": "“Acts as a gentle retinol alternative”",
         "mobile_source": "The Sunday Times",
         "mobile_note": "Available at select Bloomingdale's."
@@ -412,7 +418,7 @@
         "how_it_works_title": "Here's how it works",
         "step_1": "Choose Ympossible Cream",
         "step_2": "Refill added at no cost",
-        "step_3": "2 months of biotech-powered skincare",
+        "step_3": "",
         "cta_label": "Claim your offer",
         "cta_offer_display": "price",
         "cta_discount_text": "| 15% OFF",
@@ -454,13 +460,6 @@
           "settings": {
             "icon": "shopify://shop_images/Group_1000004959.png",
             "label": "Safe For Sensitive Skin"
-          }
-        },
-        "icon_5": {
-          "type": "icon",
-          "settings": {
-            "icon": "shopify://shop_images/Group_1000004957.png",
-            "label": "All Skin Types"
           }
         },
         "icon_6": {
@@ -589,11 +588,10 @@
         "icon_2",
         "icon_3",
         "icon_4",
-        "icon_5",
-        "icon_6",
         "icon_7",
-        "icon_8",
         "icon_9",
+        "icon_6",
+        "icon_8",
         "without_1",
         "without_2",
         "without_3",
@@ -619,7 +617,11 @@
         "image_heading": "",
         "padding_top": 72,
         "padding_bottom": 72
-      }
+      },
+      "custom_css": [
+        ".dd-stubborn__without-heading {color: #BD1E18; font-size: 1.25rem;}",
+        "@media (max-width: 749px) {.dd-stubborn__without-heading {color: #BD1E18; font-size: 20px; }}"
+      ]
     },
     "dd_reviews": {
       "type": "discovery-duo-reviews",

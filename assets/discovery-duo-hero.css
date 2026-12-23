@@ -744,3 +744,252 @@ body:has(.dd-hero--light-text):not(.scrolled) .cart-count-bubble span {
 body:has(.dd-hero--light-text).scrolled sticky-header header.header {
   background: #f7f6f5 !important;
 }
+
+/* Campaign layout: only when the campaign line is filled in */
+.dd-hero__campaign {
+  margin: 0;
+  color: inherit;
+  font-family: "Open Sans", sans-serif;
+  font-size: 3.5rem;
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: 0.04rem;
+  text-align: left;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 75;
+}
+
+.dd-hero__campaign span {
+  display: block;
+}
+
+.dd-hero--campaign .dd-hero__content {
+  max-width: 42rem;
+}
+
+.dd-hero__campaign-body,
+.dd-hero__gift {
+  margin: 1.2rem 0 0;
+  color: inherit;
+  font-family: "Open Sans", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  font-variation-settings: "wdth" 85;
+}
+
+.dd-hero__campaign-body {
+  max-width: 30rem;
+}
+
+.dd-hero--campaign .dd-hero__badge {
+  margin-top: 1.7rem;
+}
+
+.dd-hero--campaign .dd-hero__headline {
+  text-wrap: balance;
+  max-width: 34rem;
+  margin-top: 1rem;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: 0;
+  text-transform: none;
+  font-variation-settings: "wdth" 85;
+}
+
+.dd-hero__offer-label {
+  margin: 1.8rem 0 0;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.456rem;
+  background-color: #bd1e18;
+  color: #fff;
+  font-family: "Open Sans", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.09rem;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 75;
+}
+
+.dd-hero--light-text .dd-hero__offer-label {
+  background-color: #fff;
+  color: #bd1e18;
+}
+
+.dd-hero__gift {
+  max-width: 34rem;
+  margin-top: 0.9rem;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.28;
+  text-wrap: balance;
+}
+
+.dd-hero__gift strong {
+  font-weight: 700;
+}
+
+body .dd-hero--campaign .dd-hero__form .dd-hero__cta {
+  width: auto !important;
+  min-width: 29rem !important;
+  margin-top: 1.4rem;
+  padding: 0 1.35rem;
+  justify-content: flex-start;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.dd-hero--campaign .dd-hero__cta-label::after {
+  content: "|";
+  margin-left: 0.6rem;
+  font-weight: 400;
+}
+
+/* Tablets and small laptops: keep the big line clear of the bottles */
+@media screen and (min-width: 990px) and (max-width: 1100px) {
+  .dd-hero__campaign {
+    font-size: 3rem;
+  }
+
+  .dd-hero--campaign .dd-hero__content {
+    max-width: 32rem;
+  }
+}
+
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .dd-hero__campaign {
+    font-size: 2.5rem;
+  }
+
+  .dd-hero--campaign .dd-hero__content {
+    max-width: 26rem;
+  }
+
+  body .dd-hero--campaign .dd-hero__form .dd-hero__cta {
+    min-width: 0 !important;
+  }
+}
+
+/* Phones: copy, button, photo, then check marks and rating */
+@media screen and (max-width: 749px) {
+  .dd-hero--campaign {
+    --dd-hero-photo: max(892px, 203.2vw);
+    background-color: #7a0303;
+  }
+
+  .dd-hero--campaign .dd-hero__bg picture {
+    bottom: auto;
+    height: var(--dd-hero-photo);
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 60px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 60px), transparent);
+  }
+
+  .dd-hero--campaign .dd-hero__inner {
+    min-height: calc(var(--dd-hero-photo) + 70px);
+    padding: 92px 24px 0;
+  }
+
+  .dd-hero--campaign .dd-hero__content {
+    position: static;
+    width: 100%;
+    max-width: none;
+  }
+
+  .dd-hero__campaign {
+    font-size: min(calc((100vw - 48px) / 10.2), 46px);
+    line-height: 1.04;
+    letter-spacing: 0.3px;
+    text-wrap: balance;
+  }
+
+  .dd-hero__campaign-body {
+    margin-top: 10px;
+    max-width: none;
+    font-size: clamp(14px, 4.1vw, 17px);
+    line-height: 1.35;
+  }
+
+  .dd-hero--campaign .dd-hero__badge {
+    margin-top: 15px;
+  }
+
+  .dd-hero--campaign .dd-hero__headline {
+    width: 100%;
+    max-width: none;
+    margin: 10px 0 0 !important;
+    font-size: min(calc((100vw - 48px) / 19.7), 20px);
+    line-height: 1.24;
+    letter-spacing: 0;
+  }
+
+  .dd-hero__offer-label {
+    margin-top: 18px;
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    letter-spacing: 1.1px;
+  }
+
+  .dd-hero__gift {
+    margin-top: 10px;
+    max-width: none;
+    font-size: min(calc((100vw - 48px) / 19.7), 20px);
+    line-height: 1.24;
+  }
+
+  .dd-hero--campaign .dd-hero__form {
+    max-width: none;
+    margin-top: 15px;
+  }
+
+  body .dd-hero--campaign .dd-hero__form .dd-hero__cta {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100%;
+    margin-top: 0;
+    padding: 0 8px;
+    gap: 6px;
+    justify-content: center !important;
+    font-size: clamp(12.5px, 3.75vw, 15px) !important;
+    font-weight: 660;
+  }
+
+  body .dd-hero--campaign .dd-hero__form .dd-hero__cta .dd-hero__cta-label {
+    font-size: inherit !important;
+    font-weight: 660;
+  }
+
+  .dd-hero--campaign .dd-hero__cta-label::after {
+    margin-left: 6px;
+  }
+
+  body .dd-hero--campaign .dd-hero__cta .dd-hero__cta-arrow {
+    display: none;
+  }
+
+  .dd-hero__proof {
+    position: absolute;
+    right: 24px;
+    bottom: 18px;
+    left: 24px;
+  }
+
+  body .dd-hero--campaign .dd-hero__proof .dd-hero__trust {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    gap: 2px 12px;
+    justify-content: center;
+    font-size: clamp(10px, 2.95vw, 11.5px);
+  }
+
+  body .dd-hero--campaign .dd-hero__proof .dd-hero__rating {
+    display: flex;
+    justify-content: center;
+    margin: 4px 0 0;
+    font-size: clamp(10px, 2.95vw, 11.5px);
+  }
+}

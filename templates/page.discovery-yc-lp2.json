@@ -171,6 +171,7 @@
           "type": "formula",
           "settings": {
             "image": "shopify://shop_images/YOE_30ml_YCL_4.png",
+            "refill_image": "shopify://shop_images/YC_Refill_-_transperant.webp",
             "title": "Ympossible Cream",
             "subtitle": "ULTRA-RICH · AGE-DEFYING · ADVANCED REPAIR",
             "benefit_1": "Firms + Lifts",

@@ -161,6 +161,7 @@
           "type": "formula",
           "settings": {
             "image": "shopify://shop_images/YOE_30ml_YC.png",
+            "refill_image": "shopify://shop_images/YCL_Refill_-_transperant.webp",
             "title": "Ympossible Cream Light",
             "subtitle": "Weightless · Revitalizing · Radiant Hydration",
             "benefit_1": "Instantly Hydrates",

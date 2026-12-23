@@ -574,3 +574,67 @@
     height: 10px;
   }
 }
+
+/* Refill pack shot beside the bottle. The pack shot file has wide clear margins
+ * around the refill, so the picture is scaled up and only the refill shows. */
+.dd-two__formula--with-refill {
+  --dd-refill-h: 7.75rem;
+}
+
+.dd-two--single .dd-two__formula--with-refill.dd-two__formula {
+  grid-template-columns: 9rem minmax(0, 1fr);
+  max-width: 31.7rem;
+}
+
+.dd-two--single .dd-two__formula--with-refill .dd-two__formula-media {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  width: 9rem;
+  height: 12.5rem;
+}
+
+.dd-two__formula--with-refill .dd-two__formula-image {
+  flex: 0 0 auto;
+}
+
+.dd-two__formula-refill {
+  position: relative;
+  flex: 0 0 auto;
+  width: calc(var(--dd-refill-h) * 0.31);
+  height: var(--dd-refill-h);
+  clip-path: inset(-1% -25% -6% -25%);
+  pointer-events: none;
+}
+
+.dd-two__formula-refill-image {
+  position: absolute;
+  top: calc(var(--dd-refill-h) * -0.776);
+  left: 50%;
+  width: auto;
+  max-width: none;
+  height: calc(var(--dd-refill-h) * 2.16);
+  transform: translateX(-50%);
+}
+
+@media screen and (max-width: 749px) {
+  .dd-two__formula--with-refill {
+    --dd-refill-h: 96px;
+  }
+
+  .dd-two--single .dd-two__formula--with-refill.dd-two__formula {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 18px;
+    max-width: 340px;
+  }
+
+  .dd-two--single .dd-two__formula--with-refill .dd-two__formula-media {
+    gap: 8px;
+    width: 104px;
+    height: 155px;
+  }
+
+  .dd-two--single .dd-two__formula--with-refill .dd-two__benefits {
+    gap: 17px 16px;
+  }
+}

@@ -1192,3 +1192,74 @@
     letter-spacing: 0.12rem;
   }
 }
+
+/* How it works with the open bottle. The bottle is tilted and rises from the
+ * lower edge of the panel, so the product name at its base stays out of view. */
+.dd-compare__how-it-works--graphic {
+  --dd-how-w: 4.6rem;
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: 1fr auto auto 1fr;
+  justify-content: center;
+  column-gap: 2.6rem;
+  padding: 0 2.5rem;
+  overflow: hidden;
+  text-align: left;
+}
+
+.dd-compare__how-graphic {
+  position: relative;
+  grid-row: 1 / -1;
+  width: calc(var(--dd-how-w) * 1.99);
+  height: calc(var(--dd-how-w) * 3.12);
+}
+
+.dd-compare__how-bottle {
+  position: absolute;
+  bottom: calc(var(--dd-how-w) * -0.54);
+  left: calc(var(--dd-how-w) * -0.1);
+  width: var(--dd-how-w);
+  max-width: none;
+  height: auto;
+  transform: rotate(20deg);
+  transform-origin: 50% 100%;
+}
+
+.dd-compare__how-it-works--graphic .dd-compare__how-title {
+  grid-column: 2;
+  grid-row: 2;
+  margin-bottom: 1.5rem;
+}
+
+.dd-compare__how-it-works--graphic .dd-compare__how-steps {
+  grid-column: 2;
+  grid-row: 3;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
+}
+
+.dd-compare__how-it-works--graphic .dd-compare__how-step--full {
+  justify-self: start;
+}
+
+@media screen and (max-width: 749px) {
+  .dd-compare__how-it-works--graphic {
+    --dd-how-w: 74px;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 12px;
+    padding: 0 14px 0 4px;
+  }
+
+  .dd-compare__how-it-works--graphic .dd-compare__how-title {
+    margin-bottom: 16px;
+    font-size: 16px;
+  }
+
+  .dd-compare__how-it-works--graphic .dd-compare__how-steps {
+    gap: 14px;
+  }
+
+  .dd-compare__how-it-works--graphic .dd-compare__how-text {
+    font-size: 12px;
+  }
+}

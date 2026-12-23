@@ -25,7 +25,7 @@
       <div class="dd-two__formulas">
         {%- for block in section.blocks -%}
           {%- if block.type == 'formula' -%}
-            <article class="dd-two__formula dd-two__formula--{{ forloop.index }}" {{ block.shopify_attributes }}>
+            <article class="dd-two__formula dd-two__formula--{{ forloop.index }}{% if block.settings.refill_image != blank %} dd-two__formula--with-refill{% endif %}" {{ block.shopify_attributes }}>
               <div class="dd-two__formula-media">
                 {%- if block.settings.image != blank -%}
                   {{ block.settings.image | image_url: width: 500 | image_tag:
@@ -37,6 +37,18 @@
                   }}
                 {%- else -%}
                   <span class="dd-two__formula-placeholder" aria-hidden="true"></span>
+                {%- endif -%}
+
+                {%- if block.settings.refill_image != blank -%}
+                  <span class="dd-two__formula-refill">
+                    {{ block.settings.refill_image | image_url: width: 700 | image_tag:
+                      loading: 'lazy',
+                      widths: '240, 360, 500, 700',
+                      sizes: '(min-width: 750px) 240px, 160px',
+                      class: 'dd-two__formula-refill-image',
+                      alt: block.settings.refill_image.alt | default: 'Matching refill'
+                    }}
+                  </span>
                 {%- endif -%}
               </div>
 
@@ -311,6 +323,12 @@
           "type": "image_picker",
           "id": "image",
           "label": "Product image"
+        },
+        {
+          "type": "image_picker",
+          "id": "refill_image",
+          "label": "Refill image (optional)",
+          "info": "Transparent refill pack shot, shown beside the product image."
         },
         {
           "type": "text",

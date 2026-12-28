@@ -31,7 +31,7 @@
           "settings": {
             "heading": "Benefits",
             "icon": "none",
-            "content": "<h4><span style=\"text-decoration:underline\"><strong>Ympossible Serum:</strong></span></h4><ul><li>Instantly blurs pores + fine lines</li><li>Boosts renewal + collagen</li><li>Visibly firms + lifts</li><li>Smooths lines + wrinkles</li><li>Refines texture</li><li>Brightens + evens tone</li><li>Reduces the look of dark spots</li><li>Hydrates + strengthens the barrier</li><li>Soothes + calms</li></ul>",
+            "content": "<h4><span style=\"text-decoration:underline\"><strong>Ympossible Serum:</strong></span></h4><ul><li>Instantly blurs pores + fine lines</li><li>Boosts renewal</li><li>Visibly firms + lifts</li><li>Smooths lines + wrinkles</li><li>Refines texture</li><li>Brightens + evens tone</li><li>Reduces the look of dark spots</li><li>Hydrates + strengthens the barrier</li></ul>",
             "page": ""
           }
         },
@@ -40,7 +40,7 @@
           "settings": {
             "heading": "Full Description",
             "icon": "check_mark",
-            "content": "<p>The lightweight texture and fast-absorbing, glowy finish of Ympossible Serum make it the first layer of any routine. Can be used day or night, suitable for all skin types including sensitive. Wear it as a makeup base or mix with foundation for healthy, radiant glass skin. For intensive renewal, use at night as a corrective treatment under Ympossible Cream or Ympossible Cream Light.</p>",
+            "content": "<p>A potent treatment that instantly blurs the look of pores &amp; lines, visibly lifts, firms &amp; smooths wrinkles, and renews skin for a more even tone &amp; radiant glow. RetiCode®, our next-generation bio-retinoid, is engineered to activate skin's own renewal pathway, visibly restoring firmness and elasticity with minimal irritation. It's photo-stable, unlike traditional retinol, so you can use it morning or night. SynerGenius®, our proprietary biotech complex, delivers actives deeper for visible results beyond the surface. Suitable for all skin types and gentle enough for daily use on sensitive skin.</p>",
             "page": ""
           }
         },
@@ -155,7 +155,7 @@
         "set_layout": true,
         "title_override": "The Refill Reserve",
         "title_subline": "Ympossible Serum + Refill",
-        "description_override": "<h3>Advanced Multi-Corrective Bio-Renewal Concentrate. Refill Included.</h3><p>A potent treatment that instantly blurs the look of pores &amp; lines, visibly lifts, firms &amp; smooths wrinkles, and renews skin for a more even tone &amp; radiant glow. Gentle enough for daily use on sensitive skin. Powered by RetiCode™, a next-generation bio-retinoid, and by SynerGenius®, our proprietary biotech complex, through advanced encapsulation technology that delivers actives deeper for visible results. Comes with a matching refill, ready for when your bottle is empty.</p>",
+        "description_override": "<h3>Advanced Multi-Corrective Bio-Renewal Concentrate. Refill Included.</h3><p>A potent treatment that instantly blurs the look of pores &amp; lines, visibly lifts, firms &amp; smooths wrinkles, and renews skin for a more even tone &amp; radiant glow. Gentle enough for daily use on sensitive skin. Powered by RetiCode®, a next-generation bio-retinoid, and by SynerGenius®, our proprietary biotech complex, through advanced encapsulation technology that delivers actives deeper for visible results. Comes with a matching refill, ready for when your bottle is empty.</p>",
         "mobile_lead_image_asset": "set-hero-refill-reserve-ys-mobile.jpg",
         "custom_background_asset": "set-hero-refill-reserve-ys-desktop.jpg",
         "hero_theme": "light",
@@ -180,7 +180,7 @@
             "image_asset": "set-included-ys.jpg",
             "name": "Ympossible Serum",
             "size": "30ML/1.0 FL.OZ",
-            "text": "<p>A potent treatment that instantly blurs the look of pores &amp; lines, visibly lifts, firms &amp; smooths wrinkles, and renews skin for a more even tone &amp; radiant glow. Gentle enough for daily use on sensitive skin. Powered by RetiCode™, a next-generation bio-retinoid, and by SynerGenius®, our proprietary biotech complex, through advanced encapsulation technology that delivers actives deeper for visible results.</p>",
+            "text": "<p>A potent treatment that instantly blurs the look of pores &amp; lines, visibly lifts, firms &amp; smooths wrinkles, and renews skin for a more even tone &amp; radiant glow. Gentle enough for daily use on sensitive skin. Powered by RetiCode®, a next-generation bio-retinoid, and by SynerGenius®, our proprietary biotech complex, through advanced encapsulation technology that delivers actives deeper for visible results.</p>",
             "link": "shopify://products/ympossible-serum",
             "link_label": "Explore More"
           }
@@ -191,7 +191,7 @@
             "image_asset": "set-included-ys-refill.jpg",
             "name": "Ympossible Serum Refill",
             "size": "30ML/1.0 FL.OZ",
-            "text": "<p>A potent treatment that instantly blurs the look of pores &amp; lines, visibly lifts, firms &amp; smooths wrinkles, and renews skin for a more even tone &amp; radiant glow. Gentle enough for daily use on sensitive skin. Powered by RetiCode™, a next-generation bio-retinoid, and by SynerGenius®, our proprietary biotech complex, through advanced encapsulation technology that delivers actives deeper for visible results.</p>",
+            "text": "<p>A 30 mL refill of Ympossible Serum. It slots into your Yoé bottle, ready for when the first one is empty.</p>",
             "link": "shopify://products/ympossible-serum",
             "link_label": "Explore More"
           }
@@ -365,7 +365,7 @@
             "formula": "serum",
             "name": "Red Algae",
             "action": "Shield",
-            "benefits": "Shielded from pollution and UV stress"
+            "benefits": "Shielded from pollution and environmental stress"
           }
         },
         "active_serum_timut_pepper": {
@@ -640,7 +640,7 @@
         "set_refill_reserve_ycl"
       ],
       "settings": {
-        "heading": "You might also like..",
+        "heading": "You might also like",
         "description": ""
       }
     },

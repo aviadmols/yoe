@@ -9,17 +9,19 @@
   var cartUiSuppressCleanup = null;
   var DISCOUNT_SETTLE_MS = 300;
   var REQUEST_TIMEOUT_MS = 10000;
+  var RATE_LIMIT_RETRY_MS = 1500;
 
   // A request that never answers would leave the button on "Adding…" for good.
-  function fetchWithTimeout(url, options) {
+  function fetchOnce(url, options) {
     if (typeof AbortController === 'undefined') return fetch(url, options);
     var controller = new AbortController();
     var timer = window.setTimeout(function () {
       controller.abort();
     }, REQUEST_TIMEOUT_MS);
-    options = options || {};
-    options.signal = controller.signal;
-    return fetch(url, options).then(
+    var request = {};
+    for (var key in options) request[key] = options[key];
+    request.signal = controller.signal;
+    return fetch(url, request).then(
       function (response) {
         window.clearTimeout(timer);
         return response;
@@ -29,6 +31,18 @@
         throw error;
       }
     );
+  }
+
+  // Shopify answers 429 when one visitor sends cart requests too fast; one later try usually passes.
+  function fetchWithTimeout(url, options) {
+    return fetchOnce(url, options).then(function (response) {
+      if (response.status !== 429) return response;
+      return new Promise(function (resolve) {
+        window.setTimeout(resolve, RATE_LIMIT_RETRY_MS);
+      }).then(function () {
+        return fetchOnce(url, options);
+      });
+    });
   }
 
   function cartRoot() {
@@ -117,18 +131,46 @@
     });
   }
 
-  function prepareCartFromForm(form) {
+  function holdsExactly(items, variantIds) {
+    if (items.length !== variantIds.length) return false;
+    return items.every(function (item) {
+      return item.quantity === 1 && variantIds.indexOf(String(item.variant_id)) !== -1;
+    });
+  }
+
+  // The cart as the server rendered it with the page: "id:qty,id:qty", or null when unknown.
+  function getRenderedCartItems() {
+    var holder = document.querySelector('[data-dd-cart-items]');
+    if (!holder) return null;
+    var raw = (holder.getAttribute('data-dd-cart-items') || '').trim();
+    if (!raw) return [];
+    return raw.split(',').map(function (pair) {
+      var parts = pair.split(':');
+      return { variant_id: parts[0], quantity: parseInt(parts[1], 10) };
+    });
+  }
+
+  // knownItems (optional): what the cart already holds. A cart that already holds the offer
+  // is left alone and an empty one is not cleared first: fewer requests, a faster fill.
+  function prepareCartFromForm(form, knownItems) {
     var variantIds = collectVariantIds(form);
     if (variantIds.length === 0) {
       return Promise.reject(new Error('No variant IDs'));
     }
 
     var discountCode = getDiscountFromForm(form);
-
-    return clearCart()
-      .then(function () {
+    var filled;
+    if (knownItems && holdsExactly(knownItems, variantIds)) {
+      filled = Promise.resolve();
+    } else if (knownItems && knownItems.length === 0) {
+      filled = addVariants(variantIds);
+    } else {
+      filled = clearCart().then(function () {
         return addVariants(variantIds);
-      })
+      });
+    }
+
+    return filled
       .then(function () {
         return applyDiscountCode(discountCode);
       })
@@ -355,7 +397,7 @@
 
     suppressCartUiAfterPreload();
 
-    return prepareCartFromForm(form)
+    return prepareCartFromForm(form, getRenderedCartItems())
       .then(function () {
         markCartReady();
         return true;
@@ -387,11 +429,7 @@
         return response.json();
       })
       .then(function (cart) {
-        var items = (cart && cart.items) || [];
-        if (items.length !== variantIds.length) return false;
-        return items.every(function (item) {
-          return item.quantity === 1 && variantIds.indexOf(String(item.variant_id)) !== -1;
-        });
+        return holdsExactly((cart && cart.items) || [], variantIds);
       })
       .catch(function () {
         return false;

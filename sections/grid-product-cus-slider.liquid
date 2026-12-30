@@ -587,6 +587,13 @@
         padding: 0px 9px;
     }
 
+    /* The grid is a flex row, so without this slick's list shrinks to its content,
+       slick measures a too-narrow list and sizes the cards tiny until the next resize. */
+    .product-slider .product-grid > .slick-list {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
     /* Before slick starts: same three-across layout slick builds, so the cards
        do not all squeeze into one row and then jump. */
     @media (min-width: 768px) {

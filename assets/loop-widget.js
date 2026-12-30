@@ -1224,7 +1224,7 @@ function displayLoopDiscountBadge({ productId }) {
 
     const variant = findSelectedVariantLoop(productId);
     const { selling_plan_groups } = window.loopProps[productId].product;
-    if (window && window.loopProps && window.loopPropsUI.displayDiscountBadge) {
+    if (window && window.loopProps && window.loopPropsUI?.displayDiscountBadge) {
         selling_plan_groups.map((spg) => {
             const { selling_plans } = spg;
             const firstSp = selling_plans[0];

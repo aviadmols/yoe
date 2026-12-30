@@ -921,7 +921,7 @@
         "cta_go_to_checkout": true,
         "cta_apply_discount": true,
         "cta_checkout_discount_code": "myYCfreeRefill",
-        "preload_cart_on_load": false,
+        "preload_cart_on_load": true,
         "cta_label": "Claim your offer",
         "cta_offer_display": "price",
         "cta_discount_text": "| 15% OFF",

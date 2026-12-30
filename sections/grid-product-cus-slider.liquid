@@ -587,6 +587,20 @@
         padding: 0px 9px;
     }
 
+    /* Before slick starts: same three-across layout slick builds, so the cards
+       do not all squeeze into one row and then jump. */
+    @media (min-width: 768px) {
+        .product-slider .product-grid:not(.slick-initialized) {
+            gap: 0;
+            overflow: hidden;
+        }
+
+        .product-slider .product-grid:not(.slick-initialized) > .product-item {
+            flex: 0 0 33.3333%;
+            min-width: 0;
+        }
+    }
+
     .product-image-container {
         position: relative;
         overflow: hidden;

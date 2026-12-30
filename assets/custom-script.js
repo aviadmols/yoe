@@ -50,7 +50,9 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    document.getElementById('HeaderMenu-discover').addEventListener('click', function() {
+    // The header no longer renders this button on every page.
+    const discoverMenuButton = document.getElementById('HeaderMenu-discover');
+    if (discoverMenuButton) discoverMenuButton.addEventListener('click', function() {
         this.style.display = 'none';
         const menuDiv = document.getElementById('HeaderMenu-discover-div');
         menuDiv.style.display = 'flex';

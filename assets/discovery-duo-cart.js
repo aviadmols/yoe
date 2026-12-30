@@ -8,6 +8,28 @@
   var cartPreloadFailed = false;
   var cartUiSuppressCleanup = null;
   var DISCOUNT_SETTLE_MS = 300;
+  var REQUEST_TIMEOUT_MS = 10000;
+
+  // A request that never answers would leave the button on "Adding…" for good.
+  function fetchWithTimeout(url, options) {
+    if (typeof AbortController === 'undefined') return fetch(url, options);
+    var controller = new AbortController();
+    var timer = window.setTimeout(function () {
+      controller.abort();
+    }, REQUEST_TIMEOUT_MS);
+    options = options || {};
+    options.signal = controller.signal;
+    return fetch(url, options).then(
+      function (response) {
+        window.clearTimeout(timer);
+        return response;
+      },
+      function (error) {
+        window.clearTimeout(timer);
+        throw error;
+      }
+    );
+  }
 
   function cartRoot() {
     return window.Shopify && window.Shopify.routes && window.Shopify.routes.root
@@ -23,7 +45,7 @@
   }
 
   function clearCart() {
-    return fetch(cartRoot() + 'cart/clear.js', {
+    return fetchWithTimeout(cartRoot() + 'cart/clear.js', {
       method: 'POST',
       headers: jsonHeaders(),
     }).then(function (response) {
@@ -54,7 +76,7 @@
     var items = variantIds.map(function (variantId) {
       return { id: parseInt(variantId, 10), quantity: 1 };
     });
-    return fetch(cartRoot() + 'cart/add.js', {
+    return fetchWithTimeout(cartRoot() + 'cart/add.js', {
       method: 'POST',
       headers: jsonHeaders(),
       body: JSON.stringify({ items: items }),
@@ -74,7 +96,7 @@
   function applyDiscountCode(code) {
     if (!code) return Promise.resolve();
 
-    return fetch(cartRoot() + 'discount/' + encodeURIComponent(code), {
+    return fetchWithTimeout(cartRoot() + 'discount/' + encodeURIComponent(code), {
       method: 'GET',
       redirect: 'manual',
     })
@@ -355,78 +377,71 @@
     return collectVariantIds(form).length > 0;
   }
 
-  function runCheckoutOnly(form) {
-    var submitButton = form.querySelector('button[type="submit"]');
-    if (!submitButton || submitButton.disabled) return;
-
-    markButtonBusy(submitButton);
-    setButtonLoadingText(submitButton, 'Redirecting…');
-
-    var discountCode = getDiscountFromForm(form);
-
-    applyDiscountCode(discountCode)
-      .then(function () {
-        return waitAfterDiscount(discountCode);
+  // True when the cart holds exactly this form's products, one of each. The page-load
+  // fill can be stale: another tab or page may have changed the cart since.
+  function cartMatchesForm(form) {
+    var variantIds = collectVariantIds(form);
+    return fetchWithTimeout(cartRoot() + 'cart.js', { headers: { Accept: 'application/json' } })
+      .then(function (response) {
+        if (!response.ok) throw new Error('Cart read failed');
+        return response.json();
       })
-      .then(goToCheckout)
-      .catch(function (error) {
-        console.error('discovery-duo checkout redirect error:', error);
-        resetButton(submitButton);
-        alert('Failed to proceed to checkout. Please try again.');
+      .then(function (cart) {
+        var items = (cart && cart.items) || [];
+        if (items.length !== variantIds.length) return false;
+        return items.every(function (item) {
+          return item.quantity === 1 && variantIds.indexOf(String(item.variant_id)) !== -1;
+        });
+      })
+      .catch(function () {
+        return false;
       });
   }
 
-  function runCheckoutFlow(form) {
-    if (!canRunCheckout(form)) return;
+  // Resolves once the cart holds this form's offer. Resolves true when the page-load
+  // fill is still good, false when the cart was filled now (discount code included).
+  function ensureCartReady(form) {
+    var preload =
+      isPreloadMode() && !cartPreloadFailed ? startCartPreload() : Promise.resolve(false);
 
+    return preload
+      .then(function (preloaded) {
+        return preloaded ? cartMatchesForm(form) : false;
+      })
+      .then(function (usable) {
+        if (usable) return true;
+        return prepareCartFromForm(form).then(function () {
+          return false;
+        });
+      });
+  }
+
+  // One path for every checkout button: lock the button once, wait for the cart,
+  // then go to checkout. Any failure unlocks the button again.
+  function handleCheckoutSubmit(form) {
     var submitButton = form.querySelector('button[type="submit"]');
     if (!submitButton || submitButton.disabled) return;
 
+    stopCartUiSuppress();
     markButtonBusy(submitButton);
-    setButtonLoadingText(submitButton, 'Adding…');
+    setButtonLoadingText(submitButton, isCartReady() ? 'Redirecting…' : 'Adding…');
 
-    prepareCartFromForm(form)
-      .then(function () {
+    ensureCartReady(form)
+      .then(function (preloaded) {
         setButtonLoadingText(submitButton, 'Redirecting…');
-        goToCheckout();
+        // A preloaded cart carries the sticky bar's code; this button may have its own.
+        if (!preloaded) return;
+        var discountCode = getDiscountFromForm(form);
+        return applyDiscountCode(discountCode).then(function () {
+          return waitAfterDiscount(discountCode);
+        });
       })
+      .then(goToCheckout)
       .catch(function (error) {
         console.error('discovery-duo checkout error:', error);
         resetButton(submitButton);
         alert('Failed to proceed to checkout. Please try again.');
       });
-  }
-
-  function handleCheckoutSubmit(form) {
-    stopCartUiSuppress();
-
-    if (isCartReady()) {
-      runCheckoutOnly(form);
-      return;
-    }
-
-    if (isPreloadMode() && !cartPreloadFailed) {
-      var submitButton = form.querySelector('button[type="submit"]');
-      if (submitButton && !submitButton.disabled) {
-        markButtonBusy(submitButton);
-        setButtonLoadingText(submitButton, 'Adding…');
-      }
-
-      startCartPreload().then(function (success) {
-        if (success || isCartReady()) {
-          runCheckoutOnly(form);
-          return;
-        }
-
-        if (submitButton) {
-          resetButton(submitButton);
-        }
-        runCheckoutFlow(form);
-      });
-      return;
-    }
-
-    runCheckoutFlow(form);
   }
 
   function initCartPreload() {

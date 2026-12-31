@@ -5,6 +5,22 @@ class CartDrawer extends HTMLElement {
     this.addEventListener('keyup', (evt) => evt.code === 'Escape' && this.close());
     this.querySelector('#CartDrawer-Overlay').addEventListener('click', this.close.bind(this));
     this.setHeaderCartIconAccessibility();
+    document.addEventListener('rebuy:smartcart.ready', this.handOffToRebuy.bind(this));
+  }
+
+  isRebuyCartActive() {
+    return document.body.classList.contains('smart-cart--enabled');
+  }
+
+  // Rebuy hides #CartDrawer with CSS once it loads. If the shopper opened this drawer
+  // before that, close it properly and open the Rebuy cart, so the overlay and the
+  // scroll lock are not left behind.
+  handOffToRebuy() {
+    if (!this.isOpen) return;
+    this.close();
+    if (window.Rebuy && window.Rebuy.SmartCart && typeof window.Rebuy.SmartCart.show === 'function') {
+      window.Rebuy.SmartCart.show();
+    }
   }
 
   setHeaderCartIconAccessibility() {
@@ -24,12 +40,15 @@ class CartDrawer extends HTMLElement {
   }
 
   open(triggeredBy) {
+    // The Rebuy cart handles its own opening; opening both stacks two overlays.
+    if (this.isRebuyCartActive()) return;
+    this.isOpen = true;
     if (triggeredBy) this.setActiveElement(triggeredBy);
     const cartDrawerNote = this.querySelector('[id^="Details-"] summary');
     if (cartDrawerNote && !cartDrawerNote.hasAttribute('role')) this.setSummaryAccessibility(cartDrawerNote);
     // here the animation doesn't seem to always get triggered. A timeout seem to help
     setTimeout(() => {
-      this.classList.add('animate', 'active');
+      if (this.isOpen) this.classList.add('animate', 'active');
     });
 
     this.addEventListener(
@@ -48,6 +67,7 @@ class CartDrawer extends HTMLElement {
   }
 
   close() {
+    this.isOpen = false;
     this.classList.remove('active');
     removeTrapFocus(this.activeElement);
     document.body.classList.remove('overflow-hidden');

@@ -702,7 +702,7 @@ class SlideshowComponent extends SliderComponent {
     this.sliderControlWrapper = this.querySelector('.slider-buttons');
     this.enableSliderLooping = true;
 
-    if (!this.sliderControlWrapper) return;
+    if (!this.sliderControlWrapper || this.isFadeSlideshow()) return;
 
     this.sliderFirstItemNode = this.slider.querySelector('.slideshow__slide');
     if (this.sliderItemsToShow.length > 0) this.currentPage = 1;
@@ -769,7 +769,14 @@ class SlideshowComponent extends SliderComponent {
     });
   }
 
+  // Fade slideshows stack their slides and are driven by the script in
+  // sections/slideshow.liquid, so there is nothing to scroll or page through here.
+  isFadeSlideshow() {
+    return this.classList.contains('slider--fade');
+  }
+
   update() {
+    if (this.isFadeSlideshow()) return;
     super.update();
     this.sliderControlButtons = this.querySelectorAll('.slider-counter__link');
     this.prevButton.removeAttribute('disabled');

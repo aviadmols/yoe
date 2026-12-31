@@ -164,12 +164,13 @@
         "padding_top": 0,
         "padding_bottom": 12,
         "description_override": "<h3>Advanced Multi-Corrective Bio-Renewal Concentrate</h3><p>A potent treatment that instantly blurs the look of pores &amp; lines, visibly lifts, firms &amp; smooths wrinkles, and renews skin for a more even tone &amp; radiant glow. Gentle enough for daily use on sensitive skin.</p><p>Powered by RetiCode®, a next-generation bio-retinoid, and by SynerGenius®, our proprietary biotech complex, through advanced encapsulation technology that delivers actives deeper for visible results.</p>",
-        "mobile_lead_image": "shopify://shop_images/ys-synergenius-panel-desktop.png",
         "desktop_gallery_image_1": "shopify://shop_images/ys-synergenius-panel-desktop.png",
         "custom_background_asset": "pdp-hero-ys-bg.jpg",
         "hero_product_asset": "pdp-preorder-ys-texture.jpg",
         "hero_theme": "dark",
-        "hero_dark_background": "#3a0108"
+        "hero_dark_background": "#3a0108",
+        "mobile_lead_image_asset": "pdp-preorder-ys-texture.jpg",
+        "mobile_lead_image_asset_ratio": "1"
       }
     }
   },

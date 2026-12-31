@@ -231,17 +231,18 @@
               </div>
             </div>
           {%- elsif section.settings.mobile_lead_image_asset != blank -%}
+            {%- assign mobile_lead_asset_ratio = section.settings.mobile_lead_image_asset_ratio | default: 0.6745 | times: 1.0 -%}
             <div
               class="product-media-container media-type-image media-fit-{{ section.settings.media_fit }} global-media-settings gradient"
-              style="--ratio: 0.6745; --preview-ratio: 0.6745;"
+              style="--ratio: {{ mobile_lead_asset_ratio }}; --preview-ratio: {{ mobile_lead_asset_ratio }};"
             >
               <div class="product__modal-opener product__modal-opener--image" style="width: 100%;">
-              <div class="product__media media media--transparent" style="aspect-ratio: 375 / 556;">
+              <div class="product__media media media--transparent" style="aspect-ratio: {{ mobile_lead_asset_ratio }};">
                 <img
                   src="{{ section.settings.mobile_lead_image_asset | asset_url }}"
                   alt="{{ product.title | escape }}"
                   width="1119"
-                  height="1662"
+                  height="{{ 1119 | divided_by: mobile_lead_asset_ratio | round }}"
                   loading="eager"
                   fetchpriority="high"
                   sizes="100vw"

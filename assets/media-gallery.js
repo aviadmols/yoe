@@ -26,7 +26,7 @@ if (!customElements.get('media-gallery')) {
         }
 
         if (this.elements.viewer && this.elements.thumbnails) {
-          new ResizeObserver(() => this.fitThumbnailsToActiveImage()).observe(this.elements.viewer);
+          new ResizeObserver(() => this.alignThumbnailColumnToActiveImage()).observe(this.elements.viewer);
         }
 
         this.mql.addEventListener('change', () => this.updateAwardOverlayVisibility());
@@ -44,16 +44,20 @@ if (!customElements.get('media-gallery')) {
       }
 
       // Desktop: the thumbnail column ends where the main image ends; the rest scrolls inside the column.
-      fitThumbnailsToActiveImage() {
+      alignThumbnailColumnToActiveImage() {
         const list = this.elements.thumbnails?.querySelector('.thumbnail-list');
         if (!list) return;
         if (!this.mql.matches) {
           list.style.removeProperty('max-height');
+          this.style.removeProperty('--gallery-image-top');
           return;
         }
         const image = this.elements.viewer.querySelector('.product__media-item.is-active .product-media-container');
         if (!image || !image.offsetHeight) return;
-        const height = image.getBoundingClientRect().bottom - list.getBoundingClientRect().top;
+        const imageBox = image.getBoundingClientRect();
+        const columnBox = this.elements.thumbnails.offsetParent.getBoundingClientRect();
+        this.style.setProperty('--gallery-image-top', `${Math.round(imageBox.top - columnBox.top)}px`);
+        const height = imageBox.bottom - list.getBoundingClientRect().top;
         if (height > 0) list.style.maxHeight = `${Math.round(height)}px`;
       }
 
@@ -198,7 +202,7 @@ if (!customElements.get('media-gallery')) {
         });
         this.playActiveMedia(activeMedia);
         this.updateAwardOverlayVisibility();
-        this.fitThumbnailsToActiveImage();
+        this.alignThumbnailColumnToActiveImage();
 
         if (!this.elements.thumbnails) return;
         const activeThumbnail = this.elements.thumbnails.querySelector(`[data-target="${activeMediaId}"]`);

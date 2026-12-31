@@ -182,8 +182,9 @@
     height: auto;
   }
 
+  /* The main image scrolls with the page, together with Explore and the thumbnails beside it */
   .main-product-section--set media-gallery > slider-component.slider-right-thumnail {
-    position: sticky !important;
+    position: relative !important;
     top: 0;
     left: auto;
     margin-left: 6.3rem;
@@ -195,7 +196,7 @@
     justify-content: flex-start;
     padding: var(--set-gallery-top) 1.5rem var(--set-gallery-bottom);
     box-sizing: border-box;
-    --set-gallery-top: calc(7.5rem + 2rem); /* just under the fixed header (7.5rem), so it sticks to the top while scrolling */
+    --set-gallery-top: calc(7.5rem + 2rem); /* just under the fixed header (7.5rem) */
     --set-gallery-bottom: 2rem;
     container-type: size; /* the image below is sized from this box's free height */
   }
@@ -210,11 +211,6 @@
      or the pack shot shows through while the hero fades in (the slides fade 0.45s otherwise) */
   .main-product-section--set media-gallery .product__media-item[style*="opacity: 0"] {
     transition: none !important;
-  }
-
-  /* The Collection's header scrolls away with the page: there the image sticks 2rem from the top */
-  .main-product-section--set.main-product-section--dark media-gallery > slider-component.slider-right-thumnail {
-    top: calc(2rem - var(--set-gallery-top));
   }
 
   /* Each image as wide as fits the gallery box's height, which is the viewport or the hero, whichever is
@@ -518,13 +514,11 @@
 
   /* Thumbnails: 75px squares, 97px apart */
   .main-product-section--set span.explore {
-    top: 7.05rem !important;
     left: 2.2rem !important;
   }
 
   .main-product-section--set .thumbnail-slider {
     margin-top: 0 !important;
-    padding-top: 8.95rem !important;
   }
 
   .main-product-section--set span.explore {

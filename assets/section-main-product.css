@@ -1133,9 +1133,14 @@ a.product__text {
 
 @media screen and (min-width: 750px) {
 
+    /* Explore starts at the top of the main image (media-gallery.js measures it); the thumbnails follow 30px lower */
+    .product--thumbnail_slider span.explore {
+        top: var(--gallery-image-top, 44px);
+    }
+
     .product--thumbnail_slider .thumbnail-slider {
         display: flex;
-        padding-top: 74px;
+        padding-top: calc(var(--gallery-image-top, 44px) + 30px);
         position: absolute;
         left: 0;
         top: 0;

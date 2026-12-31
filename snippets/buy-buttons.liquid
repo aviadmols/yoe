@@ -326,6 +326,7 @@
             type="submit"
             name="add"
             class="product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
+            {% if block.settings.add_to_cart_label != blank %}data-add-to-cart-label="{{ block.settings.add_to_cart_label | escape }}"{% endif %}
             {% if bss_product__selected_or_first_available_variant.available == false or quantity_rule_soldout %}
               disabled
             {% endif %}
@@ -333,6 +334,8 @@
             <span>
               {%- if bss_product__selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
                 {{ 'products.product.sold_out' | t }}
+              {%- elsif block.settings.add_to_cart_label != blank -%}
+                {{ block.settings.add_to_cart_label | escape }}
               {%- else -%}
                 {{ 'products.product.add_to_cart' | t }}
               {%- endif -%}

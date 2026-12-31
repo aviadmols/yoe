@@ -99,7 +99,8 @@
             "locked_frequency_match": "4 weeks",
             "promo_code": "SERUMPREORDER20",
             "promo_percent": 20,
-            "promo_text": "Code [code] applied"
+            "promo_text": "Code [code] applied",
+            "add_to_cart_label": "Pre-order"
           }
         },
         "shipping_note_pdp": {

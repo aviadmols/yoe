@@ -70,6 +70,7 @@
 
 .clinical-results-badge {
   display: inline-flex;
+  align-self: flex-start; /* same hug-the-text width in every layout, also inside a flex column */
   align-items: center;
   justify-content: center;
   min-height: 2.953rem;
@@ -134,10 +135,18 @@
   gap: 1.65rem 2rem;
 }
 
+/* Each stat shares the grid's rows, so the text, the number and the note line up across the two columns
+   even when one description takes more lines than its neighbour */
 .clinical-results-grid .result-item {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
   margin: 0;
+}
+
+.clinical-results-section--clinical .clinical-results-grid .result-top {
+  align-self: end;
 }
 
 .clinical-results-section--consumer .clinical-results-grid .percent {

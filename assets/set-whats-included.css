@@ -178,6 +178,7 @@
   .set-included__media {
     flex: 0 0 15.25rem; /* 305px */
     width: 15.25rem;
+    align-self: flex-start; /* keeps the box at its own ratio; stretched to the copy's height it crops the bottle */
   }
 
   .set-included__copy {

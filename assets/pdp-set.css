@@ -197,6 +197,7 @@
     box-sizing: border-box;
     --set-gallery-top: calc(7.5rem + 2rem); /* just under the fixed header (7.5rem), so it sticks to the top while scrolling */
     --set-gallery-bottom: 2rem;
+    container-type: size; /* the image below is sized from this box's free height */
   }
 
   /* Until the hero background has loaded, keep the gallery hidden: otherwise the first gallery image
@@ -216,9 +217,10 @@
     top: calc(2rem - var(--set-gallery-top));
   }
 
-  /* Each image as wide as fits the viewport height (frames are 3372 x 3054, pack shots square) */
+  /* Each image as wide as fits the gallery box's height, which is the viewport or the hero, whichever is
+     shorter (frames are 3372 x 3054, pack shots square) */
   .main-product-section--set media-gallery > slider-component.slider-right-thumnail .product-media-container {
-    max-width: calc((100vh - var(--set-gallery-top) - var(--set-gallery-bottom)) * var(--ratio, 1.104));
+    max-width: calc(100cqh * var(--ratio, 1.104));
     margin: 0 auto;
   }
 
@@ -353,6 +355,34 @@
     margin: 0 !important;
   }
 
+  /* Product subheadings inside a tab ("Ympossible Serum:") are set like the tab's body text, in bold */
+  .main-product-section--set .product__accordion .accordion__content h4 {
+    margin: 0.9em 0 0.35em;
+    font-family: "Open Sans", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    font-variation-settings: "wdth" 87;
+    color: inherit;
+  }
+
+  .main-product-section--set .product__accordion .accordion__content h4:first-child {
+    margin-top: 0;
+  }
+
+  .main-product-section--set .product__accordion .accordion__content h4 strong {
+    font-weight: inherit;
+  }
+
+  /* Same step up as the body text gets in this band (custom.css) */
+  @media (max-width: 1190px) {
+    .main-product-section--set .product__accordion .accordion__content h4 {
+      font-size: 0.93rem;
+    }
+  }
+
   .main-product-section--set .product__accordion .summary__title h2.h4.accordion__title.inline-richtext {
     color: #666460;
     font-size: 0.8rem;
@@ -406,9 +436,8 @@
     box-shadow: none !important;
   }
 
+  /* Size comes from yoe-buy-module.css, so the radio is the same circle as on the single-product pages */
   .main-product-section--set .yoe-buy-module .loop-one-time-purchase-option-radio {
-    width: 0.8rem !important;
-    height: 0.8rem !important;
     margin-right: 0.98rem !important;
     border: 1px solid #666460 !important;
     background: transparent !important;
@@ -525,6 +554,18 @@
     width: 25.85rem !important;
     max-width: none !important;
     margin: 0 0 0 calc(61.4rem - 50%);
+  }
+
+  /* Gallery image reaches the product info, like on the single-product pages: the info starts 61.4rem from
+     the left (the margin above), the gallery 6.3rem from it, and 2rem stay free between them */
+  .main-product-section--set media-gallery > slider-component.slider-right-thumnail {
+    width: 53.1rem;
+    flex-shrink: 0;
+  }
+
+  /* One line where there is room for it */
+  .main-product-section--set .product__title h1 {
+    white-space: nowrap;
   }
 }
 

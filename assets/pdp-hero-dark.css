@@ -133,6 +133,12 @@ body.scrolled:has(.main-product-section--dark) sticky-header header.header {
     filter: brightness(0) invert(1);
   }
 
+  /* Refillable keeps its red bottle: a copy of the icon with a white ring replaces the grey one */
+  .main-product-section--dark .icon-with-text__item img[src*="refil_icon_tag"] {
+    content: url("icon-refillable-on-dark.svg");
+    filter: none;
+  }
+
   /* Accordions */
   .main-product-section--dark .product__accordion,
   .main-product-section--dark .product__accordion details,

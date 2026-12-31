@@ -179,6 +179,8 @@
 
             // ----- Add-to-cart button price -----
             function currentPrice() {
+              var promoPrice = form.querySelector('.yoe-promo:not([hidden]) [data-promo-price]');
+              if (promoPrice && !(hasSub && subscribeSelected())) return promoPrice.textContent.trim();
               if (hasSub && subContainer) {
                 if (!subscribeSelected()) {
                   return visibleText(subContainer, '.loop-one-time-purchase-option-price-amountl');
@@ -303,6 +305,10 @@
 
         {%- if gift_card_recipient_feature_active -%}
           {%- render 'gift-card-recipient-form', product: product, form: form, section: section -%}
+        {%- endif -%}
+
+        {%- if block.settings.promo_code != blank and block.settings.promo_percent > 0 -%}
+          {%- render 'pdp-promo-code', product: product, code: block.settings.promo_code, percent: block.settings.promo_percent, text: block.settings.promo_text, starts_at: block.settings.promo_starts_at, ends_at: block.settings.promo_ends_at -%}
         {%- endif -%}
 
         <div class="product-form__buttons">

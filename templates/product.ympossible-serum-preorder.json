@@ -96,7 +96,10 @@
             "free_gifts_image": "shopify://shop_images/ritual-duo-menu-icon.webp",
             "free_gifts_product": "discovery-duo",
             "lock_subscription_frequency": true,
-            "locked_frequency_match": "4 weeks"
+            "locked_frequency_match": "4 weeks",
+            "promo_code": "SERUMPREORDER20",
+            "promo_percent": 20,
+            "promo_text": "Code [code] applied"
           }
         },
         "shipping_note_pdp": {

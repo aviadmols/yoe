@@ -1,0 +1,44 @@
+{%- comment -%}
+  A discount code that is applied for the visitor on this product page, shown next to the price.
+  Hidden until the script confirms the current time is inside the code's dates.
+
+  Accepts:
+  - code: {String} the discount code, as created in Shopify admin
+  - percent: {Number} the code's percentage, used for the badge and the price after the discount
+  - text: {String} label; [code] is replaced by the code
+  - starts_at, ends_at: {String} optional ISO dates (2027-01-05T15:00:00Z) of the code
+  - product: {Object} the price after the discount is shown for single-variant products only
+{%- endcomment -%}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign percent_left = 100 | minus: percent
+  assign discounted_price = variant.price | times: percent_left | divided_by: 100
+-%}
+<div
+  class="yoe-promo"
+  data-promo-code="{{ code | escape }}"
+  data-promo-start="{{ starts_at | escape }}"
+  data-promo-end="{{ ends_at | escape }}"
+  hidden
+>
+  <span class="yoe-promo__label">{{ text | replace: '[code]', code | escape }}</span>
+  <span class="yoe-promo__badge">{{ percent }}% OFF</span>
+  {%- if product.has_only_default_variant or product.variants.size == 1 -%}
+    <span class="yoe-promo__prices">
+      <span class="yoe-promo__price" data-promo-price>{{ discounted_price | money_without_trailing_zeros }}</span>
+      <s class="yoe-promo__price-before">{{ variant.price | money_without_trailing_zeros }}</s>
+    </span>
+  {%- endif -%}
+</div>
+<script>
+  (function () {
+    var promo = document.currentScript.previousElementSibling;
+    var now = Date.now();
+    var start = Date.parse(promo.dataset.promoStart);
+    var end = Date.parse(promo.dataset.promoEnd);
+    if ((!isNaN(start) && now < start) || (!isNaN(end) && now >= end)) return;
+    promo.hidden = false;
+    // Shopify keeps the code for the visit and applies it in the cart and at checkout
+    fetch('/discount/' + encodeURIComponent(promo.dataset.promoCode), { redirect: 'manual', credentials: 'same-origin' });
+  })();
+</script>

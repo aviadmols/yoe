@@ -811,3 +811,64 @@
     margin-inline-start: 6px;
   }
 }
+
+/* ==========================================================================
+   Discount code applied on the page (snippets/pdp-promo-code.liquid)
+   ========================================================================== */
+
+.yoe-buy-module .yoe-promo:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.6rem 0;
+  color: var(--yoe-ink);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.yoe-buy-module .yoe-promo__badge {
+  padding: 0.1rem 0.4rem;
+  background: var(--yoe-accent);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.yoe-buy-module .yoe-promo__prices {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.yoe-buy-module .yoe-promo__price {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.yoe-buy-module .yoe-promo__price-before {
+  color: var(--yoe-muted);
+  font-weight: 400;
+}
+
+@media screen and (max-width: 749px) {
+  .yoe-buy-module .yoe-promo:not([hidden]) {
+    gap: 8px;
+    margin: 12px 0;
+    font-size: 13px;
+  }
+
+  .yoe-buy-module .yoe-promo__badge {
+    padding: 2px 8px;
+    font-size: 11px;
+  }
+
+  .yoe-buy-module .yoe-promo__price {
+    font-size: 16px;
+  }
+}

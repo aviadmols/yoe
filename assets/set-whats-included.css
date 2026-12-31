@@ -80,6 +80,7 @@
 .set-included__size {
   font-weight: 300;
   letter-spacing: 0.1em;
+  text-transform: none; /* the volume is written "30 mL", not "30 ML" */
 }
 
 .set-included__text {

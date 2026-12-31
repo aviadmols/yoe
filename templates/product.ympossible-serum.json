@@ -461,7 +461,7 @@
             "icon": "shopify://shop_images/desktop-nicotiana-benthamiana.jpg",
             "name": "Red Algae",
             "action": "Shield",
-            "benefits": "Shielded from pollution and UV stress"
+            "benefits": "Shielded from pollution and environmental stress"
           }
         },
         "active_timut_pepper": {

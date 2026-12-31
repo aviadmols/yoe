@@ -31,7 +31,7 @@
           "settings": {
             "heading": "Benefits",
             "icon": "none",
-            "content": "<h4><span style=\"text-decoration:underline\"><strong>Ympossible Serum:</strong></span></h4><ul><li>Instantly blurs pores + fine lines</li><li>Boosts renewal</li><li>Visibly firms + lifts</li><li>Smooths lines + wrinkles</li><li>Refines texture</li><li>Brightens + evens tone</li><li>Reduces the look of dark spots</li><li>Hydrates + strengthens the barrier</li></ul><h4><span style=\"text-decoration:underline\"><strong>Ympossible Cream Light:</strong></span></h4><ul><li>Instantly Hydrates</li><li>Restores Radiant Glow</li><li>Smooths Fine Lines + Wrinkles</li><li>Plumps + Smooths Texture</li><li>Strengthens Barrier</li><li>Calms + Soothes</li></ul>",
+            "content": "<h4><strong>Ympossible Serum:</strong></h4><ul><li>Instantly blurs pores + fine lines</li><li>Boosts renewal</li><li>Visibly firms + lifts</li><li>Smooths lines + wrinkles</li><li>Refines texture</li><li>Brightens + evens tone</li><li>Reduces the look of dark spots</li><li>Hydrates + strengthens the barrier</li></ul><h4><strong>Ympossible Cream Light:</strong></h4><ul><li>Instantly Hydrates</li><li>Restores Radiant Glow</li><li>Smooths Fine Lines + Wrinkles</li><li>Plumps + Smooths Texture</li><li>Strengthens Barrier</li><li>Calms + Soothes</li></ul>",
             "page": ""
           }
         },
@@ -40,7 +40,7 @@
           "settings": {
             "heading": "Full Description",
             "icon": "check_mark",
-            "content": "<h4><span style=\"text-decoration:underline\"><strong>Ympossible Serum:</strong></span></h4><p>A potent treatment that instantly blurs the look of pores &amp; lines, visibly lifts, firms &amp; smooths wrinkles, and renews skin for a more even tone &amp; radiant glow. RetiCode®, our next-generation bio-retinoid, is engineered to activate skin's own renewal pathway, visibly restoring firmness and elasticity with minimal irritation. It's photo-stable, unlike traditional retinol, so you can use it morning or night. SynerGenius®, our proprietary biotech complex, delivers actives deeper for visible results beyond the surface. Suitable for all skin types and gentle enough for daily use on sensitive skin.</p><h4><span style=\"text-decoration:underline\"><strong>Ympossible Cream Light:</strong></span></h4><p>This weightless cream is clinically proven to instantly hydrate, restore radiance, smooth fine lines, and visibly plump skin while strengthening the barrier. Powered by SynerGenius®, our proprietary biotech complex, it delivers 13 high-performance bioactives deeper through advanced encapsulation for visible results beyond the surface. The bouncy, airy texture absorbs quickly to a dewy finish and replaces multiple steps in your routine. Best for normal, oily, combination, and sensitive skin.</p>",
+            "content": "<h4><strong>Ympossible Serum:</strong></h4><p>A potent treatment that instantly blurs the look of pores &amp; lines, visibly lifts, firms &amp; smooths wrinkles, and renews skin for a more even tone &amp; radiant glow. RetiCode®, our next-generation bio-retinoid, is engineered to activate skin's own renewal pathway, visibly restoring firmness and elasticity with minimal irritation. It's photo-stable, unlike traditional retinol, so you can use it morning or night. SynerGenius®, our proprietary biotech complex, delivers actives deeper for visible results beyond the surface. Suitable for all skin types and gentle enough for daily use on sensitive skin.</p><h4><strong>Ympossible Cream Light:</strong></h4><p>This weightless cream is clinically proven to instantly hydrate, restore radiance, smooth fine lines, and visibly plump skin while strengthening the barrier. Powered by SynerGenius®, our proprietary biotech complex, it delivers 13 high-performance bioactives deeper through advanced encapsulation for visible results beyond the surface. The bouncy, airy texture absorbs quickly to a dewy finish and replaces multiple steps in your routine. Best for normal, oily, combination, and sensitive skin.</p>",
             "page": ""
           }
         },
@@ -49,7 +49,7 @@
           "settings": {
             "heading": "How to",
             "icon": "check_mark",
-            "content": "<h4><span style=\"text-decoration:underline\"><strong>Ympossible Serum:</strong></span></h4><p>Apply 1 to 2 pumps to clean, dry skin on the face, neck, and décolletage. Use morning and evening before moisturizer. For best results, follow with Yoé Ympossible Cream Light.</p><h4><span style=\"text-decoration:underline\"><strong>Ympossible Cream Light:</strong></span></h4><p>Apply to cleansed, dry skin on the face, neck, and décolletage. Use morning and evening. Wear under or over makeup, or mix with foundation for a radiant finish.</p>",
+            "content": "<h4><strong>Ympossible Serum:</strong></h4><p>Apply 1 to 2 pumps to clean, dry skin on the face, neck, and décolletage. Use morning and evening before moisturizer. For best results, follow with Yoé Ympossible Cream Light.</p><h4><strong>Ympossible Cream Light:</strong></h4><p>Apply to cleansed, dry skin on the face, neck, and décolletage. Use morning and evening. Wear under or over makeup, or mix with foundation for a radiant finish.</p>",
             "page": ""
           }
         },

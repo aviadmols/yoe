@@ -1,0 +1,176 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "benefit_icons_pdp": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'pdp-benefit-icons', icons: 'blurs,renews,lifts,brightens' %}"
+          }
+        },
+        "collapsible_tab_mKjhEM": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Benefits",
+            "icon": "none",
+            "content": "<ul><li>Instantly blurs pores + fine lines</li><li>Boosts renewal + collagen</li><li>Visibly firms + lifts</li><li>Smooths lines + wrinkles</li></ul>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_6RpJQj": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Full Description",
+            "icon": "check_mark",
+            "content": "<p>A potent treatment that instantly blurs the look of pores &amp; lines, visibly lifts, firms &amp; smooths wrinkles, and renews skin for a more even tone &amp; radiant glow. Powered by RetiCode®, a next-generation bio-retinoid, and by SynerGenius®, our proprietary biotech complex, through advanced encapsulation technology that delivers actives deeper for visible results.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_WUPyXz": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "How to",
+            "icon": "check_mark",
+            "content": "<p>Apply to cleansed, dry skin on the face, neck, and décolletage, morning and evening. Follow with Ympossible Cream or Ympossible Cream Light. Suitable for all skin types, including sensitive skin.</p>",
+            "page": ""
+          }
+        },
+        "icon_with_text_9jXtWM": {
+          "type": "icon-with-text",
+          "settings": {
+            "layout": "horizontal",
+            "icon_1": "apple",
+            "image_1": "shopify://shop_images/Group_1000004350_6565651c-a6aa-414b-a2da-e071a733dd50.svg",
+            "heading_1": "Ewg Verified",
+            "icon_2": "banana",
+            "image_2": "shopify://shop_images/Group_1000004349_e2e44436-e08d-4a8d-9176-3d45c9955229.svg",
+            "heading_2": "leaping bunny certified",
+            "icon_3": "bottle",
+            "image_3": "shopify://shop_images/Group_1000004355_44c8c2b6-9f68-408c-895f-c81bc01e5b45.svg",
+            "heading_3": "Vegan",
+            "icon_4": "Cruelty-Free",
+            "image_4": "shopify://shop_images/Group_1000004353_71324ea1-781f-4655-8f7e-3e583bd443d7.svg",
+            "heading_4": "Fragrance Free",
+            "icon_5": "bottle",
+            "image_5": "shopify://shop_images/refil_icon_tag.svg",
+            "heading_5": "Refillable"
+          }
+        },
+        "text_cT8XEa": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "Ympossible cream is elegantly rich, velvety in texture and subtle satin finish making it perfect for use under makeup. It absorbs instantly, leaving behind no greasy residue, making it perfect for moments when additional long-lasting hydration for up to 48 hours. Suitable for all ages and skin types particular beneficial for those with normal, dry or combination skin, its versatility extends to both day and night use, seamlessly integrating into any skincare regimen. For a more intensive treatment, generously apply Ympossible Cream as an overnight mask, delivering deep, restorative hydration to parched or stressed skin. Wake up to a refreshed, radiant complexion.<em><strong> </strong></em>",
+            "text_style": "body"
+          }
+        },
+        "price_QRBtkG": {
+          "type": "price",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false,
+            "show_subscription_benefits": true,
+            "subscription_benefit_1": "Convenient delivery every 4 weeks",
+            "subscription_benefit_2": "Free shipping",
+            "subscription_benefit_3": "Pause or cancel anytime",
+            "subscription_read_more_label": "Read more",
+            "subscription_read_less_label": "Read less",
+            "subscription_reasons": "<ul><li>Enjoy 20% off on your Yoé subscriptions</li><li>Pause or cancel your subscription anytime</li><li>Adjust your cycle frequency anytime to suit your needs</li><li>Easily swap between our Ympossible Cream and Ympossible Light Cream</li><li>Free delivery on all auto-replenish cycles</li><li>To ensure your Yoé arrives before you run out, billing occurs 7 days prior</li></ul>",
+            "show_free_gifts": false,
+            "free_gifts_title": "Exclusive free gifts",
+            "free_gifts_text": "Get the Discovery Duo as a gift with your second order",
+            "free_gifts_value": "$86",
+            "free_gifts_image": "shopify://shop_images/ritual-duo-menu-icon.webp",
+            "free_gifts_product": "discovery-duo",
+            "lock_subscription_frequency": true,
+            "locked_frequency_match": "4 weeks"
+          }
+        },
+        "shipping_note_pdp": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'pdp-shipping-note' %}"
+          }
+        },
+        "afterpay_on_site_messaging_payments_messaging_pK7Gjz": {
+          "type": "shopify://apps/afterpay-on-site-messaging/blocks/payments-messaging/f45a5524-d177-4475-bf59-281efd2215a8",
+          "settings": {
+            "text_align": "inherit",
+            "margin_top": 16,
+            "margin_bottom": 16,
+            "color": "",
+            "size": "md",
+            "intro_text": "or",
+            "show_interest_free": true,
+            "payment_amount_is_bold": true,
+            "show_with": true,
+            "logo_type": "badge",
+            "logo_theme": "black-on-mint",
+            "modal_link_style": "circled-info-icon",
+            "modal_theme": "mint",
+            "breakpoint": 749,
+            "text_align_mobile": "inherit",
+            "margin_top_mobile": 16,
+            "margin_bottom_mobile": 16,
+            "show_lower_limit": true,
+            "show_upper_limit": true,
+            "show_if_outside_limits": true,
+            "product": "{{product}}"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "description",
+        "benefit_icons_pdp",
+        "collapsible_tab_mKjhEM",
+        "collapsible_tab_6RpJQj",
+        "collapsible_tab_WUPyXz",
+        "icon_with_text_9jXtWM",
+        "text_cT8XEa",
+        "price_QRBtkG",
+        "buy_buttons",
+        "shipping_note_pdp",
+        "afterpay_on_site_messaging_payments_messaging_pK7Gjz"
+      ],
+      "custom_css": [],
+      "settings": {
+        "enable_sticky_info": true,
+        "media_size": "medium",
+        "constrain_to_viewport": false,
+        "media_fit": "cover",
+        "gallery_layout": "thumbnail_slider",
+        "media_position": "left",
+        "image_zoom": "none",
+        "mobile_thumbnails": "hide",
+        "hide_variants": false,
+        "enable_video_looping": true,
+        "padding_top": 0,
+        "padding_bottom": 12,
+        "description_override": "<h3>Advanced Multi-Corrective Bio-Renewal Concentrate</h3><p>A potent treatment that instantly blurs the look of pores &amp; lines, visibly lifts, firms &amp; smooths wrinkles, and renews skin for a more even tone &amp; radiant glow. Gentle enough for daily use on sensitive skin.</p><p>Powered by RetiCode®, a next-generation bio-retinoid, and by SynerGenius®, our proprietary biotech complex, through advanced encapsulation technology that delivers actives deeper for visible results.</p>",
+        "mobile_lead_image": "shopify://shop_images/ys-synergenius-panel-desktop.png",
+        "desktop_gallery_image_1": "shopify://shop_images/ys-synergenius-panel-desktop.png",
+        "custom_background_asset": "pdp-hero-ys-bg.jpg",
+        "hero_product_asset": "pdp-preorder-ys-texture.jpg",
+        "hero_theme": "dark",
+        "hero_dark_background": "#3a0108"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

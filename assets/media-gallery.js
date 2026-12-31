@@ -25,6 +25,10 @@ if (!customElements.get('media-gallery')) {
           if (this.dataset.desktopLayout.includes('thumbnail') && this.mql.matches) this.removeListSemantic();
         }
 
+        if (this.elements.viewer && this.elements.thumbnails) {
+          new ResizeObserver(() => this.fitThumbnailsToActiveImage()).observe(this.elements.viewer);
+        }
+
         this.mql.addEventListener('change', () => this.updateAwardOverlayVisibility());
         requestAnimationFrame(() => this.updateAwardOverlayVisibility());
       }
@@ -37,6 +41,27 @@ if (!customElements.get('media-gallery')) {
           this.setActiveThumbnail(thumbnail);
         }
         this.updateAwardOverlayVisibility();
+      }
+
+      // Desktop: the thumbnail column ends where the main image ends; the rest scrolls inside the column.
+      fitThumbnailsToActiveImage() {
+        const list = this.elements.thumbnails?.querySelector('.thumbnail-list');
+        if (!list) return;
+        if (!this.mql.matches) {
+          list.style.removeProperty('max-height');
+          return;
+        }
+        const image = this.elements.viewer.querySelector('.product__media-item.is-active .product-media-container');
+        if (!image || !image.offsetHeight) return;
+        const height = image.getBoundingClientRect().bottom - list.getBoundingClientRect().top;
+        if (height > 0) list.style.maxHeight = `${Math.round(height)}px`;
+      }
+
+      scrollThumbnailIntoColumn(thumbnail) {
+        const list = thumbnail.parentElement;
+        const isAbove = thumbnail.offsetTop < list.scrollTop;
+        const isBelow = thumbnail.offsetTop + thumbnail.offsetHeight > list.scrollTop + list.clientHeight;
+        if (isAbove || isBelow) list.scrollTo({ top: thumbnail.offsetTop, behavior: 'smooth' });
       }
 
       updateAwardOverlayVisibility() {
@@ -173,6 +198,7 @@ if (!customElements.get('media-gallery')) {
         });
         this.playActiveMedia(activeMedia);
         this.updateAwardOverlayVisibility();
+        this.fitThumbnailsToActiveImage();
 
         if (!this.elements.thumbnails) return;
         const activeThumbnail = this.elements.thumbnails.querySelector(`[data-target="${activeMediaId}"]`);
@@ -187,6 +213,7 @@ if (!customElements.get('media-gallery')) {
           .querySelectorAll('button')
           .forEach((element) => element.removeAttribute('aria-current'));
         thumbnail.querySelector('button').setAttribute('aria-current', true);
+        if (this.mql.matches) this.scrollThumbnailIntoColumn(thumbnail);
         if (this.elements.thumbnails.isSlideVisible(thumbnail, 10)) return;
 
         this.elements.thumbnails.slider.scrollTo({ left: thumbnail.offsetLeft });

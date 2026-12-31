@@ -1142,6 +1142,18 @@ a.product__text {
         z-index:10;
     }
 
+    /* The column is as tall as the main image (media-gallery.js sets max-height); the rest scrolls inside it */
+    .product--thumbnail_slider .thumbnail-slider .thumbnail-list.slider {
+        overflow-x: hidden;
+        overflow-y: auto;
+        scroll-snap-type: none;
+        scrollbar-width: none;
+    }
+
+    .product--thumbnail_slider .thumbnail-slider .thumbnail-list.slider::-webkit-scrollbar {
+        display: none;
+    }
+
   .thumbnail-slider .thumbnail-list.slider--tablet-up {
     display: flex;
     padding: 0.5rem;

@@ -158,7 +158,7 @@
         "description_override": "<h3>Three Full-Size Hero Formulas, One Complete Routine.</h3><p>Ympossible Serum, powered by RetiCode®, a next-generation bio-retinoid, instantly blurs the look of pores &amp; lines, visibly lifts, firms &amp; smooths wrinkles. Follow with clinically tested Ympossible Cream for rich, velvety moisture and a soft satin finish, or Ympossible Cream Light for airy hydration and a dewy finish. Powered by SynerGenius®, our proprietary biotech complex, which delivers actives deeper for visible results.</p>",
         "mobile_lead_image_asset": "set-hero-ympossible-collection-mobile.jpg",
         "custom_background_asset": "pdp-hero-collection-bg.jpg",
-        "custom_product_layer_asset": "pdp-hero-collection-product.webp",
+        "hero_product_asset": "pdp-hero-collection-product.webp",
         "hero_theme": "dark",
         "hero_dark_background": "#ab1d17",
         "desktop_gallery_image_1": "shopify://shop_images/set-d-y-collection-30-ml-pack-shot.png",

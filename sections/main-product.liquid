@@ -8,12 +8,6 @@
     assign custom_bg_url = section.settings.custom_background_image | image_url: width: 1600
   endif
 
-  # Transparent product layer: sits on the background and scrolls with the page while the background stays put
-  assign product_layer_url = ''
-  if custom_bg_url != blank and section.settings.custom_product_layer_asset != blank
-    assign product_layer_url = section.settings.custom_product_layer_asset | asset_url
-  endif
-
   # Template copy (subtitle + description) wins over the product description in admin
   assign product_description = section.settings.description_override | default: product.description
 -%}
@@ -24,9 +18,6 @@
     href="{{ custom_bg_url }}"
     fetchpriority="high"
   >
-{%- endif -%}
-{%- if product_layer_url != blank -%}
-  <link rel="preload" as="image" href="{{ product_layer_url }}">
 {%- endif -%}
 <section
         id="MainProduct-{{ section.id }}"
@@ -39,13 +30,6 @@
                 class="custom-background-overlay"
                 style="background-image: url('{{ custom_bg_url }}');"
                 data-custom-bg="{{ section.id }}"
-        ></div>
-    {%- endif -%}
-    {%- if product_layer_url != blank -%}
-        <div
-                class="custom-product-layer"
-                style="background-image: url('{{ product_layer_url }}');"
-                data-custom-product-layer
         ></div>
     {%- endif -%}
     {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
@@ -91,16 +75,14 @@
             position: relative;
         }
 
-        /* The background and the product layer share one frame, so they line up and scale together */
-        .custom-background-overlay,
-        .custom-product-layer {
+        .custom-background-overlay {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             background-size: cover;
-            background-position: var(--pdp-hero-position, left top);
+            background-position: left top;
             background-repeat: no-repeat;
             z-index: 0;
             opacity: 0;
@@ -124,19 +106,18 @@
               height: 100vh;
               margin-bottom: -100vh;
             }
-
-            /* Same frame as the background at the top of the page, but it scrolls away with the content */
-            .custom-product-layer {
-              position: relative;
-              height: 100vh;
-              margin-bottom: -100vh;
-              z-index: 1;
-            }
         }
 
-        .custom-background-overlay.active,
-        .custom-background-overlay.active + .custom-product-layer {
+        .custom-background-overlay.active {
             opacity: 1;
+        }
+
+        /* The transparent product image sits straight on the hero background: no card behind it */
+        .product__media-item--hero-product .product-media-container,
+        .product__media-item--hero-product .product__media {
+            background: transparent !important;
+            border: 0;
+            box-shadow: none;
         }
 
         .product__media-wrapper, .product__info-wrapper {
@@ -184,8 +165,7 @@
             }
         }
         @media screen and (max-width: 750px) {
-            .custom-background-overlay,
-            .custom-product-layer {
+            .custom-background-overlay{
                 display:none !important;
             }
         }
@@ -892,10 +872,8 @@
     function revealGalleryAfterBackgroundReady() {
       if (!mainProductSection) return;
 
-      const productLayer = mainProductSection.querySelector('[data-custom-product-layer]');
-      const layerUrls = [customBg, productLayer]
-        .map((layer) => layer?.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1])
-        .filter(Boolean);
+      const backgroundImage = customBg.style.backgroundImage;
+      const backgroundUrl = backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];
 
       function revealGallery() {
         window.setTimeout(function() {
@@ -904,16 +882,15 @@
         }, 120);
       }
 
-      Promise.all(layerUrls.map(loadImage)).then(revealGallery);
-    }
+      if (!backgroundUrl) {
+        revealGallery();
+        return;
+      }
 
-    function loadImage(url) {
-      return new Promise(function(resolve) {
-        const image = new Image();
-        image.onload = resolve;
-        image.onerror = resolve;
-        image.src = url;
-      });
+      const image = new Image();
+      image.onload = revealGallery;
+      image.onerror = revealGallery;
+      image.src = backgroundUrl;
     }
 
     function isHiddenForCurrentViewport(media) {
@@ -942,8 +919,12 @@
       if (!firstMedia) return;
 
       if (firstMedia.classList.contains('is-active')) {
-        firstMedia.style.opacity = '0';
-        firstMedia.style.pointerEvents = 'none';
+        // A transparent product image stays in the gallery over the background; any other first image
+        // is already part of the background picture, so it is hidden.
+        if (!firstMedia.classList.contains('product__media-item--hero-product')) {
+          firstMedia.style.opacity = '0';
+          firstMedia.style.pointerEvents = 'none';
+        }
         customBg.classList.add('active');
         refreshAwardOverlays();
       }
@@ -993,13 +974,15 @@
         document.addEventListener('click', function(e) {
             const thumbnail = e.target.closest('.thumbnail-list__item');
             if (thumbnail || e.target.closest('[data-media-id]')) {
-                // Dark hero: the first thumbnail is the hero itself (product on the red background).
+                // The first thumbnail is the hero itself: on the dark hero (product on the red background)
+                // and wherever a transparent product image sits on the background.
                 const firstMedia = getFirstVisibleMedia();
                 if (
                     thumbnail &&
                     firstMedia &&
                     thumbnail.dataset.target === firstMedia.dataset.mediaId &&
-                    mainProductSection?.classList.contains('main-product-section--dark')
+                    (mainProductSection?.classList.contains('main-product-section--dark') ||
+                        firstMedia.classList.contains('product__media-item--hero-product'))
                 ) {
                     restoreInitialBackground();
                     return;
@@ -2599,9 +2582,9 @@
     },
     {
       "type": "text",
-      "id": "custom_product_layer_asset",
-      "label": "Product layer from theme assets",
-      "info": "Transparent product image the same size as the background, e.g. pdp-hero-ys-product.webp. It scrolls with the page while the background stays fixed."
+      "id": "hero_product_asset",
+      "label": "Hero product image from theme assets",
+      "info": "Square product image with a transparent background, e.g. pdp-hero-ys-product.webp. On desktop it is shown as the first gallery image, on top of the custom background."
     },
     {
       "type": "header",

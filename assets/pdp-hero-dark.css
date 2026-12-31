@@ -43,8 +43,8 @@ body.scrolled:has(.main-product-section--dark) sticky-header header.header {
   background-color: var(--pdp-dark-bg, #3a0108);
 }
 
-.main-product-section--dark {
-  --pdp-hero-position: center top;
+.main-product-section--dark .custom-background-overlay {
+  background-position: center top;
 }
 
 /* ==========================================================================
@@ -54,8 +54,6 @@ body.scrolled:has(.main-product-section--dark) sticky-header header.header {
   .main-product-section--dark {
     max-width: none;
     padding-bottom: 0;
-    /* The hero is framed like the Figma: bottle centred at 32% across, 24-83% down */
-    --pdp-hero-position: 32% 40%;
   }
 
   /* Column width comes from custom.css (30.7rem / 600px) so the buy box matches YC / YCL */
@@ -174,6 +172,8 @@ body.scrolled:has(.main-product-section--dark) sticky-header header.header {
     height: 100vh;
     min-height: 0;
     margin-bottom: -100vh;
+    /* ys-hero-desktop.jpg is framed like the Figma: bottle centred at 32% across, 24-83% down */
+    background-position: 32% 40%;
     transition: opacity 0.6s ease; /* first load only; switching images is instant */
   }
 
@@ -187,11 +187,6 @@ body.scrolled:has(.main-product-section--dark) sticky-header header.header {
   .main-product-section--dark.pdp-hero--gallery .custom-background-overlay {
     filter: blur(2rem) brightness(0.75);
     transform: scale(1.08);
-  }
-
-  /* The product layer belongs to the hero view only */
-  .main-product-section--dark.pdp-hero--gallery .custom-background-overlay + .custom-product-layer {
-    opacity: 0;
   }
 
   /* Smooth first paint: keep the main image hidden until the background is in */

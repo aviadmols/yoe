@@ -181,7 +181,7 @@
         "desktop_gallery_image_9": "shopify://shop_images/ycl-d-09-certifications.webp",
         "custom_background_image": "shopify://shop_images/Rectangle_915_1.png",
         "custom_background_asset": "pdp-hero-ycl-bg.jpg",
-        "custom_product_layer_asset": "pdp-hero-ycl-product.webp",
+        "hero_product_asset": "pdp-hero-ycl-product.webp",
         "desktop_gallery_image_10": "shopify://shop_images/ycl-d-10-how-to-use.webp",
         "desktop_gallery_image_11": "shopify://shop_images/ycl-d-11-refill-system.webp"
       }

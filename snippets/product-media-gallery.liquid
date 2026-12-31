@@ -102,6 +102,12 @@
   endif
 
   assign award_overlay_products = false
+
+  # Desktop hero: a transparent product image takes the first gallery slide and sits on the custom background
+  assign hero_product_asset = ''
+  if section.settings.custom_background_asset != blank or section.settings.custom_background_image != blank
+    assign hero_product_asset = section.settings.hero_product_asset
+  endif
 -%}
 
 <media-gallery
@@ -148,15 +154,25 @@
             {%- assign desktop_position = desktop_position | plus: 1 -%}
             <li
               id="Slide-{{ section.id }}-desktop-gallery-{{ desktop_position }}{{ id_append }}"
-              class="product__media-item grid__item slider__slide small-hide{% if desktop_position == 1 %} is-active{% endif %}{% if single_media_visible %} product__media-item--single{% endif %}{% if settings.animations_reveal_on_scroll %} {% endif %}"
+              class="product__media-item grid__item slider__slide small-hide{% if desktop_position == 1 %} is-active{% if hero_product_asset != blank %} product__media-item--hero-product{% endif %}{% endif %}{% if single_media_visible %} product__media-item--single{% endif %}{% if settings.animations_reveal_on_scroll %} {% endif %}"
               data-media-id="{{ section.id }}-desktop-gallery-{{ desktop_position }}"
             >
               <div
                 class="product-media-container media-type-image media-fit-{{ section.settings.media_fit }} global-media-settings gradient{% if section.settings.constrain_to_viewport %} constrain-height{% endif %}"
-                style="--ratio: {{ desktop_image.aspect_ratio | default: 1.0 }}; --preview-ratio: {{ desktop_image.aspect_ratio | default: 1.0 }};"
+                style="--ratio: {% if desktop_position == 1 and hero_product_asset != blank %}1.0{% else %}{{ desktop_image.aspect_ratio | default: 1.0 }}{% endif %}; --preview-ratio: {% if desktop_position == 1 and hero_product_asset != blank %}1.0{% else %}{{ desktop_image.aspect_ratio | default: 1.0 }}{% endif %};"
               >
                 <div class="product__media media media--transparent">
-                  {%- if desktop_position == 1 -%}
+                  {%- if desktop_position == 1 and hero_product_asset != blank -%}
+                    <img
+                      src="{{ hero_product_asset | asset_url }}"
+                      class="{{ desktop_image_class }}"
+                      width="1200"
+                      height="1200"
+                      loading="eager"
+                      fetchpriority="high"
+                      alt="{{ product.title | escape }}"
+                    >
+                  {%- elsif desktop_position == 1 -%}
                     {{
                       desktop_image
                       | image_url: width: desktop_max_width

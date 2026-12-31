@@ -205,7 +205,7 @@
           "settings": {
             "product": "ympossible-cream",
             "tagline": "Ultra-Rich, Restorative, Advanced Repair",
-            "size": "30ml",
+            "size": "",
             "show_cosmopolitan_icon": true,
             "show_beauty_awards": true,
             "show_snippets": true,
@@ -229,7 +229,7 @@
           "settings": {
             "product": "ympossible-cream-light",
             "tagline": "Weightless, Revitalizing, Radiant Hydration",
-            "size": "30ml",
+            "size": "",
             "show_cosmopolitan_icon": false,
             "show_beauty_awards": false,
             "show_snippets": false,
@@ -253,7 +253,7 @@
           "settings": {
             "product": "ympossible-cream-refill",
             "tagline": "Ultra-Rich, Restorative, Advanced Repair",
-            "size": "30ml",
+            "size": "",
             "show_cosmopolitan_icon": true,
             "show_beauty_awards": true,
             "show_snippets": true,
@@ -277,7 +277,7 @@
           "settings": {
             "product": "ympossible-cream-light-refill",
             "tagline": "Weightless, Revitalizing, Radiant Hydration Refill",
-            "size": "30ml",
+            "size": "",
             "show_cosmopolitan_icon": false,
             "show_beauty_awards": false,
             "show_snippets": false,
@@ -309,7 +309,8 @@
         "product-grid-heading": "Yoé Heroes",
         "product-grid-sub-heading": "",
         "shop-btn-url": "shopify://pages/shop",
-        "show_snippets_overlay": false
+        "show_snippets_overlay": false,
+        "show_price": false
       }
     },
     "grid_product_cus_slider_bundles": {

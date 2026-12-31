@@ -28,6 +28,12 @@
       "label": "Show award overlays (snippets-overlay)",
       "default": true,
       "info": "When disabled, no award badges appear on product images in this section."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show price on the cards",
+      "default": true
     }
   ],
   "blocks": [
@@ -293,7 +299,7 @@
                                 <div class="product-name">
                                     {{ custom_text }}
                                     {%- if block.settings.subtitle != blank -%}<span class="product-subtitle">{{ block.settings.subtitle }}</span>{%- endif -%}
-                                    <span class="product-size">{{ block.settings.size }}</span>
+                                    {%- if block.settings.size != blank -%}<span class="product-size">{{ block.settings.size }}</span>{%- endif -%}
                                 </div>
 
                                 <img src="{{ background_src }}" alt="{{ product.title | escape }}" loading="lazy"
@@ -307,6 +313,7 @@
                                 </div>
                             </div>
 
+                            {%- if section.settings.show_price -%}
                             <div class="product-price">
                                 FROM
                                 {% if original_price and original_price > final_price %}
@@ -316,15 +323,17 @@
                                     {{ final_price | money_without_trailing_zeros }}
                                 {% endif %}
                             </div>
+                            {%- endif -%}
 
                             <div class="info_product_mobile hide-pc">
                                 <div class="product-name-mobile">
                                     {{ custom_text }}
                                     {%- if block.settings.subtitle != blank -%}<span class="product-subtitle">{{ block.settings.subtitle }}</span>{%- endif -%}
-                                    <span class="product-size">{{ block.settings.size }}</span>
+                                    {%- if block.settings.size != blank -%}<span class="product-size">{{ block.settings.size }}</span>{%- endif -%}
                                 </div>
                                 <div class="tagline-mobile">{{ block.settings.tagline }}</div>
                                 <div class="button-btn">
+                                    {%- if section.settings.show_price -%}
                                     <div class="product-price-mobile">
                                         FROM
                                         {% if original_price and original_price > final_price %}
@@ -334,6 +343,7 @@
                                             {{ final_price | money_without_trailing_zeros }}
                                         {% endif %}
                                     </div>
+                                    {%- endif -%}
                                     <div class="button_product_grid">LEARN MORE</div>
                                 </div>
                             </div>

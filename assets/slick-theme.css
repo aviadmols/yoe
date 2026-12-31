@@ -192,3 +192,23 @@
     opacity: .75;
     color: black;
 }
+
+/* Carousels built by yoe-carousels.js: slick's markup, moved by Swiper. */
+.yoe-carousel > .slick-list
+{
+    width: 100%;
+}
+.yoe-carousel .slick-track
+{
+    display: flex;
+}
+.yoe-carousel .slick-track:before,
+.yoe-carousel .slick-track:after
+{
+    display: none;
+}
+/* Swiper sets each slide's width inline; a flex shorthand on the slide would override it. */
+.yoe-carousel .slick-track > .slick-slide
+{
+    flex: 0 0 auto !important;
+}

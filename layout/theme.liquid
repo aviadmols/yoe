@@ -407,14 +407,29 @@
         document.documentElement.classList.add('shopify-design-mode');
       }
     </script>
-{{ 'swiper-bundle.min.css' | asset_url | stylesheet_tag }}
+{%- comment -%}
+  Swiper and the Loop widget are only loaded on pages whose content uses them.
+  Swiper also drives the carousels in yoe-carousels.js (homepage products, press quotes).
+{%- endcomment -%}
+{%- liquid
+  assign page_uses_swiper = false
+  if content_for_layout contains 'wiper' or content_for_layout contains 'product-slider' or content_for_layout contains 'data-press-mentions-slider'
+    assign page_uses_swiper = true
+  endif
 
-      <script type="text/javascript" id="loop-subscription-script" src="{{ 'loop-widget.js' | asset_url }}" defer></script>
-      {{ 'slick.css' | asset_url | stylesheet_tag }}
+  assign page_uses_loop_widget = false
+  if content_for_layout contains 'loop-' or content_for_layout contains 'initLoopWidget' or content_for_layout contains 'quick-add' or request.path contains 'loop_subscriptions'
+    assign page_uses_loop_widget = true
+  endif
+-%}
+{%- if page_uses_swiper -%}
+  {{ 'swiper-bundle.min.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
+{%- if page_uses_loop_widget -%}
+  <script type="text/javascript" id="loop-subscription-script" src="{{ 'loop-widget.js' | asset_url }}" defer></script>
+{%- endif %}
+{{ 'slick.css' | asset_url | stylesheet_tag }}
 {{ 'slick-theme.css' | asset_url | stylesheet_tag }}
-
- <script src="https://code.jquery.com/jquery-3.6.0.min.js" defer></script>
-<script src="{{ 'slick.min.js' | asset_url }}" defer></script> 
     
 
 
@@ -605,7 +620,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }
     </script>
 <script src="{{ 'custom-script.js' | asset_url }}" defer> </script>
+{%- if page_uses_swiper %}
 <script src="{{ 'swiper-bundle.min.js' | asset_url }}" defer></script>
+<script src="{{ 'yoe-carousels.js' | asset_url }}" defer></script>
+{%- endif %}
 
 {% comment %} Legacy JS files above - New bundled JS files below {% endcomment %}
 <script src="{{ 'main.js' | asset_url }}" defer></script>
@@ -615,43 +633,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <script src="{{ 'homepage.js' | asset_url }}" defer></script>
 {% endif %}
 
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    if (typeof window.jQuery === 'undefined' || !window.jQuery.fn || !window.jQuery.fn.slick) return;
-    var $ = window.jQuery;
-    function initSlickSlider() {
-      var $grids = $('.product-slider .product-grid');
-      if (!$grids.length) return;
-
-      if ($(window).width() >= 768) {
-        $grids.each(function () {
-          var $grid = $(this);
-          if (!$grid.hasClass('slick-initialized')) {
-            $grid.slick({
-              slidesToShow: 3,
-              slidesToScroll: 1,
-              arrows: true,
-              dots: true
-            });
-          }
-        });
-      } else {
-        $grids.each(function () {
-          var $grid = $(this);
-          if ($grid.hasClass('slick-initialized')) {
-            $grid.slick('unslick');
-          }
-        });
-      }
-    }
-    initSlickSlider();
-    $(window).on('resize', initSlickSlider);
-  });
-</script>
 
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
+    if (typeof Swiper === 'undefined' || !document.querySelector('.awardSlider')) return;
     const swiper = new Swiper('.awardSlider', {
       direction: 'horizontal',
       loop: true,

@@ -169,78 +169,7 @@
   }
 </style>
 
-<script>
-  (function () {
-    var sectionId = '{{ section.id }}';
-    var selector = '#press-mentions-' + sectionId + ' [data-press-mentions-slider]';
-    var MOBILE_MAX = 749;
-    var resizeTimer;
-
-    function slickReady() {
-      return typeof jQuery !== 'undefined' && jQuery.fn && typeof jQuery.fn.slick === 'function';
-    }
-
-    function whenSlickReady(callback) {
-      if (slickReady()) {
-        callback();
-        return;
-      }
-
-      var attempts = 0;
-      var timer = setInterval(function () {
-        if (slickReady()) {
-          clearInterval(timer);
-          callback();
-        } else if (++attempts > 100) {
-          clearInterval(timer);
-        }
-      }, 50);
-    }
-
-    function initPressMentionsSlider() {
-      if (!slickReady()) return;
-
-      var $wrapper = jQuery(selector);
-      if (!$wrapper.length || $wrapper.children().length < 2) return;
-
-      if (window.innerWidth <= MOBILE_MAX) {
-        if (!$wrapper.hasClass('slick-initialized')) {
-          $wrapper.slick({
-            dots: true,
-            arrows: false,
-            infinite: true,
-            slidesToShow: 1,
-            slidesToScroll: 1,
-            autoplay: true,
-            autoplaySpeed: 4000,
-            adaptiveHeight: true,
-            pauseOnHover: true
-          });
-        }
-      } else if ($wrapper.hasClass('slick-initialized')) {
-        $wrapper.slick('unslick');
-      }
-    }
-
-    function scheduleInit() {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function () {
-        whenSlickReady(initPressMentionsSlider);
-      }, 150);
-    }
-
-    whenSlickReady(function () {
-      jQuery(document).ready(initPressMentionsSlider);
-      jQuery(window).on('resize', scheduleInit);
-    });
-
-    document.addEventListener('shopify:section:load', function (event) {
-      if (event.detail.sectionId === sectionId) {
-        scheduleInit();
-      }
-    });
-  })();
-</script>
+{%- comment -%} The mobile carousel is mounted by assets/yoe-carousels.js. {%- endcomment -%}
 
 {% schema %}
 {

@@ -8,6 +8,12 @@
     assign custom_bg_url = section.settings.custom_background_image | image_url: width: 1600
   endif
 
+  # Transparent product layer: sits on the background and scrolls with the page while the background stays put
+  assign product_layer_url = ''
+  if custom_bg_url != blank and section.settings.custom_product_layer_asset != blank
+    assign product_layer_url = section.settings.custom_product_layer_asset | asset_url
+  endif
+
   # Template copy (subtitle + description) wins over the product description in admin
   assign product_description = section.settings.description_override | default: product.description
 -%}
@@ -18,6 +24,9 @@
     href="{{ custom_bg_url }}"
     fetchpriority="high"
   >
+{%- endif -%}
+{%- if product_layer_url != blank -%}
+  <link rel="preload" as="image" href="{{ product_layer_url }}">
 {%- endif -%}
 <section
         id="MainProduct-{{ section.id }}"
@@ -30,6 +39,13 @@
                 class="custom-background-overlay"
                 style="background-image: url('{{ custom_bg_url }}');"
                 data-custom-bg="{{ section.id }}"
+        ></div>
+    {%- endif -%}
+    {%- if product_layer_url != blank -%}
+        <div
+                class="custom-product-layer"
+                style="background-image: url('{{ product_layer_url }}');"
+                data-custom-product-layer
         ></div>
     {%- endif -%}
     {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
@@ -75,14 +91,16 @@
             position: relative;
         }
 
-        .custom-background-overlay {
+        /* The background and the product layer share one frame, so they line up and scale together */
+        .custom-background-overlay,
+        .custom-product-layer {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             background-size: cover;
-            background-position: left top;
+            background-position: var(--pdp-hero-position, left top);
             background-repeat: no-repeat;
             z-index: 0;
             opacity: 0;
@@ -106,12 +124,19 @@
               height: 100vh;
               margin-bottom: -100vh;
             }
+
+            /* Same frame as the background at the top of the page, but it scrolls away with the content */
+            .custom-product-layer {
+              position: relative;
+              height: 100vh;
+              margin-bottom: -100vh;
+              z-index: 1;
+            }
         }
 
-        .custom-background-overlay.active {
+        .custom-background-overlay.active,
+        .custom-background-overlay.active + .custom-product-layer {
             opacity: 1;
-          
-  
         }
 
         .product__media-wrapper, .product__info-wrapper {
@@ -159,7 +184,8 @@
             }
         }
         @media screen and (max-width: 750px) {
-            .custom-background-overlay{
+            .custom-background-overlay,
+            .custom-product-layer {
                 display:none !important;
             }
         }
@@ -866,8 +892,10 @@
     function revealGalleryAfterBackgroundReady() {
       if (!mainProductSection) return;
 
-      const backgroundImage = customBg.style.backgroundImage;
-      const backgroundUrl = backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];
+      const productLayer = mainProductSection.querySelector('[data-custom-product-layer]');
+      const layerUrls = [customBg, productLayer]
+        .map((layer) => layer?.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1])
+        .filter(Boolean);
 
       function revealGallery() {
         window.setTimeout(function() {
@@ -876,15 +904,16 @@
         }, 120);
       }
 
-      if (!backgroundUrl) {
-        revealGallery();
-        return;
-      }
+      Promise.all(layerUrls.map(loadImage)).then(revealGallery);
+    }
 
-      const image = new Image();
-      image.onload = revealGallery;
-      image.onerror = revealGallery;
-      image.src = backgroundUrl;
+    function loadImage(url) {
+      return new Promise(function(resolve) {
+        const image = new Image();
+        image.onload = resolve;
+        image.onerror = resolve;
+        image.src = url;
+      });
     }
 
     function isHiddenForCurrentViewport(media) {
@@ -2567,6 +2596,12 @@
       "id": "custom_background_asset",
       "label": "Custom background from theme assets",
       "info": "File name in the theme's assets folder, e.g. ys-hero-desktop.jpg. Overrides the image above."
+    },
+    {
+      "type": "text",
+      "id": "custom_product_layer_asset",
+      "label": "Product layer from theme assets",
+      "info": "Transparent product image the same size as the background, e.g. pdp-hero-ys-product.webp. It scrolls with the page while the background stays fixed."
     },
     {
       "type": "header",

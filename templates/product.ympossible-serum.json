@@ -189,7 +189,8 @@
         "desktop_gallery_image_9": "shopify://shop_images/09-ys-gallery-how-to-use.png",
         "desktop_gallery_image_10": "shopify://shop_images/10-ys-gallery-refill-system.png",
         "custom_background_image": "shopify://shop_images/ys-hero-desktop-bg.png",
-        "custom_background_asset": "ys-hero-desktop.jpg",
+        "custom_background_asset": "pdp-hero-ys-bg.jpg",
+        "custom_product_layer_asset": "pdp-hero-ys-product.webp",
         "hero_theme": "dark",
         "hero_dark_background": "#3a0108"
       }

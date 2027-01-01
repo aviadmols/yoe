@@ -818,57 +818,103 @@
 
 .yoe-buy-module .yoe-promo:not([hidden]) {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.4rem;
   margin: 0.6rem 0;
+  border: 1px solid var(--yoe-accent);
+  background: var(--yoe-surface);
   color: var(--yoe-ink);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .yoe-buy-module .yoe-promo__badge {
-  padding: 0.1rem 0.4rem;
-  background: var(--yoe-accent);
-  color: #fff;
-  font-size: 0.6rem;
+  display: flex;
+  flex: 0 0 28%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 0.4rem;
+  border-right: 1px dashed var(--yoe-accent);
+  color: var(--yoe-accent);
   font-weight: 700;
-  line-height: 1.4;
-  white-space: nowrap;
+  line-height: 1;
+}
+
+.yoe-buy-module .yoe-promo__percent {
+  font-size: 1.6rem;
+}
+
+.yoe-buy-module .yoe-promo__off {
+  margin-top: 0.3rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+}
+
+.yoe-buy-module .yoe-promo__details {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+  min-width: 0;
+  padding: 0.8rem 1rem;
 }
 
 .yoe-buy-module .yoe-promo__prices {
-  margin-left: auto;
-  display: inline-flex;
+  display: flex;
   align-items: baseline;
-  gap: 0.35rem;
+  gap: 0.45rem;
+  line-height: 1;
 }
 
 .yoe-buy-module .yoe-promo__price {
-  font-size: 0.9rem;
+  color: #333;
+  font-size: 1.5rem;
   font-weight: 700;
 }
 
 .yoe-buy-module .yoe-promo__price-before {
   color: var(--yoe-muted);
-  font-weight: 400;
+  font-size: 0.75rem;
+}
+
+.yoe-buy-module .yoe-promo__label {
+  font-size: 0.7rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.yoe-buy-module .yoe-promo__label strong {
+  font-weight: 700;
 }
 
 @media screen and (max-width: 749px) {
   .yoe-buy-module .yoe-promo:not([hidden]) {
-    gap: 8px;
-    margin: 12px 0;
-    font-size: 13px;
+    margin: 14px 0;
   }
 
   .yoe-buy-module .yoe-promo__badge {
-    padding: 2px 8px;
+    padding: 18px 8px;
+  }
+
+  .yoe-buy-module .yoe-promo__percent {
+    font-size: 28px;
+  }
+
+  .yoe-buy-module .yoe-promo__off {
+    margin-top: 6px;
     font-size: 11px;
   }
 
+  .yoe-buy-module .yoe-promo__details {
+    gap: 6px;
+    padding: 18px;
+  }
+
   .yoe-buy-module .yoe-promo__price {
-    font-size: 16px;
+    font-size: 27px;
+  }
+
+  .yoe-buy-module .yoe-promo__price-before,
+  .yoe-buy-module .yoe-promo__label {
+    font-size: 13px;
   }
 }

@@ -4,8 +4,8 @@
 
   Accepts:
   - code: {String} the discount code, as created in Shopify admin
-  - percent: {Number} the code's percentage, used for the badge and the price after the discount
-  - text: {String} label; [code] is replaced by the code
+  - percent: {Number} the code's percentage, used for the box and the price after the discount
+  - text: {String} line under the price; [code] is replaced by the code in bold
   - starts_at, ends_at: {String} optional ISO dates (2027-01-05T15:00:00Z) of the code
   - product: {Object} the price after the discount is shown for single-variant products only
 {%- endcomment -%}
@@ -13,6 +13,7 @@
   assign variant = product.selected_or_first_available_variant
   assign percent_left = 100 | minus: percent
   assign discounted_price = variant.price | times: percent_left | divided_by: 100
+  assign code_html = code | escape | prepend: '<strong>' | append: '</strong>'
 -%}
 <div
   class="yoe-promo"
@@ -21,14 +22,19 @@
   data-promo-end="{{ ends_at | escape }}"
   hidden
 >
-  <span class="yoe-promo__label">{{ text | replace: '[code]', code | escape }}</span>
-  <span class="yoe-promo__badge">{{ percent }}% OFF</span>
-  {%- if product.has_only_default_variant or product.variants.size == 1 -%}
-    <span class="yoe-promo__prices">
-      <span class="yoe-promo__price" data-promo-price>{{ discounted_price | money_without_trailing_zeros }}</span>
-      <s class="yoe-promo__price-before">{{ variant.price | money_without_trailing_zeros }}</s>
-    </span>
-  {%- endif -%}
+  <span class="yoe-promo__badge">
+    <span class="yoe-promo__percent">{{ percent }}%</span>
+    <span class="yoe-promo__off">OFF</span>
+  </span>
+  <span class="yoe-promo__details">
+    {%- if product.has_only_default_variant or product.variants.size == 1 -%}
+      <span class="yoe-promo__prices">
+        <span class="yoe-promo__price" data-promo-price>{{ discounted_price | money_without_trailing_zeros }}</span>
+        <s class="yoe-promo__price-before">{{ variant.price | money_without_trailing_zeros }}</s>
+      </span>
+    {%- endif -%}
+    <span class="yoe-promo__label">{{ text | escape | replace: '[code]', code_html }}</span>
+  </span>
 </div>
 <script>
   (function () {

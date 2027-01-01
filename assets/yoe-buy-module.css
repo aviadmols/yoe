@@ -816,90 +816,84 @@
    Discount code applied on the page (snippets/pdp-promo-code.liquid)
    ========================================================================== */
 
-/* The discount box is a white card on every page, also where the dark hero re-maps the module to white text */
-.yoe-buy-module .yoe-promo {
-  --yoe-ink: #666460;
-  --yoe-muted: #666460;
-  --yoe-surface: #ffffff;
-}
-
+/* Discount code: one line next to the price on desktop, a white box on phones */
 .yoe-buy-module .yoe-promo:not([hidden]) {
   display: flex;
-  margin: 0.6rem 0;
-  border: 1px solid var(--yoe-accent);
-  background: var(--yoe-surface);
-  color: var(--yoe-ink);
-}
-
-.yoe-buy-module .yoe-promo__badge {
-  display: flex;
-  flex: 0 0 28%;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 0.8rem 0.4rem;
-  border-right: 1px dashed var(--yoe-accent);
-  color: var(--yoe-accent);
-  font-weight: 700;
-  line-height: 1;
-}
-
-.yoe-buy-module .yoe-promo__percent {
-  font-size: 1.6rem;
-}
-
-.yoe-buy-module .yoe-promo__off {
-  margin-top: 0.3rem;
-  font-size: 0.6rem;
-  letter-spacing: 0.2em;
-  text-indent: 0.2em;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.6rem 0;
+  color: var(--yoe-ink);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .yoe-buy-module .yoe-promo__details {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.3rem;
-  min-width: 0;
-  padding: 0.8rem 1rem;
+  display: contents;
+}
+
+.yoe-buy-module .yoe-promo__label {
+  order: -1;
+}
+
+.yoe-buy-module .yoe-promo__label strong {
+  font-weight: inherit;
+}
+
+.yoe-buy-module .yoe-promo__badge {
+  padding: 0.1rem 0.4rem;
+  background: var(--yoe-accent);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
 }
 
 .yoe-buy-module .yoe-promo__prices {
-  display: flex;
+  display: inline-flex;
   align-items: baseline;
-  gap: 0.45rem;
-  line-height: 1;
+  gap: 0.35rem;
+  margin-left: auto;
 }
 
 .yoe-buy-module .yoe-promo__price {
-  color: #333;
-  font-size: 1.5rem;
+  font-size: 0.9rem;
   font-weight: 700;
 }
 
 .yoe-buy-module .yoe-promo__price-before {
   color: var(--yoe-muted);
-  font-size: 0.75rem;
-}
-
-.yoe-buy-module .yoe-promo__label {
-  font-size: 0.7rem;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
-}
-
-.yoe-buy-module .yoe-promo__label strong {
-  font-weight: 700;
+  font-weight: 400;
 }
 
 @media screen and (max-width: 749px) {
   .yoe-buy-module .yoe-promo:not([hidden]) {
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: 0;
     margin: 14px 0;
+    border: 1px solid var(--yoe-accent);
+    background: #fff;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
   }
 
   .yoe-buy-module .yoe-promo__badge {
+    display: flex;
+    flex: 0 0 28%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     padding: 18px 8px;
+    border-right: 1px dashed var(--yoe-accent);
+    background: none;
+    color: var(--yoe-accent);
+    line-height: 1;
   }
 
   .yoe-buy-module .yoe-promo__percent {
@@ -909,19 +903,43 @@
   .yoe-buy-module .yoe-promo__off {
     margin-top: 6px;
     font-size: 11px;
+    letter-spacing: 0.2em;
+    text-indent: 0.2em;
   }
 
   .yoe-buy-module .yoe-promo__details {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: center;
     gap: 6px;
+    min-width: 0;
     padding: 18px;
   }
 
+  .yoe-buy-module .yoe-promo__prices {
+    display: flex;
+    margin-left: 0;
+    gap: 6px;
+    line-height: 1;
+  }
+
   .yoe-buy-module .yoe-promo__price {
+    color: #333;
     font-size: 27px;
   }
 
-  .yoe-buy-module .yoe-promo__price-before,
-  .yoe-buy-module .yoe-promo__label {
+  .yoe-buy-module .yoe-promo__price-before {
     font-size: 13px;
+  }
+
+  .yoe-buy-module .yoe-promo__label {
+    order: 0;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .yoe-buy-module .yoe-promo__label strong {
+    font-weight: 700;
   }
 }

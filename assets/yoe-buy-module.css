@@ -816,6 +816,13 @@
    Discount code applied on the page (snippets/pdp-promo-code.liquid)
    ========================================================================== */
 
+/* The discount box is a white card on every page, also where the dark hero re-maps the module to white text */
+.yoe-buy-module .yoe-promo {
+  --yoe-ink: #666460;
+  --yoe-muted: #666460;
+  --yoe-surface: #ffffff;
+}
+
 .yoe-buy-module .yoe-promo:not([hidden]) {
   display: flex;
   margin: 0.6rem 0;
